@@ -16,13 +16,17 @@ class ProductsTable
     {
         return $table
             ->columns([
-                TextColumn::make('product_category_id')
-                ->label('Id Kategori'),
+                TextColumn::make('id'),
+                TextColumn::make('category.name')
+                ->label('Kategori Product')
+                ->searchable()
+                ->sortable(),
                 TextColumn::make('name')
                 ->label('Nama Product')
                 ->searchable(),
                 TextColumn::make('description'),
                 TextColumn::make('base_price')
+                ->money('IDR')
                 ->label('Harga Pokok'),
                 ToggleColumn::make('status')
                 ->label('Status Aktif Barang')

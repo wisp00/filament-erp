@@ -18,23 +18,33 @@ class ProductionOrderForm
                 ->maxLength(20)
                 ->placeholder('e.g ORD-001'),
                 Select::make('product_id')
-                ->label('Product Id')
-                ->preload()
-                ->relationship('product_id,'),
+                ->relationship('product','name')
+                ->preload(),
                 Select::make('sale_id')
                 ->label('Sale Id')
-                ->preload()
-                ->relationship('sale_id,'),
+                ->relationship('sale','sku')
+                ->preload(),
                 TextInput::make('planned_quantity')
                 ->required()
+                ->numeric()
                 ->placeholder('e.g 10'),
                 DatePicker::make('start_date')
                 ->required(),
                 DatePicker::make('estimated_finish_date'),
                 DatePicker::make('actual_finish_date'),
-                TextInput::make('status')
+                Select::make('status')
                 ->required()
-                ->placeholder('e.g Potong'),
+                ->label('Status Produksi')
+                ->options([
+                    'draft'=>'Draft',
+                    'potong'=>'Potong',
+                    'jahit'=>'Jahit',
+                    'laundry'=>'Laundry',
+                    'finishing'=>'Finishing',
+                    'siap'=>'Siap',
+                ])
+                ->required()
+                ->default('draft'),
                 TextInput::make('note'),
             ]);
     }

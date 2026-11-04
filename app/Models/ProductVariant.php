@@ -21,7 +21,7 @@ class ProductVariant extends Model
     ];
 
     protected function casts(): array{
-        [
+        return[
         'price' => 'decimal:2',
         'current_stock' => 'integer',
         'avg_cost' => 'decimal:2',

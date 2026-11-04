@@ -40,6 +40,15 @@ class Purchase extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+    static::creating(function (Purchase $purchase) {
+        if (auth()->check()) {
+            $purchase->created_by = auth()->id();
+        }
+    });
+    }
+
     public function vendor(): BelongsTo
     {
         return $this->belongsTo(Vendor::class);

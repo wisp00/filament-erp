@@ -10,7 +10,7 @@ class PaymentAccount extends Model
 {
     protected $fillable = [
         // Column name matches the migration as written (typo: "accoun").
-        'chart_of_accoun_id',
+        'chart_of_account_id',
         'name',
         'type',
         'account_number',
@@ -27,16 +27,16 @@ class PaymentAccount extends Model
         ];
     }
 
-    public function chartOfAccount(): BelongsTo
+    public function chart(): BelongsTo
     {
-        return $this->belongsTo(ChartOfAccount::class, 'chart_of_accoun_id');
+        return $this->belongsTo(ChartOfAccount::class, 'chart_of_account_id');
     }
 
     public function payrolls(): HasMany
     {
         return $this->hasMany(Payroll::class);
     }
-
+    
     public function purchasePayments(): HasMany
     {
         return $this->hasMany(PurchasePayment::class);

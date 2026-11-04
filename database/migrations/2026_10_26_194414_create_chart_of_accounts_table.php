@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('chart_of_accounts', function (Blueprint $table) {
             $table->id();
-            $table->integer('parent_account_id')->constrained('chart_of_accounts')->nullOnDelete();
+            $table->integer('parent_account_id')->nullable()->constrained('chart_of_accounts')->nullOnDelete();
             $table->string('code')->unique();
             $table->string('name');
             $table->string('type'); //asset, liability, equity, revenue,cogs, expense

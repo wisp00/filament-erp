@@ -5,6 +5,8 @@ namespace App\Filament\Resources\ChartOfAccounts\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class ChartOfAccountsTable
@@ -13,7 +15,14 @@ class ChartOfAccountsTable
     {
         return $table
             ->columns([
-                //
+                TextColumn::make('parent.id'),
+                TextColumn::make('code'),
+                TextColumn::make('name'),
+                TextColumn::make('type'),
+                TextColumn::make('normal_balance'),
+                ToggleColumn::make('is_postable'),
+                ToggleColumn::make('is_active'),
+                TextColumn::make('description'),
             ])
             ->filters([
                 //

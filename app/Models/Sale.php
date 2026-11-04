@@ -37,6 +37,14 @@ class Sale extends Model
             'amount_paid' => 'decimal:2',
         ];
     }
+    protected static function booted(): void
+    {
+    static::creating(function (Purchase $sale) {
+        if (auth()->check()) {
+            $sale->created_by = auth()->id();
+        }
+    });
+    }
 
     public function customer(): BelongsTo
     {

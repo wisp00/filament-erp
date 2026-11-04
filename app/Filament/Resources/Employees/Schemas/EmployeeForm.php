@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Employees\Schemas;
 
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
@@ -22,8 +23,12 @@ class EmployeeForm
                     ->required()
                     ->placeholder('e.g Mandor Konveksi')
                     ->maxLength(255),
-                Toggle::make('gender')
-                    ->default(true)
+                Select::make('gender')
+                    ->options([
+                        'male'=>'Male',
+                        'female'=>'Female',
+                    ])
+                    ->default('Male')
                     ->onColor('succes')
                     ->offColor('danger'),
                 TextInput::make('email')
@@ -49,8 +54,7 @@ class EmployeeForm
                     ->label('Active Status')
                     ->default(true)
                     ->onColor('success')
-                    ->offColor('danger')
-                    ->columnSpanFull(),
+                    ->offColor('danger'),
             ]);
     }
 }
