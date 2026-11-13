@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Employees\Pages;
 
 use App\Filament\Resources\Employees\EmployeeResource;
+use Filament\Actions\Action;
 use Filament\Resources\Pages\CreateRecord;
 
 class CreateEmployee extends CreateRecord
@@ -11,11 +12,17 @@ class CreateEmployee extends CreateRecord
 
     protected function getSaveNotificationTitle(): ?string
     {
-        return 'Category asved succesfully';
+        return 'Employee add succesfully';
     }
 
-    protected function getRedirectUrl(): string
+    protected function getHeaderActions(): array
     {
-        return $this->getResource()::getUrl('index');
+        return [
+            Action::make('back')
+                ->label('Kembali')
+                ->color('info')
+                ->icon('heroicon-o-arrow-left')
+                ->url(static::getResource()::getUrl('index')),
+        ];
     }
 }

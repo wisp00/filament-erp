@@ -14,7 +14,7 @@ class ChartOfAccountForm
         return $schema
             ->components([
                 Select::make('parent_account_id')
-                ->relationship('parent','id'),
+                ->relationship('parent','code'),
                 TextInput::make('code')
                 ->unique()
                 ->required()

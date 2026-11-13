@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ProductCategories\Schemas;
 
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class ProductCategoryForm
@@ -11,7 +12,9 @@ class ProductCategoryForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
+                Section::make('Daftar Kategori Produk')
+                ->schema([
+                    TextInput::make('name')
                 ->required()
                 ->maxLength(255)
                 ->label('nama')
@@ -25,6 +28,8 @@ class ProductCategoryForm
                 ->maxLength(255)
                 ->columnSpanFull()
                 ->placeholder('e.g Deskripsi'),
+                ])->columns(2)->columnSpanFull(),
+                
             ]);
     }
 }

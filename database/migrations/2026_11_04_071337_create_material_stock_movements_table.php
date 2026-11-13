@@ -16,12 +16,12 @@ return new class extends Migration
             $table->id();
             $table->foreignId('material_id')->constrained('materials');
             $table->string('movement_type');
-            $table->decimal('quantity');
-            $table->decimal('unic_cost')->default(0);
+            $table->decimal('quantity',15,2);
+            $table->decimal('unit_cost',15,2)->default(0);
             $table->string('reference_type');
             $table->integer('reference_id')->index();
             $table->date('moved_at')->index();
-            $table->string('note');
+            $table->string('note')->nullable();
             $table->timestamps();
         });
         DB::statement('ALTER TABLE material_stock_movements ADD CONSTRAINT msm_qty_nonzero CHECK (quantity <> 0 )');

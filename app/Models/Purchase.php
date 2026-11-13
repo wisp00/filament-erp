@@ -2,6 +2,11 @@
 
 namespace App\Models;
 
+use App\Models\Purchase;
+use App\Models\PurchaseItem;
+use App\Models\PurchasePayment;
+use App\Models\User;
+use App\Models\Vendor;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;

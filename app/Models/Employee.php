@@ -23,7 +23,6 @@ class Employee extends Model
     protected function casts(): array
     {
         return [
-            'gender' => 'boolean',
             'join_date' => 'date',
             'end_date' => 'date',
             'salary' => 'decimal:2',

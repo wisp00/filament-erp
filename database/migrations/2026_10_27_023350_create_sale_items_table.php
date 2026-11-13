@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('product_variant_id')->constrained('product_variants');
             $table->integer('quantity');
             $table->decimal('unit_price', 15, 2);
-            $table->decimal('discount', 15, 2);
+            $table->decimal('discount', 15, 2)->default(0);
             $table->decimal('line_total', 15, 2);
             $table->timestamps();
         });

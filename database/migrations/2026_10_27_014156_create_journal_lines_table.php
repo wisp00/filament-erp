@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->timestamps();
         });
-        DB::statement('ALTER TABLE journal_lines ADD CONSTRAINT journal_line_one_side CHECK( debit > 0 AND credit > 0 OR credit > 0 AND debit > 0)');
+        DB::statement('ALTER TABLE journal_lines ADD CONSTRAINT journal_line_one_side CHECK ((debit > 0 AND credit = 0) OR (credit > 0 AND debit = 0))');
     }
 
     /**

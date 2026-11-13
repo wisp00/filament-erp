@@ -31,25 +31,30 @@ class JournalEntry extends Model
     {
         return $this->hasMany(JournalLine::class);
     }
-
-    /**
-     * The entry this one reverses (if it is a reversal).
-     */
-    public function reversedEntry(): BelongsTo
+    public function reversal(): BelongsTo
     {
         return $this->belongsTo(JournalEntry::class, 'reverses_entry_id');
     }
-
-    /**
-     * The entry that reverses this one (if it has been reversed).
-     */
-    public function reversal(): HasOne
+    public function reverse(): HasOne
     {
         return $this->hasOne(JournalEntry::class, 'reverses_entry_id');
     }
-
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+     public function isManual(): bool
+    {
+        return $this->reference_type === null;
+    }
+
+    public function isReversal(): bool
+    {
+        return $this->reverses_entry_id !== null;
+    }
+
+    public function isReversed(): bool
+    {
+        return $this->reversal()->exists();
     }
 }

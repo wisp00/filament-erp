@@ -5,7 +5,9 @@ namespace App\Filament\Resources\ChartOfAccounts;
 use App\Filament\Resources\ChartOfAccounts\Pages\CreateChartOfAccount;
 use App\Filament\Resources\ChartOfAccounts\Pages\EditChartOfAccount;
 use App\Filament\Resources\ChartOfAccounts\Pages\ListChartOfAccounts;
+use App\Filament\Resources\ChartOfAccounts\Pages\ViewChartOfAccount;
 use App\Filament\Resources\ChartOfAccounts\Schemas\ChartOfAccountForm;
+use App\Filament\Resources\ChartOfAccounts\Schemas\ChartOfAccountInfoList;
 use App\Filament\Resources\ChartOfAccounts\Tables\ChartOfAccountsTable;
 use App\Models\ChartOfAccount;
 use BackedEnum;
@@ -29,6 +31,10 @@ class ChartOfAccountResource extends Resource
     {
         return ChartOfAccountForm::configure($schema);
     }
+    public static function infoList(Schema $schema): Schema
+    {
+        return ChartOfAccountInfoList::configure($schema);
+    }
 
     public static function table(Table $table): Table
     {
@@ -47,6 +53,7 @@ class ChartOfAccountResource extends Resource
         return [
             'index' => ListChartOfAccounts::route('/'),
             'create' => CreateChartOfAccount::route('/create'),
+            'view' => ViewChartOfAccount::route('/{record}}'),
             'edit' => EditChartOfAccount::route('/{record}/edit'),
         ];
     }

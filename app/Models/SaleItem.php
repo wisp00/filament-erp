@@ -20,13 +20,13 @@ class SaleItem extends Model
     ];
 
     protected function casts(): array{
-        [
+        return [
             'unit_price' => 'decimal:2',
             'discount'=>'decimal:2',
             'line_total' => 'decimal:2',
         ];
-         
     }
+
     public function sales():HasMany
     {
         return $this->hasMany(Sale::class);

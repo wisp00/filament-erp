@@ -1,4 +1,4 @@
-<?php
+<?php // Pages/EditOperationalExpense.php
 
 namespace App\Filament\Resources\OperationalExpenses\Pages;
 
@@ -12,8 +12,6 @@ class EditOperationalExpense extends EditRecord
 
     protected function getHeaderActions(): array
     {
-        return [
-            DeleteAction::make(),
-        ];
+        return [DeleteAction::make()];
     }
 }

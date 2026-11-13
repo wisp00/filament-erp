@@ -14,7 +14,7 @@ class VendorForm
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('address'),
-                TextInput::make('phone_Number'),
+                TextInput::make('phone_number'),
                 TextInput::make('email')
                     ->label('Email address')
                     ->email(),

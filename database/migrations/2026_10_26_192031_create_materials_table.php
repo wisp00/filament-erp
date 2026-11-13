@@ -17,9 +17,9 @@ return new class extends Migration
             $table->string('code')->unique();
             $table->string('category')->index();
             $table->string('material_type');
-            $table->string('variety');
-            $table->string('color');
-            $table->integer('gsm')->nullabale();
+            $table->string('variety')->nullable();
+            $table->string('color')->nullable();
+            $table->integer('gsm')->nullable();
             $table->string('uom');
             $table->decimal('min_stock', 15, 2)->default(0);
             $table->decimal('stock_on_hand', 15, 2)->default(0);

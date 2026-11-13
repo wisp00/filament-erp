@@ -33,4 +33,17 @@ class PurchaseItem extends Model
     {
         return $this->belongsTo(Material::class);
     }
+
+    public static function latestPriceFor(int|string|null $materialId): float
+    {
+        if (! $materialId) {
+            return 0;
+        }
+
+        return (float) static::query()
+            ->where('material_id', $materialId)
+            ->whereHas('purchase', fn ($query) => $query->where('status', 'received'))
+            ->latest('id')
+            ->value('unit_price');
+    }
 }

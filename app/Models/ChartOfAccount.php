@@ -39,8 +39,7 @@ class ChartOfAccount extends Model
 
     public function paymentAccounts(): HasMany
     {
-        // Column name matches the migration as written (typo: "accoun").
-        return $this->hasMany(PaymentAccount::class, 'chart_of_accoun_id');
+        return $this->hasMany(PaymentAccount::class, 'chart_of_account_id');
     }
 
     public function journalLines(): HasMany
@@ -51,5 +50,9 @@ class ChartOfAccount extends Model
     public function operationalExpenses(): HasMany
     {
         return $this->hasMany(OperationalExpense::class, 'account_id');
+    }
+    public function recentLines(): HasMany
+    {
+        return $this->hasMany(JournalLine::class, 'account_id')->with('entry')->latest('id')->limit(15);
     }
 }

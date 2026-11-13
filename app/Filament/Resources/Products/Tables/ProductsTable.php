@@ -9,6 +9,7 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Filament\Actions\ViewAction;
 
 class ProductsTable
 {
@@ -16,33 +17,67 @@ class ProductsTable
     {
         return $table
             ->columns([
-                TextColumn::make('id'),
                 TextColumn::make('category.name')
-                ->label('Kategori Product')
-                ->searchable()
-                ->sortable(),
+                    ->label('Kategori')
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('name')
-                ->label('Nama Product')
-                ->searchable(),
-                TextColumn::make('description'),
+                    ->label('Nama Produk')
+                    ->searchable()
+                    ->sortable(),
+
                 TextColumn::make('base_price')
-                ->money('IDR')
-                ->label('Harga Pokok'),
+                    ->label('Harga Dasar')
+                    ->money('IDR', locale: 'id')
+                    ->sortable(),
+
+                // Number of variants, shown as a badge
+                TextColumn::make('variants_count')
+                    ->label('Jumlah Varian')
+                    ->counts('variants')
+                    ->badge()
+                    ->color('gray')
+                    ->sortable(),
+
+                // Sum of current_stock across all variants
+                TextColumn::make('variants_sum_current_stock')
+                    ->label('Total Stok')
+                    ->sum('variants', 'current_stock')
+                    ->default(0)
+                    ->badge()
+                    ->color(fn ($state): string => match (true) {
+                        (int) $state <= 0 => 'danger',   // out of stock
+                        (int) $state <= 10 => 'warning', // low stock
+                        default => 'success',
+                    })
+                    ->sortable(),
+
                 ToggleColumn::make('status')
-                ->label('Status Aktif Barang')
-                ->onColor('success')
-                ->offColor('offColor'),
+                    ->label('Status')
+                    ->onColor('success')
+                    ->offColor('danger'),
+
+                TextColumn::make('description')
+                    ->label('Deskripsi')
+                    ->limit(40)
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                SelectFilter::make('name'),
+                SelectFilter::make('category')
+                    ->label('Kategori')
+                    ->relationship('category', 'name')
+                    ->preload(),
+
                 SelectFilter::make('status')
-                    ->label('Status Aktif Barang')
+                    ->label('Status')
                     ->options([
-                        '1'=> 'Active',
-                        '0'=>'Inactive',
+                        '1' => 'Active',
+                        '0' => 'Inactive',
                     ]),
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

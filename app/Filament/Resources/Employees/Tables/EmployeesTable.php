@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -18,29 +19,32 @@ class EmployeesTable
         return $table
             ->columns([
                 TextColumn::make('name')
-                ->searchable(),
+                ->searchable()
+                ->sortable(),
                 TextColumn::make('position')
-                ->searchable(),
-                ToggleColumn::make('gender')
+                ->sortable(),
+                TextColumn::make('gender')
                 ->label('Gender')
-                    ->onColor('success')
-                    ->offColor('danger'),
+                ->sortable(),
                 TextColumn::make('email')
                 ->label('Email Address'),
                 TextColumn::make('phone_number')
                 ->label('Phone Number'),
-                TextColumn::make('address')
-                ->label('Address'),
                 TextColumn::make('join_date')
                 ->date('d/m/Y')
-                ->label('Join Date'),
+                ->label('Tgl Masuk')
+                ->sortable(),
                 TextColumn::make('end_date')
                 ->date('d/m/Y')
-                ->label('Leaving or Quit Date'),
+                ->label('Tgl Keluar')
+                ->sortable(),
                 TextColumn::make('salary')
                     ->label('Gaji Pokok')
                     ->money('IDR')
-                    ->numeric(decimalPlaces:2),
+                    ->numeric(decimalPlaces:2)
+                    ->sortable(),
+                TextColumn::make('address')
+                ->label('Address'),
                 ToggleColumn::make('is_active')
                     ->label('Active Status')
                     ->onColor('success')
@@ -64,6 +68,7 @@ class EmployeesTable
                     ]),
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
                 DeleteAction::make(),
             ])

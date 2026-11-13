@@ -3,10 +3,11 @@
 namespace App\Filament\Resources\Materials\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
@@ -16,32 +17,39 @@ class MaterialsTable
     {
         return $table
             ->columns([
+                TextColumn::make('name')
+                ->label('Nama Bahan')
+                ->searchable()
+                ->sortable(),
                  TextColumn::make('code')
                 ->label('Kode Bahan')
-                ->searchable(),
+                ->searchable()
+                ->sortable(),
                 TextColumn::make('category')
                 ->label('Kategori Bahan')
-                ->searchable(),
+                ->sortable(),
                 TextColumn::make('material_type')
                 ->label('Tipe Material'),
-                TextColumn::make('Variety')
+                TextColumn::make('variety')
                 ->label('Variasi'),
-                TextColumn::make('color')
-                ->label('Warna'),
-                TextColumn::make('gsm')
-                ->label('GSM / Gramasi'),
+                // TextColumn::make('color')
+                // ->label('Warna'),
+                // TextColumn::make('gsm')
+                // ->label('GSM / Gramasi'),
                 TextColumn::make('uom')
                 ->label('Tipe Pengukur'),
-                TextColumn::make('min_stock')
-                ->label('Minimal Stok')
-                ->numeric(decimalPlaces:2),
-                TextColumn::make('stock_on_hand')
-                ->label('Stok Tersedia')
-                ->numeric(decimalPlaces:2),
-                ToggleColumn::make('is_active')
-                ->label('Active Status')
-                ->onColor('success')
-                ->offColor('danger'),
+                // TextColumn::make('min_stock')
+                // ->label('Minimal Stok')
+                // ->numeric(decimalPlaces:2),
+                // TextColumn::make('stock_on_hand')
+                // ->label('Stok Tersedia')
+                // ->numeric(decimalPlaces:2),
+                TextColumn::make('stock_on_hand')->label('Qty')
+                ->sortable(),
+                // ToggleColumn::make('is_active')
+                // ->label('Active Status')
+                // ->onColor('success')
+                // ->offColor('danger'),
                 TextColumn::make('created_at')
                 ->dateTime()
                 ->sortable()
@@ -53,7 +61,12 @@ class MaterialsTable
             ])
             ->filters([
                 SelectFilter::make('code'),
-                SelectFilter::make('category'),
+                SelectFilter::make('category')
+                ->options([
+                    'bahan'=>'Bahan',
+                    'kancing'=>'Kancing',
+                    'benang'=>'Benang',
+                ]),
                 SelectFilter::make('position'),
                 SelectFilter::make('is_active')
                     ->label('Active Status')
@@ -63,7 +76,9 @@ class MaterialsTable
                     ]),
             ])
             ->recordActions([
+                ViewAction::make(),
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

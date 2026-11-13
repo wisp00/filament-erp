@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Purchases;
 
+use App\Filament\Resources\Purchases\Pages\ViewPurchases;
 use App\Filament\Resources\Purchases\Pages\CreatePurchase;
 use App\Filament\Resources\Purchases\Pages\EditPurchase;
 use App\Filament\Resources\Purchases\Pages\ListPurchases;
@@ -14,6 +15,8 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
+use App\Filament\Resources\Purchases\Schemas\PurchaseInfoList;
+
 
 class PurchaseResource extends Resource
 {
@@ -26,6 +29,11 @@ class PurchaseResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return PurchaseForm::configure($schema);
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return PurchaseInfoList::configure($schema);
     }
 
     public static function table(Table $table): Table
@@ -45,6 +53,7 @@ class PurchaseResource extends Resource
         return [
             'index' => ListPurchases::route('/'),
             'create' => CreatePurchase::route('/create'),
+            'view' => ViewPurchases::route('/{record}'),
             'edit' => EditPurchase::route('/{record}/edit'),
         ];
     }

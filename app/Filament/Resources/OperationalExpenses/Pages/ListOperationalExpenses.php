@@ -1,4 +1,4 @@
-<?php
+<?php // Pages/ListOperationalExpenses.php
 
 namespace App\Filament\Resources\OperationalExpenses\Pages;
 
@@ -12,8 +12,6 @@ class ListOperationalExpenses extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [
-            CreateAction::make(),
-        ];
+        return [CreateAction::make()];
     }
 }

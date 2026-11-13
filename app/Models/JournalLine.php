@@ -23,9 +23,9 @@ class JournalLine extends Model
         ];
     }
 
-    public function journalEntry(): BelongsTo
+    public function entry(): BelongsTo
     {
-        return $this->belongsTo(JournalEntry::class);
+        return $this->belongsTo(JournalEntry::class, 'journal_entry_id');
     }
 
     public function account(): BelongsTo

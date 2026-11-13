@@ -5,15 +5,17 @@ namespace App\Filament\Resources\Vendors;
 use App\Filament\Resources\Vendors\Pages\CreateVendor;
 use App\Filament\Resources\Vendors\Pages\EditVendor;
 use App\Filament\Resources\Vendors\Pages\ListVendors;
+use App\Filament\Resources\Vendors\Pages\ViewVendor;
 use App\Filament\Resources\Vendors\Schemas\VendorForm;
+use App\Filament\Resources\Vendors\Schemas\VendorInfoList;
 use App\Filament\Resources\Vendors\Tables\VendorsTable;
 use App\Models\Vendor;
-use UnitEnum;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class VendorResource extends Resource
 {
@@ -28,6 +30,11 @@ class VendorResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return VendorForm::configure($schema);
+    }
+
+    public static function infoList(Schema $schema): Schema
+    {
+        return VendorInfoList::configure($schema);
     }
 
     public static function table(Table $table): Table
@@ -47,6 +54,7 @@ class VendorResource extends Resource
         return [
             'index' => ListVendors::route('/'),
             'create' => CreateVendor::route('/create'),
+            'view'=> ViewVendor::route('/{record}'),
             'edit' => EditVendor::route('/{record}/edit'),
         ];
     }

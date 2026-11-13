@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class PaymentAccount extends Model
 {
     protected $fillable = [
-        // Column name matches the migration as written (typo: "accoun").
         'chart_of_account_id',
         'name',
         'type',

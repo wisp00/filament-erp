@@ -20,7 +20,8 @@ class PaymentAccountsTable
                 TextColumn::make('type'),
                 TextColumn::make('account_number'),
                 TextColumn::make('account_holder'),
-                TextColumn::make('current_balance'),
+                TextColumn::make('current_balance')
+                ->money('IDR'),
                 ToggleColumn::make('is_active')
             ])
             ->filters([

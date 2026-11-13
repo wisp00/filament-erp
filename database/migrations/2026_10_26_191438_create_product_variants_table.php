@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('product_id')->constrained('products');
             $table->string('sku')->unique();
             $table->string('size');
-            $table->string('color');
+            $table->string('color')->nullable();
             $table->decimal('price', 15, 2)->nullable(); //use base price from product table if price is null
             $table->integer('current_stock')->default(0); //cahce of stock movement or just use static stock
             $table->decimal('avg_cost', 15, 2)->default(0);

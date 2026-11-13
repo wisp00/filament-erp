@@ -34,47 +34,56 @@ class ProductsForm
                         ->default(true)
                         ->onColor('success')
                         ->offColor('danger'),
-                    ])->columns(3),
+                    ])->columns(3)->columnSpanFull(),
 
                 Section::make('Variant')
-                    ->schema([
-                        Repeater::make('Variant')
+                ->schema([
+                    Repeater::make('variants')
+                        ->label('Variant')
                         ->relationship('variants')
                         ->schema([
-                            Select::make('products_id')
-                            ->relationship('products','name'),
                             TextInput::make('sku')
-                            ->required(),
+                                ->required(),
                             Select::make('size')
-                            ->options([
-                                'xxs'=>'XXS',
-                                'xs'=>'XS',
-                                's'=>'S',
-                                'm'=>'M',
-                                'l'=>'L',
-                                'xl'=>'XL',
-                                'xxl'=>'XXL',
-                                'xxxl'=>'XXXL',
-                            ])
-                            ->default('m'),
+                                ->options([
+                                    'xxs' => 'XXS', 'xs' => 'XS', 's' => 'S', 'm' => 'M','M/L/XL-SERI',
+                                    'l' => 'L', 'xl' => 'XL', 'xxl' => 'XXL', 'xxxl' => 'XXXL', 
+                                ])
+                                ->default('m')
+                                ->createOptionForm([
+                                    TextInput::make('custom_uom')
+                                        ->label('Satuan Baru')
+                                        ->required(),
+                                ])
+                                ->createOptionUsing(function (array $data): string {
+                                    // Returns the string the user typed so it can be saved to your database column
+                                    return $data['custom_uom']; 
+                                })
+                                ->helperText('Satu satuan untuk pembelian, BOM, dan stok.')
+                                ->required(),
                             TextInput::make('color'),
                             TextInput::make('price')
-                            ->prefix('Rp. ')
-                            ->numeric(),
+                                ->prefix('Rp. ')
+                                ->numeric(),
                             TextInput::make('current_stock')
-                            ->numeric(),
+                                ->numeric()
+                                ->default(0)
+                                ->required(),
                             TextInput::make('avg_cost')
-                            ->prefix('Rp. ')
-                            ->numeric(),
+                                ->prefix('Rp. ')
+                                ->numeric()
+                                ->default(0)
+                                ->required(),
                             Toggle::make('is_active')
-                            ->offColor('danger')
-                            ->onColor('success')
-                            ->default(true),
+                                ->onColor('success')
+                                ->offColor('danger')
+                                ->default(true),
                         ])
                         ->columns(3)
-                            ->defaultItems(1)
-                            ->addActionLabel('Add New Variant'),
-                    ]),
+                        ->defaultItems(0)
+                        ->columnSpanFull()
+                        ->addActionLabel('Add Variants'),
+                ])->columnSpanFull(),
             ]);
     }
 }

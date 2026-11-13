@@ -2,7 +2,10 @@
 
 namespace App\Filament\Resources\ProductionOrders\Pages;
 
+use App\Filament\Resources\ProductionOrders\Actions\CompleteProductionAction;
 use App\Filament\Resources\ProductionOrders\ProductionOrderResource;
+use App\Models\ProductionOrder;
+use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -13,7 +16,20 @@ class EditProductionOrder extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
-            DeleteAction::make(),
+            Action::make('back')
+                ->label('Kembali')
+                ->color('info')
+                ->icon('heroicon-o-arrow-left')
+                ->url(static::getResource()::getUrl('index')),
         ];
+        return [
+        CompleteProductionAction::make(),
+        DeleteAction::make()
+            ->visible(fn (ProductionOrder $record) => $record->status !== 'completed'),
+        ];
+    }
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
     }
 }

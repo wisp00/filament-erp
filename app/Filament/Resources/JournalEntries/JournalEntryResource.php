@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\JournalEntries;
 
 use App\Filament\Resources\JournalEntries\Pages\CreateJournalEntry;
-use App\Filament\Resources\JournalEntries\Pages\EditJournalEntry;
 use App\Filament\Resources\JournalEntries\Pages\ListJournalEntries;
+use App\Filament\Resources\JournalEntries\Pages\ViewJournalEntry;
 use App\Filament\Resources\JournalEntries\Schemas\JournalEntryForm;
 use App\Filament\Resources\JournalEntries\Tables\JournalEntriesTable;
 use App\Models\JournalEntry;
@@ -13,17 +13,22 @@ use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use UnitEnum;
 
 class JournalEntryResource extends Resource
 {
     protected static ?string $model = JournalEntry::class;
-    
-    protected static ?string $navigationLabel = 'Journal Entry';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookOpen;
 
     protected static string|UnitEnum|null $navigationGroup = 'Finance';
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::ClipboardDocumentList;
+    protected static ?string $modelLabel = 'Jurnal';
+
+    protected static ?string $pluralModelLabel = 'Jurnal Umum';
+
+    protected static ?string $recordTitleAttribute = 'number';
 
     public static function form(Schema $schema): Schema
     {
@@ -35,19 +40,23 @@ class JournalEntryResource extends Resource
         return JournalEntriesTable::configure($table);
     }
 
-    public static function getRelations(): array
+    // Posted journals are never edited or deleted, only reversed
+    public static function canEdit(Model $record): bool
     {
-        return [
-            //
-        ];
+        return false;
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return false;
     }
 
     public static function getPages(): array
     {
         return [
-            'index' => ListJournalEntries::route('/'),
+            'index'  => ListJournalEntries::route('/'),
             'create' => CreateJournalEntry::route('/create'),
-            'edit' => EditJournalEntry::route('/{record}/edit'),
+            'view'   => ViewJournalEntry::route('/{record}'),
         ];
     }
 }

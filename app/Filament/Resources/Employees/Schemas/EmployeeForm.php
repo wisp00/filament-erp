@@ -6,6 +6,7 @@ use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 
 class EmployeeForm
@@ -14,7 +15,9 @@ class EmployeeForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
+                Section::make('Data Karyawan')
+                ->schema([
+                    TextInput::make('name')
                     ->required()
                     ->placeholder('e.g John Dukun')
                     ->maxLength(255)
@@ -25,12 +28,10 @@ class EmployeeForm
                     ->maxLength(255),
                 Select::make('gender')
                     ->options([
-                        'male'=>'Male',
-                        'female'=>'Female',
+                        'Laki-Laki'=>'Laki-Laki',
+                        'Perempuan'=>'Perempuan',
                     ])
-                    ->default('Male')
-                    ->onColor('succes')
-                    ->offColor('danger'),
+                    ->default('Male'),
                 TextInput::make('email')
                     ->label('email address')
                     ->placeholder('e.g email@gmail.com')
@@ -55,6 +56,8 @@ class EmployeeForm
                     ->default(true)
                     ->onColor('success')
                     ->offColor('danger'),
+                ])->columns(2)->columnSpanFull()
+                
             ]);
     }
 }

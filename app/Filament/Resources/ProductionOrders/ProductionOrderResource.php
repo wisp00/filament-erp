@@ -5,6 +5,8 @@ namespace App\Filament\Resources\ProductionOrders;
 use App\Filament\Resources\ProductionOrders\Pages\CreateProductionOrder;
 use App\Filament\Resources\ProductionOrders\Pages\EditProductionOrder;
 use App\Filament\Resources\ProductionOrders\Pages\ListProductionOrders;
+use App\Filament\Resources\ProductionOrders\Pages\ViewProductionOrder;
+use App\Filament\Resources\ProductionOrders\Schemas\ProductionOrderInfoList;
 use App\Filament\Resources\ProductionOrders\Schemas\ProductionOrderForm;
 use App\Filament\Resources\ProductionOrders\Tables\ProductionOrdersTable;
 use App\Models\ProductionOrder;
@@ -21,11 +23,17 @@ class ProductionOrderResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ArrowTrendingUp;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Transaction';
+    protected static string|UnitEnum|null $navigationGroup = 'Production';
+    protected static ?string $recordTitleAttribute = 'order_number';
 
     public static function form(Schema $schema): Schema
     {
         return ProductionOrderForm::configure($schema);
+    }
+
+    public static function infoList(Schema $schema): Schema
+    {
+        return ProductionOrderInfoList::configure($schema);
     }
 
     public static function table(Table $table): Table
@@ -45,6 +53,7 @@ class ProductionOrderResource extends Resource
         return [
             'index' => ListProductionOrders::route('/'),
             'create' => CreateProductionOrder::route('/create'),
+            'view'=> ViewProductionOrder::route('/{record}'),
             'edit' => EditProductionOrder::route('/{record}/edit'),
         ];
     }

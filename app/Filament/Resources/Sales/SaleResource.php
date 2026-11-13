@@ -14,6 +14,8 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use App\Models\Sale;
+use App\Filament\Resources\Sales\Pages\ViewSale;
+use App\Filament\Resources\Sales\Schemas\SaleInfolist;
 
 class SaleResource extends Resource
 {
@@ -26,6 +28,10 @@ class SaleResource extends Resource
     public static function form(Schema $schema): Schema
     {
         return SaleForm::configure($schema);
+    }
+    public static function infolist(Schema $schema): Schema
+    {
+        return SaleInfolist::configure($schema);
     }
 
     public static function table(Table $table): Table
@@ -45,6 +51,7 @@ class SaleResource extends Resource
         return [
             'index' => ListSales::route('/'),
             'create' => CreateSale::route('/create'),
+            'view' => ViewSale::route('/{record}'),
             'edit' => EditSale::route('/{record}/edit'),
         ];
     }

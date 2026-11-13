@@ -16,7 +16,7 @@ class ProductStockMovement extends Model
         'unit_cost',
         'reference_type',
         'reference_id',
-        'move_at',
+        'moved_at',
         'note',
     ];
 

@@ -8,6 +8,8 @@ use App\Filament\Resources\Products\Pages\ListProducts;
 use App\Filament\Resources\Products\Schemas\ProductsForm;
 use App\Filament\Resources\Products\Tables\ProductsTable;
 use App\Models\Product;
+use App\Filament\Resources\Products\Pages\ViewProducts;
+use App\Filament\Resources\Products\Schemas\ProductInfolist;
 use BackedEnum;
 use UnitEnum;
 use Filament\Resources\Resource;
@@ -23,7 +25,7 @@ class ProductsResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Tag;
 
-    protected static ?string $recordTitleAttribute = 'Product';
+    protected static ?string $recordTitleAttribute = 'name';
 
     public static function form(Schema $schema): Schema
     {
@@ -33,6 +35,11 @@ class ProductsResource extends Resource
     public static function table(Table $table): Table
     {
         return ProductsTable::configure($table);
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return ProductInfolist::configure($schema);
     }
 
     public static function getRelations(): array
@@ -47,6 +54,7 @@ class ProductsResource extends Resource
         return [
             'index' => ListProducts::route('/'),
             'create' => CreateProducts::route('/create'),
+            'view' => ViewProducts::route('/{record}'),
             'edit' => EditProducts::route('/{record}/edit'),
         ];
     }

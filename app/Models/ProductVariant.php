@@ -33,7 +33,7 @@ class ProductVariant extends Model
     {
         return Attribute::get(fn () => $this->price ?? $this->product?->base_price);
     }
-    public function products(): BelongsTo
+    public function product(): BelongsTo
     {
         return $this ->BelongsTo(Product::class);
     }

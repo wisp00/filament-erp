@@ -20,7 +20,7 @@ class ProductCategoriesTable
                 ->searchable(),
                 TextColumn::make('model')
                 ->searchable(),
-                TextColumn::make('description'),
+                // TextColumn::make('description'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

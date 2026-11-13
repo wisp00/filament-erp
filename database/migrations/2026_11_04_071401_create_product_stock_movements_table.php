@@ -17,11 +17,11 @@ return new class extends Migration
             $table->foreignId('product_variant_id')->constrained('product_variants');
             $table->string('movement_type');
             $table->integer('quantity');
-            $table->decimal('unit_cost', 2)->default(0);
+            $table->decimal('unit_cost',15, 2)->default(0);
             $table->string('reference_type');
             $table->integer('reference_id')->index();
             $table->date('moved_at')->index();
-            $table->string('note');
+            $table->string('note')->nullable();
             $table->timestamps();
         });
         DB::statement('ALTER TABLE product_stock_movements ADD CONSTRAINT psm_qty_nonzero CHECK (quantity <> 0 )');

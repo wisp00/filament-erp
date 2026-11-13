@@ -16,9 +16,10 @@ return new class extends Migration
             $table->string('number')->unique();
             $table->date('entry_date')->index();
             $table->string('description')->nullable();
-            $table->string('reference_type'); //purchase, sales, production, payroll, etc.
-            $table->integer('reference_id');
-            $table->foreignId('reverses_entry_id')->constrained('journal_entries');
+            $table->string('reference_type')->nullable(); //purchase, sales, production, payroll, etc.
+            $table->integer('reference_id')->nullable();
+            $table->string('reference_path')->nullable();
+            $table->foreignId('reverses_entry_id')->nullable()->constrained('journal_entries', 'id');
             $table->foreignId('created_by')->constrained('users');
             $table->timestamps();
         });
