@@ -74,9 +74,11 @@ class PurchasesTable
                 SelectFilter::make('status')
                     ->label('Filter Status')
                     ->options([
-                     'pending' => 'Pending',
-                     'processing' => 'Diproses',
-                     'completed' => 'Selesai',
+                        'Draft' => 'Draft',
+                        'Dipesan' => 'Dipesan',
+                        'Dikirim' => 'Dikirim',
+                        'Diterima' => 'Diterima',
+                        'Dibatalkan' => 'Dibatalkan',
                     ]),
             ])
             ->recordActions([
