@@ -3,6 +3,7 @@
 namespace App\Providers\Filament;
 
 use Filament\Http\Middleware\Authenticate;
+use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
@@ -28,7 +29,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->brandName('ERP System')
+            ->brandName('Arcadia Software')
             // ->brandLogo(asset('images/logo.png'))
             ->brandLogoHeight('3rem')
             // ->favIcon(asset('images/favicon.ico'))
@@ -40,9 +41,11 @@ class AdminPanelProvider extends PanelProvider
             ->sidebarCollapsibleOnDesktop()
             ->navigationGroups([
                 navigationGroup::make()->label('Master Data'),
-                navigationGroup::make()->label('Catalog & Inventory'),
-                navigationGroup::make()->label('Transaction'),
+                navigationGroup::make()->label('Material & Pembelian'),
+                navigationGroup::make()->label('Produksi'),
+                navigationGroup::make()->label('Katalog & Inventory'),
                 navigationGroup::make()->label('Finance'),
+                navigationGroup::make()->label('Settings'),
             ])
 
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
@@ -52,7 +55,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
+                // AccountWidget::class, //account information, default widget
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -64,6 +67,10 @@ class AdminPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
+            ])
+            ->plugins([
+                FilamentShieldPlugin::make()
+                ->navigationGroup('Settings'),
             ])
             ->authMiddleware([
                 Authenticate::class,

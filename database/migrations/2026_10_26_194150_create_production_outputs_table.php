@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('production_outputs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('production_order_id')->constrained('production_orders')->cascadeOnDelete();
-            $table->foreignId('product_variant_id')->constrained('product_variants')->unique();
+            $table->foreignId('product_variant_id')->constrained('product_variants');
             $table->integer('quantity')->default(0);
             $table->integer('defective_quantity')->default(0);
             $table->date('produced_date');

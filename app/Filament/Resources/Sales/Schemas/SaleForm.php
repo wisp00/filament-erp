@@ -47,6 +47,7 @@ class SaleForm
                     Select::make('employee_id')
                     ->relationship('employee','name')
                     ->preload()
+                    ->label('Karyawan')
                     ->searchable()
                     ->required(),
                     DatePicker::make('order_date')
@@ -248,7 +249,13 @@ class SaleForm
                                 ->relationship('paymentAccount', 'name')
                                 ->searchable()
                                 ->preload()
-                                ->required(),
+                                ->required()
+                                ->live()
+                                ->helperText(function(Get $get): ?string{
+                                    $paymentAccount = PaymentAccount::find($get('payment_account_id'));
+                                    return $paymentAccount 
+                                        ? 'Saldo: Rp. ' . number_format((float) $paymentAccount->current_balance, 0, ',', '.'): null; 
+                                }),
 
                                 Select::make('payment_method')
                                 ->label('Metode')
@@ -270,7 +277,7 @@ class SaleForm
                                     ->afterStateUpdated(fn (Get $get, Set $set) => self::updateTotals($get, $set, '../../'))
                                     ->required(),
                                 TextInput::make('reference'),
-                                TextInput::make('note'),
+                                TextInput::make('note')->label('Catatan'),
 
                             ])->columns(3)->defaultItems(0)->addActionLabel('Catat Pembayaran')->deleteAction(fn (Action $action) => $action->after( fn (Get $get, Set $set) => self::updateTotals($get, $set))),
                         ]),

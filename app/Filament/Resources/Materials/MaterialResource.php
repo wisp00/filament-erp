@@ -22,9 +22,14 @@ class MaterialResource extends Resource
     protected static ?string $model = Material::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
-    protected static string|UnitEnum|null $navigationGroup = 'Catalog & Inventory';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Material & Pembelian';
 
     protected static ?string $recordTitleAttribute = 'code';
+
+    protected static ?string $pluralModelLabel = 'Material & Bahan';
+
+    protected static ?int $navigationSort = 4;
 
     public static function form(Schema $schema): Schema
     {

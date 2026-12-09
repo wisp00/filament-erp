@@ -22,4 +22,12 @@ class ViewEmployee extends ViewRecord
             EditAction::make(),
         ];  
     }
+
+     public function getTitle(): string
+    {
+        $name = $this->record?->name;
+        return $name
+        ? "{$name}"
+        : parent::getTitle();
+    }
 }

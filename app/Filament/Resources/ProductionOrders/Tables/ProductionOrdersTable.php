@@ -7,9 +7,13 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
+use Filament\Forms\Components\DatePicker;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
+use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Contracts\Database\Eloquent\Builder;
 
 class ProductionOrdersTable
 {
@@ -18,6 +22,10 @@ class ProductionOrdersTable
         return $table
             ->defaultSort('order_number', 'desc')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No.')
+                    ->rowIndex(),
+                    
                 TextColumn::make('order_number')
                     ->label('No.')
                     ->formatStateUsing(fn ($state) => "PO-{$state}")
@@ -33,7 +41,7 @@ class ProductionOrdersTable
                     ->placeholder('Stok'),
 
                 TextColumn::make('planned_quantity')
-                    ->label('Target')
+                    ->label('Target Produksi')
                     ->numeric(),
 
                 TextColumn::make('outputs_sum_quantity')
@@ -45,9 +53,9 @@ class ProductionOrdersTable
                 TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'cutting', 'sewing', 'finishing' => 'warning',
-                        'completed' => 'success',
-                        'canceled' => 'danger',
+                        'cutting', 'sewing', 'finishing', 'Jahit', 'Potong', 'Finishing' => 'warning',
+                        'completed','Selesai' => 'success',
+                        'canceled', 'Dibatalkan'=> 'danger',
                         default => 'gray',
                     }),
 
@@ -58,13 +66,59 @@ class ProductionOrdersTable
             ])
             ->filters([
                 SelectFilter::make('status')->options([
-                    'planned'   => 'Planned',
-                    'cutting'   => 'Cutting',
-                    'sewing'    => 'Sewing',
-                    'finishing' => 'Finishing',
-                    'completed' => 'Completed',
-                    'canceled'  => 'Canceled',
-                ]),
+                    'Draft'   => 'Draft',
+                    'Potong'   => 'Potong',
+                    'Jahit'    => 'Jahit',
+                    'Finishing' => 'Finishing',
+                    'Selesai' => 'Selesai',
+                    'Canceled'  => 'Canceled',
+                ])
+                    ->multiple()
+                    ->preload(),
+                    
+                SelectFilter::make('product_id')
+                    ->label('Produk')
+                    ->relationship('product', 'name')
+                    ->searchable()
+                    ->preload(),
+
+                TernaryFilter::make('has_sale')
+                    ->label('Tipe Produksi')
+                    ->placeholder('Semua')
+                    ->trueLabel('Pesanan Penjualan (SO)')
+                    ->falseLabel('Produksi Stok')
+                    ->queries(
+                        true: fn (Builder $query) => $query->whereNotNull('sale_id'),
+                        false: fn (Builder $query) => $query->whereNull('sale_id'),
+                    ),
+                Filter::make('estimated_finish_date')
+                    ->label('Estimasi Selesai')
+                    ->form([
+                        DatePicker::make('from')->label('Dari Tanggal'),
+                        DatePicker::make('until')->label('Sampai Tanggal'),
+                    ])
+                    ->query(function (Builder $query, array $data): Builder {
+                        return $query
+                            ->when(
+                                $data['from'] ?? null,
+                                fn (Builder $q, $date) => $q->whereDate('estimated_finish_date', '>=', $date),
+                            )
+                            ->when(
+                                $data['until'] ?? null,
+                                fn (Builder $q, $date) => $q->whereDate('estimated_finish_date', '<=', $date),
+                            );
+                    })
+                    ->indicateUsing(function (array $data): array {
+                        $indicators = [];
+                        if ($data['from'] ?? null) {
+                            $indicators[] = 'Estimasi mulai: ' . $data['from'];
+                        }
+                        if ($data['until'] ?? null) {
+                            $indicators[] = 'Estimasi sampai: ' . $data['until'];
+                        }
+                        return $indicators;
+                    }),
+
             ])
             ->recordActions([
                 ViewAction::make(),

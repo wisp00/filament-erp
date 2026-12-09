@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Purchases\Schemas;
 
 use App\Models\Material;
+use App\Models\PaymentAccount;
 use App\Models\Purchase;
 use App\Models\PurchaseItem;
 use Filament\Actions\Action;
@@ -18,6 +19,7 @@ use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+// use Filament\Support\RawJs;
 
 class PurchaseForm
 {
@@ -42,7 +44,6 @@ class PurchaseForm
                         Select::make('vendor_id')
                             ->label('Vendor')
                             ->relationship('vendor', 'name')
-                            ->searchable()
                             ->preload()
                             ->required(),
 
@@ -61,13 +62,14 @@ class PurchaseForm
 
                         Select::make('status')
                             ->options([
-                                'draft'    => 'Draft',
-                                'ordered'  => 'Dipesan',
-                                'received' => 'Diterima',
-                                'canceled' => 'Dibatalkan',
+                                'Draft'    => 'Draft',
+                                'Dipesan'  => 'Dipesan',
+                                'Dikirim' => 'Dikirim',
+                                'Diterima' => 'Diterima',
+                                'Dibatalkan' => 'Dibatalkan',
                             ])
-                            ->disableOptionWhen(fn (string $value) => $value === 'received')
-                            ->disabled(fn (?Purchase $record) => $record?->status === 'received')
+                            ->disableOptionWhen(fn (string $value) => $value === 'Diterima')
+                            ->disabled(fn (?Purchase $record) => $record?->status === 'Diterima')
                             ->hidden(fn (Get $get, string $operation) => $operation === 'create' && $get('receive_now'))
                             ->default('draft')
                             ->required(),
@@ -108,11 +110,11 @@ class PurchaseForm
                         Select::make('payment_status')
                             ->label('Status Bayar')
                             ->options([
-                                'unpaid'  => 'Belum Dibayar',
-                                'partial' => 'Sebagian',
-                                'paid'    => 'Lunas',
+                                'Belum Bayar'  => 'Belum Dibayar',
+                                'Sebagian' => 'Sebagian',
+                                'Lunas'    => 'Lunas',
                             ])
-                            ->default('unpaid')
+                            ->default('Belum Bayar')
                             ->disabled()->dehydrated(),
 
                         TextInput::make('note')
@@ -139,7 +141,7 @@ class PurchaseForm
                                 ->label('Barang')
                                 ->relationship('items')
                                 // After goods are received, items are locked so stock can't drift
-                                ->disabled(fn (?Purchase $record) => $record?->status === 'received')
+                                ->disabled(fn (?Purchase $record) => $record?->status === 'Diterima')
                                 ->schema([
                                     Select::make('material_id')
                                         ->label('Bahan Baku')
@@ -216,7 +218,13 @@ class PurchaseForm
                                         ->relationship('paymentAccount', 'name')
                                         ->searchable()
                                         ->preload()
-                                        ->required(),
+                                        ->required()
+                                        ->live()
+                                        ->helperText(function(Get $get): ?string{
+                                            $paymentAccount = PaymentAccount::find($get('payment_account_id'));
+                                            return $paymentAccount 
+                                                ? 'Saldo: Rp. ' . number_format((float) $paymentAccount->current_balance, 0, ',', '.'): null; 
+                                        }),
 
                                     Select::make('payment_method')
                                         ->label('Metode')
@@ -231,9 +239,11 @@ class PurchaseForm
 
                                     TextInput::make('amount')
                                         ->label('Jumlah Bayar')
-                                        ->numeric()
                                         ->prefix('Rp')
                                         ->minValue(0.01)
+                                        // ->mask(RawJs::make('$money($input, \',\', \'.\', 0)'))
+                                        // ->stripCharacters('.')
+                                        // ->formatStateUsing(fn ($state) => filled($state) ? number_format((float) $state, 0, ',', '.') : null)
                                         ->live(debounce: 500)
                                         ->afterStateUpdated(fn (Get $get, Set $set) => self::updateTotals($get, $set, '../../'))
                                         ->required(),
@@ -264,7 +274,7 @@ class PurchaseForm
 
         return (float) static::query()
             ->where('material_id', $materialId)
-            ->whereHas('purchase', fn ($query) => $query->where('status', 'received'))
+            ->whereHas('purchase', fn ($query) => $query->where('status', 'Diterima'))
             ->latest('id')
             ->value('unit_price');
     }
@@ -300,9 +310,9 @@ class PurchaseForm
         $set("{$prefix}total", $total);
         $set("{$prefix}amount_paid", $paid);
         $set("{$prefix}payment_status", match (true) {
-            $paid <= 0     => 'unpaid',
-            $paid < $total => 'partial',
-            default        => 'paid',
+            $paid <= 0     => 'Belum Bayar',
+            $paid < $total => 'Sebagian',
+            default        => 'Lunas',
         });
     }
 

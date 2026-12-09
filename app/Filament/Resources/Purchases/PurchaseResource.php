@@ -24,7 +24,15 @@ class PurchaseResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::InboxArrowDown;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Transaction';
+    protected static string|UnitEnum|null $navigationGroup = 'Material & Pembelian';
+
+    protected static ?string $navigationLabel = 'Pembelian';
+
+    protected static ?string $modelLabel = 'Pembelian';
+
+    protected static ?string $pluralModelLabel = 'Pembelian';
+
+    protected static ?int $navigationSort = 5;
     
     public static function form(Schema $schema): Schema
     {

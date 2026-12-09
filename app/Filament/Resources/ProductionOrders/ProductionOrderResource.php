@@ -23,8 +23,17 @@ class ProductionOrderResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ArrowTrendingUp;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Production';
+    protected static string|UnitEnum|null $navigationGroup = 'Produksi';
+
     protected static ?string $recordTitleAttribute = 'order_number';
+
+    protected static ?string $navigationLabel = 'Produksi';
+
+    protected static ?string $modelLabel = 'Produksi';
+
+    protected static ?string $pluralModelLabel = 'Produksi';
+
+    protected static ?int $navigationSort = 6;
 
     public static function form(Schema $schema): Schema
     {

@@ -18,10 +18,13 @@ class EmployeesTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('no')
+                    ->label('No.')
+                    ->rowIndex(),
+                TextColumn::make('name')->label('Nama')
                 ->searchable()
                 ->sortable(),
-                TextColumn::make('position')
+                TextColumn::make('position')->label('Posisi')
                 ->sortable(),
                 TextColumn::make('gender')
                 ->label('Gender')
@@ -29,7 +32,7 @@ class EmployeesTable
                 TextColumn::make('email')
                 ->label('Email Address'),
                 TextColumn::make('phone_number')
-                ->label('Phone Number'),
+                ->label('Nomor HP'),
                 TextColumn::make('join_date')
                 ->date('d/m/Y')
                 ->label('Tgl Masuk')
@@ -44,7 +47,7 @@ class EmployeesTable
                     ->numeric(decimalPlaces:2)
                     ->sortable(),
                 TextColumn::make('address')
-                ->label('Address'),
+                ->label('Alamat'),
                 ToggleColumn::make('is_active')
                     ->label('Active Status')
                     ->onColor('success')

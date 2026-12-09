@@ -27,6 +27,12 @@ class EmployeeResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Employee';
 
+    protected static ?string $navigationLabel = 'Daftar Karyawan';
+
+    protected static ?string $pluralModelLabel = 'Daftar Karyawan';
+
+    protected static ?int $navigationSort = 3;
+
     public static function form(Schema $schema): Schema
     {
         return EmployeeForm::configure($schema);

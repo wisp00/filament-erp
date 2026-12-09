@@ -15,20 +15,21 @@ class ProductCategoryForm
                 Section::make('Daftar Kategori Produk')
                 ->schema([
                     TextInput::make('name')
-                ->required()
-                ->maxLength(255)
-                ->label('nama')
-                ->placeholder('e.g Kaos Pria'),
-                TextInput::make('model')
-                ->required()
-                ->maxLength(255)
-                ->label('model')
-                ->placeholder('e.g Oversize Bordir'),
-                TextInput::make('description')
-                ->maxLength(255)
-                ->columnSpanFull()
-                ->placeholder('e.g Deskripsi'),
-                ])->columns(2)->columnSpanFull(),
+                    ->required()
+                    ->label('Nama Kategori')
+                    ->maxLength(255)
+                    ->placeholder('e.g Kaos Pria'),
+                    TextInput::make('model')
+                    ->label('Model')
+                    ->required()
+                    ->maxLength(255)
+                    ->placeholder('e.g Oversize Bordir'),
+                    TextInput::make('description')
+                    ->label('Deskripsi')
+                    ->maxLength(255)
+                    ->columnSpanFull()
+                    ->placeholder('e.g Deskripsi'),
+                    ])->columns(2)->columnSpanFull(),
                 
             ]);
     }

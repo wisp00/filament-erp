@@ -17,6 +17,8 @@ class JournalEntriesTable
             ->modifyQueryUsing(fn ($query) => $query->with('reversal')->withSum('lines', 'debit'))
             ->defaultSort('id', 'desc')
             ->columns([
+                TextColumn::make('no')->label('No.')->rowIndex(),
+                
                 TextColumn::make('number')->label('No. Jurnal')->searchable(),
 
                 TextColumn::make('entry_date')->label('Tanggal')->date('d M Y')->sortable(),
@@ -60,7 +62,7 @@ class JournalEntriesTable
                         'sale_payment'     => 'Pembayaran Penjualan',
                     ]),
                 Filter::make('manual')
-                    ->label('Jurnal manual saja')
+                    ->label('Jurnal Manual Saja')
                     ->query(fn ($query) => $query->whereNull('reference_type'))
                     ->toggle(),
             ])

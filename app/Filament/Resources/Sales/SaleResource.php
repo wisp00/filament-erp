@@ -23,7 +23,15 @@ class SaleResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::ShoppingCart;
 
-    protected static string|UnitEnum|null $navigationGroup = 'Transaction';
+    protected static string|UnitEnum|null $navigationGroup = 'Penjualan';
+
+    protected static ?string $navigationLabel = 'Penjualan';
+
+    protected static ?string $modelLabel = 'Penjualan';
+
+    protected static ?string $pluralModelLabel = 'Penjualan';
+
+    protected static ?int $navigationSort = 9;
 
     public static function form(Schema $schema): Schema
     {

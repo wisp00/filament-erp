@@ -15,17 +15,21 @@ class VendorsTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->defaultSort('created_at', 'desc')
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('no')
+                    ->label('No.')
+                    ->rowIndex(),
+                TextColumn::make('name')->label('Name Vendor')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('address'),    
-                TextColumn::make('phone_number')
+                TextColumn::make('address')->label('Alamat'),    
+                TextColumn::make('phone_number')->label('No.Telepon')
                     ->searchable(),
                 TextColumn::make('email')
-                    ->label('Email address')
+                    ->label('Email')
                     ->searchable(),
-                TextColumn::make('contact_person')
+                TextColumn::make('contact_person')->label('PIC')
                     ->searchable()
                     ->sortable(),
                 TextColumn::make('created_at')

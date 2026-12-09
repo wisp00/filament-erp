@@ -24,4 +24,12 @@ class ViewProductionOrder extends ViewRecord
             EditAction::make(),
         ];
     }
+
+    public function getTitle(): string
+    {
+        $productName = $this->record?->product?->name;
+        return $productName
+        ? "Produksi — {$productName}"
+        : parent::getTitle();
+    }
 }

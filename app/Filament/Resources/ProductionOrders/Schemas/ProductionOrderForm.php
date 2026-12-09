@@ -74,16 +74,16 @@ class ProductionOrderForm
 
                     Select::make('status')
                         ->options([
-                            'planned'   => 'Planned',
-                            'cutting'   => 'Cutting',
-                            'sewing'    => 'Sewing',
-                            'finishing' => 'Finishing',
-                            'completed' => 'Completed',
+                            'Draft'   => 'Draft',
+                            'Potong'   => 'Potong',
+                            'Jahit'    => 'Jahit',
+                            'Finishing' => 'Finishing',
+                            'Selesai' => 'Selesai',
                             'canceled'  => 'Canceled',
                         ])
-                        ->disableOptionWhen(fn (string $value) => $value === 'completed')
+                        ->disableOptionWhen(fn (string $value) => $value === 'Selesai')
                         ->helperText('Completed hanya lewat tombol Selesaikan Produksi.')
-                        ->default('planned')
+                        ->default('Draft')
                         ->required(),
 
                     TextInput::make('note')
@@ -192,9 +192,10 @@ class ProductionOrderForm
                                 Select::make('task_type')
                                     ->label('Tahap')
                                     ->options([
-                                        'cutting'   => 'Cutting',
-                                        'sewing'    => 'Sewing',
-                                        'finishing' => 'Finishing',
+                                        'Potong'   => 'Potong',
+                                        'Jahit'    => 'Jahit',
+                                        'Finishing' => 'Finishing',
+                                        'Laundry' => 'Laundry',
                                     ])
                                     ->disabled(fn (Get $get) => filled($get('payroll_id')))
                                     ->required(),
@@ -232,8 +233,7 @@ class ProductionOrderForm
 
                                 TextInput::make('total_amount')
                                     ->label('Total Upah')
-                                    ->numeric()
-                                    ->prefix('Rp')
+                                    ->prefix('Rp ')
                                     ->default(0)
                                     ->readOnly()
                                     ->dehydrated(),
@@ -248,7 +248,6 @@ class ProductionOrderForm
                             ->mutateRelationshipDataBeforeSaveUsing(fn (array $data) => self::withTotal($data)),
                     ]),
 
-                    // ───────── 3. Hasil produksi ─────────
                     Tab::make('Hasil Produksi')->schema([
                         Repeater::make('outputs')
                             ->label('Hasil per Varian')

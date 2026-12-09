@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ChartOfAccounts\Tables;
 
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
@@ -16,14 +17,15 @@ class ChartOfAccountsTable
     {
         return $table
             ->columns([
-                TextColumn::make('parent.code'),
-                TextColumn::make('code'),
-                TextColumn::make('name'),
-                TextColumn::make('type'),
-                TextColumn::make('normal_balance'),
-                ToggleColumn::make('is_postable'),
-                ToggleColumn::make('is_active'),
-                TextColumn::make('description'),
+                TextColumn::make('no')->label('No.')->rowIndex(),
+                TextColumn::make('parent.code')->label('Parent'),
+                TextColumn::make('code')->label('Kode'),
+                TextColumn::make('name')->label('Nama'),
+                TextColumn::make('type')->label('Tipe'),
+                TextColumn::make('normal_balance')->label('Tipe Akun'),
+                ToggleColumn::make('is_postable')->label('Status Post'),
+                ToggleColumn::make('is_active')->label('Statsu Aktif'),
+                TextColumn::make('description')->label('Deskripsi'),
             ])
             ->filters([
                 //
@@ -31,6 +33,7 @@ class ChartOfAccountsTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

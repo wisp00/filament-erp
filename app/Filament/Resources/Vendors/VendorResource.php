@@ -27,6 +27,12 @@ class VendorResource extends Resource
 
     protected static ?string $recordTitleAttribute = 'Vendor';
 
+    protected static ?string $navigationLabel = 'Daftar Vendor';
+
+    protected static ?string $pluralModelLabel = 'Daftar Vendor';
+
+    protected static ?int $navigationSort = 2;
+
     public static function form(Schema $schema): Schema
     {
         return VendorForm::configure($schema);

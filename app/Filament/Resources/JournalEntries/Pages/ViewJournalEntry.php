@@ -18,6 +18,11 @@ class ViewJournalEntry extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('back')
+                ->label('Kembali')
+                ->color('info')
+                ->icon('heroicon-o-arrow-left')
+                ->url(static::getResource()::getUrl('index')),
             Action::make('reverse')
                 ->label('Balik Jurnal')
                 ->icon('heroicon-o-arrow-uturn-left')

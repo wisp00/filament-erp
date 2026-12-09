@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Material;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class MaterialStockMovement extends Model
@@ -37,5 +38,10 @@ class MaterialStockMovement extends Model
     public function reference(): MorphTo
     {
         return $this->morphTo();
+    }
+
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(MaterialStockMovement::class);
     }
 }

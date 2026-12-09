@@ -26,6 +26,12 @@ class CustomerResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::UserGroup;
 
     protected static ?string $recordTitleAttribute = 'Customer';
+    
+    protected static ?string $navigationLabel = 'Daftar Kustomer';
+
+    protected static ?string $pluralModelLabel = 'Daftar Pelanggan';
+
+    protected static ?int $navigationSort = 1;
 
     // protected static ?string $navigationSort = 1;
 

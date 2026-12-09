@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Payrolls;
 use App\Filament\Resources\Payrolls\Pages\CreatePayroll;
 use App\Filament\Resources\Payrolls\Pages\EditPayroll;
 use App\Filament\Resources\Payrolls\Pages\ListPayrolls;
+use App\Filament\Resources\Payrolls\RelationManagers\ProductionTaskRelationManager;
 use App\Filament\Resources\Payrolls\Schemas\PayrollForm;
 use App\Filament\Resources\Payrolls\Tables\PayrollsTable;
 use App\Models\Payroll;
@@ -15,11 +16,13 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
+
 class PayrollResource extends Resource
 {
     protected static ?string $model = Payroll::class;
 
     protected static ?string $navigationLabel = 'Gaji';
+    protected static ?string $pluralModelLabel = 'Gaji';
 
     protected static string|UnitEnum|null $navigationGroup = 'Finance';
 
@@ -38,7 +41,7 @@ class PayrollResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ProductionTaskRelationManager::class,
         ];
     }
 

@@ -18,20 +18,23 @@ class CustomersTable
     {
         return $table
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('no')
+                    ->label('No.')
+                    ->rowIndex(),
+                TextColumn::make('name')->label('Nama Pelanggan')
                     ->searchable(),
-                TextColumn::make('address'),    
+                TextColumn::make('address')->label('Alamat'),    
                 TextColumn::make('phone_number')
-                    ->label('Nomor Telepon')
+                    ->label('No.Telepon')
                     ->searchable(),
                 TextColumn::make('email')
-                    ->label('Email address'),
-                TextColumn::make('contact_person')
+                    ->label('Email'),
+                TextColumn::make('contact_person')->label('PIC')
                     ->searchable(),
-                ToggleColumn::make('is_active')
-                    ->label('Active Status')
-                    ->onColor('success')
-                    ->offcOLOR('danger'),
+                // ToggleColumn::make('is_active')
+                //     ->label('Active Status')
+                //     ->onColor('success')
+                //     ->offcOLOR('danger'),
             
                 TextColumn::make('created_at')
                     ->dateTime()

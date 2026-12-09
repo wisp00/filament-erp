@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Materials\Schemas;
 
 use App\Models\Material;
 use App\Models\PurchaseItem;
+use App\Models\MaterialStockMovement;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;

@@ -26,4 +26,12 @@ class ViewSale extends ViewRecord
             EditAction::make(),
         ];
     }
+    
+    public function getTitle(): string
+    {
+        $sku = $this->record?->sku;
+        return $sku
+        ? "{$sku}"
+        : parent::getTitle();
+    }
 }

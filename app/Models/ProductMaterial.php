@@ -13,14 +13,15 @@ class ProductMaterial extends Model
     [
         'production_order_id',
         'material_id',
-        'planned_quantity',
+        'planned_quantity', //needed change or remove
         'actual_quantity',
         'unit_cost',
     ];
 
     protected function casts(): array{
-        [
+        return[
         'unit_cost'=> 'decimal:2',
+        'quantity_per_unit' => 'decimal:2',
         ];
     }
 

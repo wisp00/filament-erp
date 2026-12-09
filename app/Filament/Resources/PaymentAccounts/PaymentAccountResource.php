@@ -21,6 +21,8 @@ class PaymentAccountResource extends Resource
 
     protected static ?string $navigationLabel = 'Informasi Aset';
 
+    protected static ?string $pluralModelLabel = 'Informasi Akun';
+
     protected static string|UnitEnum|null $navigationGroup = 'Finance';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::CreditCard;

@@ -15,7 +15,8 @@ return new class extends Migration
         Schema::create('payrolls', function (Blueprint $table) {
             $table->id();
             $table->foreignId('employee_id')->constrained('employees');
-            $table->unique(['employee_id', 'period']);
+            $table->string('period', 7);                 // YYYY-MM
+            $table->index(['employee_id', 'period']);    // plain index, NOT unique
             $table->date('payment_date');
             $table->decimal('base_salary', 15, 2)->default(0);
             $table->decimal('production_wages', 15, 2)->default(0);

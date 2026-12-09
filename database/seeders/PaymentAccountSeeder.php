@@ -53,7 +53,7 @@ class PaymentAccountSeeder extends Seeder
             [
                 'chart_of_account_id' => $bankAccount->id ?? null,
                 'name' => 'QRIS & E-Wallet Usaha',
-                'type' => 'ewallet', // matches the schema option in your SaleForm
+                'type' => 'ewallet',
                 'account_number' => '08112345678',
                 'account_holder' => 'PT Nusantara Apparel',
                 'current_balance' => 0.00,

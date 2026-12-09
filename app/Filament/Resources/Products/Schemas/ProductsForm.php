@@ -44,21 +44,20 @@ class ProductsForm
                         ->schema([
                             TextInput::make('sku')
                                 ->required(),
-                            Select::make('size')
-                                ->options([
-                                    'xxs' => 'XXS', 'xs' => 'XS', 's' => 'S', 'm' => 'M','M/L/XL-SERI',
-                                    'l' => 'L', 'xl' => 'XL', 'xxl' => 'XXL', 'xxxl' => 'XXXL', 
+                            TextInput::make('size')
+                                ->datalist([
+                                    'xxs' => 'XXS', 'xs' => 'XS', 's' => 'S', 'm' => 'M','M/L/XL-SERI'=> 'M/L/XL-SERI',
+                                    'l' => 'L', 'xl' => 'XL', 'xxl' => 'XXL', 'xxxl' => 'XXXL', 'monya'=> 'monya', 
                                 ])
-                                ->default('m')
-                                ->createOptionForm([
-                                    TextInput::make('custom_uom')
-                                        ->label('Satuan Baru')
-                                        ->required(),
-                                ])
-                                ->createOptionUsing(function (array $data): string {
-                                    // Returns the string the user typed so it can be saved to your database column
-                                    return $data['custom_uom']; 
-                                })
+                                // ->default('m')
+                                // ->createOptionForm([
+                                //     TextInput::make('custom_uom')
+                                //         ->label('Satuan Baru')
+                                //         ->required(),
+                                // ])
+                                // ->createOptionUsing(function (array $data): string {
+                                //     return $data['custom_uom']; 
+                                // })
                                 ->helperText('Satu satuan untuk pembelian, BOM, dan stok.')
                                 ->required(),
                             TextInput::make('color'),

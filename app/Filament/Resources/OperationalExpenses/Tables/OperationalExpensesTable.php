@@ -21,6 +21,10 @@ class OperationalExpensesTable
         return $table
             ->defaultSort('expense_date', 'desc')
             ->columns([
+                TextColumn::make('no')
+                    ->label('No.')
+                    ->rowIndex(),
+                    
                 TextColumn::make('expense_date')
                     ->label('Tanggal')
                     ->date('d M Y')

@@ -22,4 +22,12 @@ class ViewChartOfAccount extends ViewRecord
             EditAction::make()
         ];
     }
+
+    public function getTitle(): string
+    {
+        $code = $this->record?->code;
+        return $code
+        ? "COA — {$code}"
+        : parent::getTitle();
+    }
 }

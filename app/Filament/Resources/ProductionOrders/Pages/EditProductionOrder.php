@@ -8,6 +8,9 @@ use App\Models\ProductionOrder;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
+use App\Filament\Widgets\ProductionOrderMaterialsTable;
+use App\Filament\Widgets\ProductionOrderProgress;
+use App\Filament\Widgets\ProductionOrderWagesTable;
 
 class EditProductionOrder extends EditRecord
 {
@@ -28,8 +31,27 @@ class EditProductionOrder extends EditRecord
             ->visible(fn (ProductionOrder $record) => $record->status !== 'completed'),
         ];
     }
+
+    protected function getHeaderWidgets(): array
+    {
+        return [ProductionOrderProgress::class];
+    }
+
+    protected function getFooterWidgets(): array
+    {
+        return [
+            ProductionOrderWagesTable::class,
+            ProductionOrderMaterialsTable::class,
+        ];
+    }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');
+    }
+
+    protected function afterSave(): void
+    {
+        $this->dispatch('production-order-saved');
     }
 }

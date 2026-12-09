@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('code')->unique();
             $table->string('category')->index();
-            $table->string('material_type');
+            $table->string('material_type')->nullable();
             $table->string('variety')->nullable();
             $table->string('color')->nullable();
             $table->integer('gsm')->nullable();
@@ -27,7 +27,6 @@ return new class extends Migration
             $table->timestamps();
         });
     }   
-
     /**
      * Reverse the migrations.
      */

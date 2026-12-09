@@ -23,6 +23,14 @@ class ProductCategoryResource extends Resource
 
     protected static string|UnitEnum|null $navigationGroup = 'Catalog & Inventory';
 
+    protected static ?string $navigationLabel = 'Kategori Produk';
+
+    protected static ?string $modelLabel = 'Kategori Produk';
+
+    protected static ?string $pluralModelLabel = 'Kategori Produk';
+
+    protected static ?int $navigationSort = 7;
+
     public static function form(Schema $schema): Schema
     {
         return ProductCategoryForm::configure($schema);

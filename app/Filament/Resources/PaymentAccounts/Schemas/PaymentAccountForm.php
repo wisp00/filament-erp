@@ -20,19 +20,19 @@ class PaymentAccountForm
                     ->searchable(['code', 'name'])
                     ->preload()
                     ->required(),
-                TextInput::make('name')->label('Nama')->required(),
-                Select::make('type')
+                TextInput::make('name')->label('Nama')->placeholder('e.g Bank Mandiri, e-wallet Gopay')->required(),
+                Select::make('type')->label('Tipe')
                     ->options([
-                        'cash'        => 'Cash',
-                        'bank'        => 'Bank',
-                        'credit_card' => 'Credit Card',
-                        'ewallet'     => 'e-Wallet',
-                        'giro'        => 'Giro',
+                        'Cash'        => 'Cash',
+                        'Bank'        => 'Bank',
+                        'Credit_card' => 'Credit Card',
+                        'e-wallet'     => 'e-Wallet',
+                        'Giro'        => 'Giro',
                     ])
                     ->default('cash')
                     ->required(),
-                TextInput::make('account_number')->label('No. Rekening'),   // not ->numeric(): it strips leading zeros
-                TextInput::make('account_holder')->label('Atas Nama'),
+                TextInput::make('account_number')->label('No. Rekening')->placeholder('e.g 08126735222'),
+                TextInput::make('account_holder')->label('Atas Nama')->placeholder('Atas nama rekening'),
                 TextInput::make('current_balance')
                     ->label('Saldo')
                     ->prefix('Rp')

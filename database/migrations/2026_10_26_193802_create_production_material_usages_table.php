@@ -15,8 +15,8 @@ return new class extends Migration
         Schema::create('production_material_usages', function (Blueprint $table) {
             $table->id();
             $table->foreignId('production_order_id')->constrained('production_orders')->cascadeOnDelete();
-            $table->foreignId('material_id')->constrained('materials')->unique();
-            $table->decimal('planned_quantity',15, 2);
+            $table->foreignId('material_id')->constrained('materials');
+            $table->decimal('planned_quantity',15, 2); //apui planned, rumit
             $table->decimal('actual_quantity',15, 2)->default(0);
             $table->decimal('unit_cost', 15, 2);
             $table->timestamps();

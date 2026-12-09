@@ -30,19 +30,19 @@ class PurchaseInfoList
                         ->label('Status')
                         ->badge()
                         ->formatStateUsing(fn (string $state) => match ($state) {
-                            'draft'     => 'Draft',
-                            'confirmed' => 'Dikonfirmasi',
-                            'shipped'   => 'Dikirim',
-                            'completed' => 'Selesai',
-                            'canceled'  => 'Dibatalkan',
+                            'Draft'    => 'Draft',
+                            'Dipesan'  => 'Dipesan',
+                            'Dikirim' => 'Dikirim',
+                            'Diterima' => 'Diterima',
+                            'Dibatalkan' => 'Dibatalkan',
                             default     => $state,
                         })
                         ->color(fn (string $state) => match ($state) {
-                            'draft'     => 'gray',
-                            'confirmed' => 'info',
-                            'shipped'   => 'warning',
-                            'completed' => 'success',
-                            'canceled'  => 'danger',
+                            'Draft'    => 'gray',
+                            'Dipesan'  => 'amber',
+                            'Dikirim' => 'info',
+                            'Diterima' => 'success',
+                            'Dibatalkan' => 'danger',
                             default     => 'gray',
                         }),
                     
@@ -65,16 +65,17 @@ class PurchaseInfoList
                 TextEntry::make('amount_paid')->label('Total Dibayar')->money('IDR'),
                 TextEntry::make('payment_status')->label('Status Bayar')->badge()
                     ->formatStateUsing(fn (string $state) => match ($state) {
-                        'unpaid'  => 'Belum Lunas',
-                        'partial' => 'Sebagian',
-                        'paid'    => 'Lunas',
-                        'giro'    => 'Giro',
+                        'Belum Bayar'  => 'Belum Lunas',
+                        'Sebagian' => 'Sebagian',
+                        'Lunas'    => 'Lunas',
+                        'Giro'    => 'Giro',
                         default   => $state,
                     })
                     ->color(fn (string $state) => match ($state) {
-                        'unpaid'  => 'danger',
-                        'partial' => 'warning',
-                        'paid'    => 'success',
+                        'Belum Bayar'  => 'danger',
+                        'Sebagian' => 'warning',
+                        'Lunas'    => 'success',
+                        'Giro' => 'info',
                         default   => 'info',
                     }),
             ])->columns(3)->columnSpanFull(),

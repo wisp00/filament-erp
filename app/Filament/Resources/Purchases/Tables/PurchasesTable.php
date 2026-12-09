@@ -16,32 +16,49 @@ class PurchasesTable
     {
         return $table
             ->columns([
-                TextColumn::make('purchase_number'),
-                TextColumn::make('vendor.name'),
-                TextColumn::make('vendor_invoice_number'),
+                TextColumn::make('no')
+                    ->label('No.')
+                    ->rowIndex(),
+                TextColumn::make('purchase_number')->label('Nomor Pembelian')->searchable()->sortable(),
+                TextColumn::make('vendor.name')->label('Vendor')->searchable()->sortable(),
+                TextColumn::make('vendor_invoice_number')->label('No Resi Vendor'),
                 TextColumn::make('purchase_date')
-                ->date('d/m/Y'),
+                ->date('d/m/Y')->label('Tanggal Transaksi')->sortable(),
                 TextColumn::make('due_date')
-                ->date('d/m/Y'),
+                ->date('d/m/Y')->label('Tanggal Tempo')->sortable(),
                 TextColumn::make('subtotal')
-                ->money('IDR'),
+                ->money('IDR')->label('Subtotal'),
                 TextColumn::make('discount')
-                ->money('IDR'),
-                TextColumn::make('status'),
-                TextColumn::make('payment_status'),
+                ->money('IDR')->label('Diskon'),
+                TextColumn::make('status')->badge()->sortable()
+                ->color(fn (string $state) => match ($state) {
+                        'Draft'    => 'gray',
+                        'Dipesan'  => 'amber',
+                        'Dikirim' => 'info',
+                        'Diterima' => 'success',
+                        'Dibatalkan' => 'danger',
+                        default     => 'gray',
+                    }),
+                TextColumn::make('payment_status')->label('Status Pembayaran')->badge()->sortable()
+                 ->color(fn (string $state) => match ($state) {
+                        'Belum Bayar'    => 'danger',
+                        'Sebagian'  => 'info',
+                        'Lunas' => 'success',
+                        default     => 'info',
+                    }),
                 TextColumn::make('shipping_cost')
                 ->money('IDR')
-                ->numeric(),
+                ->numeric()->label('Biaya Pengiriman'),
                 TextColumn::make('tax')
                 ->money('IDR')
-                ->numeric(),
+                ->numeric()->label('Pajak'),
                 TextColumn::make('total')
                 ->money('IDR')
-                ->numeric(),
+                ->numeric()->label('Total Transaksi'),
                 TextColumn::make('amount_paid')
                 ->money('IDR')
-                ->numeric(),
-                TextColumn::make('note'),
+                ->numeric()->label('Total Dibayar'),
+                TextColumn::make('note')->label('Catatan'),
                 TextColumn::make('creator.name')
                 ->label('Dibuat Oleh') // "Created By"
                 ->searchable()
