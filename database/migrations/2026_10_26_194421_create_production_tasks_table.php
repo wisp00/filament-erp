@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('production_order_id')->constrained('production_orders')->cascadeOnDelete();
             $table->foreignId('employee_id')->constrained('employees');
-            $table->string('task_type'); //cutting, sewing, finishing
+            $table->string('task_type'); // cutting, sewing, finishing
             $table->integer('quantity');
             $table->decimal('rate', 15, 2);
             $table->decimal('total_amount', 15, 2);

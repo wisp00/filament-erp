@@ -44,9 +44,9 @@ class UpcomingDeadlineTable extends TableWidget
                         $today = now(self::TZ);
 
                         return match (true) {
-                            $due < $today->toDateString()                     => 'danger',
+                            $due < $today->toDateString() => 'danger',
                             $due <= $today->copy()->addDays(3)->toDateString() => 'warning',
-                            default                                           => 'gray',
+                            default => 'gray',
                         };
                     }),
 
@@ -54,42 +54,42 @@ class UpcomingDeadlineTable extends TableWidget
                     ->label('Status')
                     ->badge()
                     ->formatStateUsing(fn (string $state) => match ($state) {
-                        'draft'     => 'Draft',
+                        'draft' => 'Draft',
                         'confirmed' => 'Dikonfirmasi',
-                        'shipped'   => 'Dikirim',
+                        'shipped' => 'Dikirim',
                         'completed' => 'Selesai',
-                        'canceled'  => 'Dibatalkan',
-                        default     => $state,
+                        'canceled' => 'Dibatalkan',
+                        default => $state,
                     })
                     ->color(fn (string $state) => match ($state) {
-                        'draft'     => 'gray',
+                        'draft' => 'gray',
                         'confirmed' => 'info',
-                        'shipped'   => 'warning',
+                        'shipped' => 'warning',
                         'completed' => 'success',
-                        default     => 'danger',
+                        default => 'danger',
                     }),
 
                 TextColumn::make('payment_status')
                     ->label('Pembayaran')
                     ->badge()
                     ->formatStateUsing(fn (string $state) => match ($state) {
-                        'unpaid'  => 'Belum Lunas',
+                        'unpaid' => 'Belum Lunas',
                         'partial' => 'Sebagian',
-                        'paid'    => 'Lunas',
-                        'giro'    => 'Giro',
-                        default   => $state,
+                        'paid' => 'Lunas',
+                        'giro' => 'Giro',
+                        default => $state,
                     })
                     ->color(fn (string $state) => match ($state) {
-                        'unpaid'  => 'danger',
+                        'unpaid' => 'danger',
                         'partial' => 'warning',
-                        'paid'    => 'success',
-                        default   => 'info',
+                        'paid' => 'success',
+                        default => 'info',
                     }),
 
                 TextColumn::make('outstanding')
                     ->label('Sisa Tagihan')
                     ->state(fn (Sale $record) => max(0, (float) $record->total - (float) $record->amount_paid))
-                    ->formatStateUsing(fn ($state) => 'Rp ' . number_format((float) $state, 0, ',', '.'))
+                    ->formatStateUsing(fn ($state) => 'Rp '.number_format((float) $state, 0, ',', '.'))
                     ->alignEnd(),
             ])
             ->recordActions([

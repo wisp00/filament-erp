@@ -35,7 +35,7 @@ class PaymentAccount extends Model
     {
         return $this->hasMany(Payroll::class);
     }
-    
+
     public function purchasePayments(): HasMany
     {
         return $this->hasMany(PurchasePayment::class);

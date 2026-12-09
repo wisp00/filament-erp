@@ -19,8 +19,8 @@ return new class extends Migration
             $table->foreignId('employee_id')->constrained('employees');
             $table->date('order_date')->index();
             $table->date('delivery_date');
-            $table->string('status')->default('draft'); //pending, confirmed, shipped, delivered, canceled,completed
-            $table->string('payment_status')->default('unpaid'); //paid, unpaid, partial
+            $table->string('status')->default('draft'); // pending, confirmed, shipped, delivered, canceled,completed
+            $table->string('payment_status')->default('unpaid'); // paid, unpaid, partial
             $table->decimal('subtotal', 15, 2)->default(0);
             $table->decimal('discount', 15, 2)->default(0);
             $table->decimal('shipping_fee', 15, 2)->default(0);

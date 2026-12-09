@@ -29,7 +29,7 @@ class SaleStatsOverview extends StatsOverviewWidget
                 ->first();
 
             $stats[] = Stat::make($label, SalesReport::rupiah($row->sale_revenue))
-                ->description(number_format((int) $row->sale_count, 0, ',', '.') . ' penjualan')
+                ->description(number_format((int) $row->sale_count, 0, ',', '.').' penjualan')
                 ->descriptionIcon('heroicon-m-shopping-cart');
         }
 

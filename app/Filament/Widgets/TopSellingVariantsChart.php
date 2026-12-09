@@ -25,8 +25,8 @@ class TopSellingVariantsChart extends ChartWidget
     {
         return [
             'this_month' => 'Bulan ini',
-            'this_year'  => 'Tahun ini',
-            'all_time'   => 'Semua waktu',
+            'this_year' => 'Tahun ini',
+            'all_time' => 'Semua waktu',
         ];
     }
 
@@ -66,16 +66,16 @@ class TopSellingVariantsChart extends ChartWidget
 
         return [
             'datasets' => [[
-                'label'           => 'Qty Terjual',
-                'data'            => $rows->map(fn ($row) => (int) $row->qty)->all(),
-                'revenue'         => $rows->map(fn ($row) => (float) $row->revenue)->all(),
+                'label' => 'Qty Terjual',
+                'data' => $rows->map(fn ($row) => (int) $row->qty)->all(),
+                'revenue' => $rows->map(fn ($row) => (float) $row->revenue)->all(),
                 'backgroundColor' => '#3b82f6',
             ]],
             'labels' => $rows->map(function ($row) use ($variants) {
                 $variant = $variants->get($row->variant_id);
 
                 return $variant
-                    ? "{$variant->product?->name} (" . strtoupper((string) $variant->size) . "/{$variant->color})"
+                    ? "{$variant->product?->name} (".strtoupper((string) $variant->size)."/{$variant->color})"
                     : "Varian #{$row->variant_id}";
             })->all(),
         ];

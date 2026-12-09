@@ -37,7 +37,7 @@ class Sale extends Model
             'amount_paid' => 'decimal:2',
         ];
     }
-    
+
     protected static function booted(): void
     {
         static::creating(function (Sale $sale) {
@@ -46,6 +46,7 @@ class Sale extends Model
             }
         });
     }
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);

@@ -27,7 +27,7 @@ class ListProductionOrders extends ListRecords
         return [
             $this->exportAction(),
             CreateAction::make(),
-            
+
         ];
     }
 
@@ -90,7 +90,7 @@ class ListProductionOrders extends ListRecords
                     ->label('Format file')
                     ->options([
                         'xlsx' => 'Excel (.xlsx), 4 sheet',
-                        'csv'  => 'CSV, 1 tabel',
+                        'csv' => 'CSV, 1 tabel',
                     ])
                     ->default('xlsx')
                     ->live()
@@ -99,10 +99,10 @@ class ListProductionOrders extends ListRecords
                 Select::make('csv_sheet')
                     ->label('Isi CSV')
                     ->options([
-                        'orders'    => 'Order produksi',
-                        'outputs'   => 'Hasil produksi',
+                        'orders' => 'Order produksi',
+                        'outputs' => 'Hasil produksi',
                         'materials' => 'Pemakaian bahan',
-                        'tasks'     => 'Upah tugas',
+                        'tasks' => 'Upah tugas',
                     ])
                     ->default('orders')
                     ->visible(fn (Get $get) => $get('format') === 'csv'),

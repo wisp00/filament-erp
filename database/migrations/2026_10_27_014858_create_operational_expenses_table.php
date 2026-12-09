@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->string('receipt_path')->nullable();
             $table->foreignId('employee_id')->nullable()->constrained('employees')->nullOnDelete();
-            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete(); //creted by
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete(); // creted by
             $table->timestamps();
         });
         DB::statement('ALTER TABLE operational_expenses ADD CONSTRAINT expense_amount_posistive CHECK (AMOUNT > 0 )');

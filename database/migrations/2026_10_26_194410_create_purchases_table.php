@@ -21,8 +21,8 @@ return new class extends Migration
             $table->date('due_date');
             $table->decimal('subtotal', 15, 2)->default(0);
             $table->decimal('discount', 15, 2)->default(0);
-            $table->string('status')->default('draft'); //draft, ordered, received, canceled
-            $table->string('payment_status')->default9('unpaid'); //unpaid, partial, paid
+            $table->string('status')->default('draft'); // draft, ordered, received, canceled
+            $table->string('payment_status')->default9('unpaid'); // unpaid, partial, paid
             $table->decimal('shipping_cost', 15, 2)->default(0);
             $table->decimal('tax', 15, 2)->nullable();
             $table->decimal('total', 15, 2)->default(0);

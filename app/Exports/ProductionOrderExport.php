@@ -16,9 +16,9 @@ class ProductionOrderExport
 {
     /** Which date the period filter applies to. */
     public const DATE_FIELDS = [
-        'start_date'            => 'Tanggal mulai',
+        'start_date' => 'Tanggal mulai',
         'estimated_finish_date' => 'Estimasi selesai',
-        'actual_finish_date'    => 'Selesai aktual',
+        'actual_finish_date' => 'Selesai aktual',
     ];
 
     private const CSV_SHEETS = ['orders', 'outputs', 'materials', 'tasks'];
@@ -57,11 +57,11 @@ class ProductionOrderExport
 
     public function filename(): string
     {
-        $base = 'laporan-produksi_' . $this->from->format('Y-m-d') . '_' . $this->until->format('Y-m-d');
+        $base = 'laporan-produksi_'.$this->from->format('Y-m-d').'_'.$this->until->format('Y-m-d');
 
         return $this->format === 'csv'
-            ? $base . '_' . $this->csvSheet . '.csv'
-            : $base . '.xlsx';
+            ? $base.'_'.$this->csvSheet.'.csv'
+            : $base.'.xlsx';
     }
 
     public function contentType(): string
@@ -125,10 +125,10 @@ class ProductionOrderExport
     public function sheetsFor(Collection $orders): array
     {
         return [
-            'orders'    => $this->ordersSheet($orders),
-            'outputs'   => $this->outputsSheet($orders),
+            'orders' => $this->ordersSheet($orders),
+            'outputs' => $this->outputsSheet($orders),
             'materials' => $this->materialsSheet($orders),
-            'tasks'     => $this->tasksSheet($orders),
+            'tasks' => $this->tasksSheet($orders),
         ];
     }
 
@@ -203,7 +203,7 @@ class ProductionOrderExport
         };
 
         return [
-            'name'    => 'Order Produksi',
+            'name' => 'Order Produksi',
             'columns' => [
                 ['No. Produksi', 'text', 14],
                 ['Produk', 'text', 28],
@@ -228,11 +228,11 @@ class ProductionOrderExport
                 ['Upah Belum Dibayar (Rp)', 'money', 23],
                 ['Catatan', 'text', 30],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             // by reference: an arrow fn would copy $t before any row was counted
             'totals' => function () use (&$t) {
                 return [
-                    'TOTAL (' . (int) $t['count'] . ' order)', null, null, null, null, null, null, null, null,
+                    'TOTAL ('.(int) $t['count'].' order)', null, null, null, null, null, null, null, null,
                     (int) $t['target'], (int) $t['good'], (int) $t['bad'],
                     self::fraction($t['bad'], $t['good'] + $t['bad']),
                     self::fraction($t['good'], $t['target']),
@@ -274,7 +274,7 @@ class ProductionOrderExport
         };
 
         return [
-            'name'    => 'Hasil Produksi',
+            'name' => 'Hasil Produksi',
             'columns' => [
                 ['No. Produksi', 'text', 14],
                 ['Produk', 'text', 28],
@@ -286,7 +286,7 @@ class ProductionOrderExport
                 ['Qty Cacat (pcs)', 'int', 16],
                 ['Reject (%)', 'percent', 11],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             'totals' => function () use (&$t) {
                 return ['TOTAL', null, null, null, null, null, $t['good'], $t['bad'], self::fraction($t['bad'], $t['good'] + $t['bad'])];
             },
@@ -324,7 +324,7 @@ class ProductionOrderExport
         };
 
         return [
-            'name'    => 'Pemakaian Bahan',
+            'name' => 'Pemakaian Bahan',
             'columns' => [
                 ['No. Produksi', 'text', 14],
                 ['Produk', 'text', 28],
@@ -337,7 +337,7 @@ class ProductionOrderExport
                 ['Biaya Rencana (Rp)', 'money', 19],
                 ['Biaya Aktual (Rp)', 'money', 18],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             'totals' => function () use (&$t) {
                 return ['TOTAL', null, null, null, null, null, null, null, $t['planned'], $t['actual']];
             },
@@ -371,7 +371,7 @@ class ProductionOrderExport
         };
 
         return [
-            'name'    => 'Upah Tugas',
+            'name' => 'Upah Tugas',
             'columns' => [
                 ['No. Produksi', 'text', 14],
                 ['Produk', 'text', 28],
@@ -384,7 +384,7 @@ class ProductionOrderExport
                 ['Status Bayar', 'text', 15],
                 ['Periode Slip', 'text', 13],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             'totals' => function () use (&$t) {
                 return ['TOTAL', null, null, null, null, $t['qty'], null, $t['amount'], null, null];
             },
@@ -395,7 +395,7 @@ class ProductionOrderExport
 
     private static function orderLabel($order): string
     {
-        return 'PO-' . str_pad((string) $order->order_number, 4, '0', STR_PAD_LEFT);
+        return 'PO-'.str_pad((string) $order->order_number, 4, '0', STR_PAD_LEFT);
     }
 
     /** part / whole as a fraction (0.032 = 3.2%), 0 when there is no whole. */
@@ -415,7 +415,7 @@ class ProductionOrderExport
 
         $end = match (true) {
             $stage === 'completed' => $order->actual_finish_date ? self::day($order->actual_finish_date) : null,
-            default                => self::day((new DateTimeImmutable('now', new DateTimeZone(ChartPeriod::TZ)))->format('Y-m-d')),
+            default => self::day((new DateTimeImmutable('now', new DateTimeZone(ChartPeriod::TZ)))->format('Y-m-d')),
         };
 
         return ($end && $end > $due) ? (int) $due->diff($end)->days : 0;

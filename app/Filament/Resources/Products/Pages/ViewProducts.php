@@ -15,17 +15,18 @@ class ViewProducts extends ViewRecord
     {
         return [
             Action::make('back')
-            ->label('Kembali')
-            ->color('info')
-            ->icon('heroicon-o-arrow-left')
-            ->url(static::getResource()::getUrl('index')),
+                ->label('Kembali')
+                ->color('info')
+                ->icon('heroicon-o-arrow-left')
+                ->url(static::getResource()::getUrl('index')),
             EditAction::make(),
         ];
     }
-    
+
     public function getTitle(): string
     {
         $name = $this->record?->name;
+
         return $name
         ? "{$name}"
         : parent::getTitle();

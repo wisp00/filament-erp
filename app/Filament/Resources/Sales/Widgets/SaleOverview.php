@@ -16,12 +16,12 @@ class SaleOverview extends BaseWidget
                 ->descriptionIcon('heroicon-m-shopping-bag')
                 ->color('info'),
 
-            Stat::make('Total Pendapatan', 'Rp ' . number_format(Sale::sum('total'), 0, ',', '.'))
+            Stat::make('Total Pendapatan', 'Rp '.number_format(Sale::sum('total'), 0, ',', '.'))
                 ->description('Total kotor penjualan')
                 ->descriptionIcon('heroicon-m-arrow-trending-up')
                 ->color('success'),
 
-            Stat::make('Belum Lunas', 'Rp ' . number_format(Sale::where('payment_status', '!=', 'paid')->sum('total') - Sale::where('payment_status', '!=', 'paid')->sum('amount_paid'), 0, ',', '.'))
+            Stat::make('Belum Lunas', 'Rp '.number_format(Sale::where('payment_status', '!=', 'paid')->sum('total') - Sale::where('payment_status', '!=', 'paid')->sum('amount_paid'), 0, ',', '.'))
                 ->description('Sisa tagihan pelanggan')
                 ->descriptionIcon('heroicon-m-exclamation-circle')
                 ->color('danger'),

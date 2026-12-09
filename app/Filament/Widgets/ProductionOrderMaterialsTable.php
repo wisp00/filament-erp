@@ -41,12 +41,12 @@ class ProductionOrderMaterialsTable extends TableWidget
 
                 TextColumn::make('planned_quantity')
                     ->label('Rencana')
-                    ->formatStateUsing(fn ($state, $record) => $qty($state) . ' ' . $record->material?->uom)
+                    ->formatStateUsing(fn ($state, $record) => $qty($state).' '.$record->material?->uom)
                     ->alignEnd(),
 
                 TextColumn::make('actual_quantity')
                     ->label('Aktual')
-                    ->formatStateUsing(fn ($state, $record) => $qty($state) . ' ' . $record->material?->uom)
+                    ->formatStateUsing(fn ($state, $record) => $qty($state).' '.$record->material?->uom)
                     ->alignEnd(),
 
                 TextColumn::make('variance')
@@ -55,12 +55,12 @@ class ProductionOrderMaterialsTable extends TableWidget
                         ? (float) $record->actual_quantity - (float) $record->planned_quantity
                         : null)
                     ->placeholder('-')
-                    ->formatStateUsing(fn ($state, $record) => ($state > 0 ? '+' : '') . $qty($state) . ' ' . $record->material?->uom)
+                    ->formatStateUsing(fn ($state, $record) => ($state > 0 ? '+' : '').$qty($state).' '.$record->material?->uom)
                     ->color(fn ($state) => match (true) {
                         $state === null => 'gray',
-                        $state > 0      => 'danger',    // used more than planned
-                        $state < 0      => 'success',   // saved material
-                        default         => 'gray',
+                        $state > 0 => 'danger',    // used more than planned
+                        $state < 0 => 'success',   // saved material
+                        default => 'gray',
                     })
                     ->alignEnd(),
 

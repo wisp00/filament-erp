@@ -49,11 +49,11 @@ class PurchaseExport
 
     public function filename(): string
     {
-        $base = 'laporan-pembelian_' . $this->from->format('Y-m-d') . '_' . $this->until->format('Y-m-d');
+        $base = 'laporan-pembelian_'.$this->from->format('Y-m-d').'_'.$this->until->format('Y-m-d');
 
         return $this->format === 'csv'
-            ? $base . '_' . $this->csvSheet . '.csv'
-            : $base . '.xlsx';
+            ? $base.'_'.$this->csvSheet.'.csv'
+            : $base.'.xlsx';
     }
 
     public function contentType(): string
@@ -112,9 +112,9 @@ class PurchaseExport
     {
         return [
             'purchases' => $this->purchasesSheet($purchases),
-            'items'     => $this->itemsSheet($purchases),
+            'items' => $this->itemsSheet($purchases),
             'materials' => $this->materialsSheet($purchases),
-            'vendors'   => $this->vendorsSheet($purchases),
+            'vendors' => $this->vendorsSheet($purchases),
         ];
     }
 
@@ -161,7 +161,7 @@ class PurchaseExport
         };
 
         return [
-            'name'    => 'Pembelian',
+            'name' => 'Pembelian',
             'columns' => [
                 ['No. Pembelian', 'text', 18],
                 ['Tanggal', 'date', 13],
@@ -182,11 +182,11 @@ class PurchaseExport
                 ['Dibuat Oleh', 'text', 18],
                 ['Catatan', 'text', 30],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             // by reference: an arrow fn would copy $t before any row was counted
             'totals' => function () use (&$t) {
                 return [
-                    'TOTAL (' . (int) $t['count'] . ' pembelian)', null, null, null, null, null, null,
+                    'TOTAL ('.(int) $t['count'].' pembelian)', null, null, null, null, null, null,
                     (int) $t['lines'], $t['subtotal'], $t['discount'], $t['shipping'], $t['tax'],
                     $t['total'], $t['paid'], $t['remaining'], null, null, null,
                 ];
@@ -221,7 +221,7 @@ class PurchaseExport
         };
 
         return [
-            'name'    => 'Detail Item',
+            'name' => 'Detail Item',
             'columns' => [
                 ['No. Pembelian', 'text', 18],
                 ['Tanggal', 'date', 13],
@@ -234,7 +234,7 @@ class PurchaseExport
                 ['Harga Satuan (Rp)', 'money', 18],
                 ['Total Baris (Rp)', 'money', 17],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             // no qty total: it would add up meters, kilos and pieces
             'totals' => function () use (&$t) {
                 return ['TOTAL', null, null, null, null, null, null, null, null, $t['amount']];
@@ -290,7 +290,7 @@ class PurchaseExport
         };
 
         return [
-            'name'    => 'Rekap Bahan',
+            'name' => 'Rekap Bahan',
             'columns' => [
                 ['Kode Bahan', 'text', 16],
                 ['Bahan', 'text', 30],
@@ -303,7 +303,7 @@ class PurchaseExport
                 ['Harga Tertinggi (Rp)', 'money', 20],
                 ['Pembelian Terakhir', 'date', 18],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             'totals' => function () use (&$t) {
                 return ['TOTAL', null, null, null, null, $t['amount'], null, null, null, null];
             },
@@ -346,7 +346,7 @@ class PurchaseExport
         };
 
         return [
-            'name'    => 'Rekap Vendor',
+            'name' => 'Rekap Vendor',
             'columns' => [
                 ['Vendor', 'text', 30],
                 ['Jumlah Pembelian', 'int', 17],
@@ -355,7 +355,7 @@ class PurchaseExport
                 ['Sisa Hutang (Rp)', 'money', 17],
                 ['Pembelian Terakhir', 'date', 18],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             'totals' => function () use (&$t) {
                 return ['TOTAL', (int) $t['count'], $t['total'], $t['paid'], $t['remaining'], null];
             },

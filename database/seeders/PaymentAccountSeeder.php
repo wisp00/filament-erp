@@ -63,7 +63,7 @@ class PaymentAccountSeeder extends Seeder
 
         foreach ($accounts as $account) {
             PaymentAccount::firstOrCreate(
-                ['name' => $account['name']], 
+                ['name' => $account['name']],
                 $account
             );
         }

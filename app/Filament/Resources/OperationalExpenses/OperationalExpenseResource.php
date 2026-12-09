@@ -7,8 +7,8 @@ use App\Filament\Resources\OperationalExpenses\Pages\EditOperationalExpense;
 use App\Filament\Resources\OperationalExpenses\Pages\ListOperationalExpenses;
 use App\Filament\Resources\OperationalExpenses\Pages\ViewOperationalExpense;
 use App\Filament\Resources\OperationalExpenses\Schemas\OperationalExpenseForm;
-use App\Filament\Resources\OperationalExpenses\Tables\OperationalExpensesTable;
 use App\Filament\Resources\OperationalExpenses\Schemas\OperationalExpenseInfoList;
+use App\Filament\Resources\OperationalExpenses\Tables\OperationalExpensesTable;
 use App\Models\OperationalExpense;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -35,10 +35,12 @@ class OperationalExpenseResource extends Resource
     {
         return OperationalExpenseForm::configure($schema);
     }
+
     public static function infoList(Schema $schema): Schema
     {
         return OperationalExpenseInfoList::configure($schema);
     }
+
     public static function table(Table $table): Table
     {
         return OperationalExpensesTable::configure($table);
@@ -47,10 +49,10 @@ class OperationalExpenseResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index'  => ListOperationalExpenses::route('/'),
+            'index' => ListOperationalExpenses::route('/'),
             'create' => CreateOperationalExpense::route('/create'),
-            'view'   => ViewOperationalExpense::route('/{record}'),
-            'edit'   => EditOperationalExpense::route('/{record}/edit'),
+            'view' => ViewOperationalExpense::route('/{record}'),
+            'edit' => EditOperationalExpense::route('/{record}/edit'),
         ];
     }
 }

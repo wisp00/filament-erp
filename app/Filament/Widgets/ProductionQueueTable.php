@@ -45,9 +45,9 @@ class ProductionQueueTable extends TableWidget
                     ->label('Status')
                     ->badge()
                     ->formatStateUsing(fn (string $state) => match ($state) {
-                        'draft'     => 'Menunggu Konfirmasi',
+                        'draft' => 'Menunggu Konfirmasi',
                         'confirmed' => 'Proses Produksi / Siap Kirim',
-                        default     => $state,
+                        default => $state,
                     })
                     ->color(fn (string $state) => $state === 'draft' ? 'gray' : 'info'),
             ])

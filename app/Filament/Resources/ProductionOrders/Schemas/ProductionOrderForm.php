@@ -28,7 +28,7 @@ class ProductionOrderForm
         return $schema->components([
 
             Section::make('Production Order')
-            ->disabled(fn (?ProductionOrder $record): bool => $record?->status === 'completed')
+                ->disabled(fn (?ProductionOrder $record): bool => $record?->status === 'completed')
                 ->schema([
                     TextInput::make('order_number')
                         ->label('No. Produksi')
@@ -74,12 +74,12 @@ class ProductionOrderForm
 
                     Select::make('status')
                         ->options([
-                            'Draft'   => 'Draft',
-                            'Potong'   => 'Potong',
-                            'Jahit'    => 'Jahit',
+                            'Draft' => 'Draft',
+                            'Potong' => 'Potong',
+                            'Jahit' => 'Jahit',
                             'Finishing' => 'Finishing',
                             'Selesai' => 'Selesai',
-                            'canceled'  => 'Canceled',
+                            'canceled' => 'Canceled',
                         ])
                         ->disableOptionWhen(fn (string $value) => $value === 'Selesai')
                         ->helperText('Completed hanya lewat tombol Selesaikan Produksi.')
@@ -115,9 +115,9 @@ class ProductionOrderForm
                                         ->where('product_id', $get('product_id'))
                                         ->get()
                                         ->map(fn (ProductMaterial $bom) => [
-                                            'material_id'      => $bom->material_id,
+                                            'material_id' => $bom->material_id,
                                             'planned_quantity' => round($bom->quantity_per_unit * $qty, 2),
-                                            'actual_quantity'  => 0,
+                                            'actual_quantity' => 0,
                                             'unit_cost' => PurchaseItem::latestPriceFor($bom->material_id),
                                         ])
                                         ->all();
@@ -142,7 +142,7 @@ class ProductionOrderForm
                                         $material = Material::find($get('material_id'));
 
                                         return $material
-                                            ? 'Stok tersedia: ' . (float) $material->stock_on_hand . ' ' . $material->uom
+                                            ? 'Stok tersedia: '.(float) $material->stock_on_hand.' '.$material->uom
                                             : null;
                                     })
                                     ->afterStateUpdated(fn ($state, Set $set) => $set('unit_cost', PurchaseItem::latestPriceFor($state)))
@@ -192,8 +192,8 @@ class ProductionOrderForm
                                 Select::make('task_type')
                                     ->label('Tahap')
                                     ->options([
-                                        'Potong'   => 'Potong',
-                                        'Jahit'    => 'Jahit',
+                                        'Potong' => 'Potong',
+                                        'Jahit' => 'Jahit',
                                         'Finishing' => 'Finishing',
                                         'Laundry' => 'Laundry',
                                     ])

@@ -9,8 +9,8 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateProducts extends CreateRecord
 {
     protected static string $resource = ProductsResource::class;
-    
-     protected function getHeaderActions(): array
+
+    protected function getHeaderActions(): array
     {
         return [
             Action::make('back')
@@ -20,6 +20,7 @@ class CreateProducts extends CreateRecord
                 ->url(static::getResource()::getUrl('index')),
         ];
     }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

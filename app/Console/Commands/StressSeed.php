@@ -71,7 +71,7 @@ class StressSeed extends Command
         foreach (collect($variants)->groupBy('product_id') as $productId => $group) {
             $products[(int) $productId] = [
                 'variants' => $group->pluck('id')->all(),
-                'bom'      => ($bom[$productId] ?? collect())->map(fn ($r) => [(int) $r->material_id, (float) $r->quantity_per_unit])->all(),
+                'bom' => ($bom[$productId] ?? collect())->map(fn ($r) => [(int) $r->material_id, (float) $r->quantity_per_unit])->all(),
             ];
         }
 
@@ -107,7 +107,7 @@ class StressSeed extends Command
                 }
 
                 $this->generate('Sales', $sales, 'sales', 'sku', 'STR-', fn (int $n) => $gen->sale($n), [
-                    'items'    => ['sale_items', 'sale_id'],
+                    'items' => ['sale_items', 'sale_id'],
                     'payments' => ['sale_payments', 'sale_id'],
                 ], parent: 'sale');
             }
@@ -121,7 +121,7 @@ class StressSeed extends Command
                 $this->components->warn('Purchases skipped: you need at least one material and vendor.');
             } else {
                 $this->generate('Purchases', $purchases, 'purchases', 'purchase_number', 'STR-PO-', fn (int $n) => $gen->purchase($n), [
-                    'items'    => ['purchase_items', 'purchase_id'],
+                    'items' => ['purchase_items', 'purchase_id'],
                     'payments' => ['purchase_payments', 'purchase_id'],
                 ], parent: 'purchase');
             }
@@ -137,10 +137,10 @@ class StressSeed extends Command
                 $this->components->warn('Production orders skipped: you need sales, products with variants, and employees.');
             } else {
                 $children = [
-                    'usages'  => ['production_material_usages', 'production_order_id', ['production_order_id', 'material_id']],
+                    'usages' => ['production_material_usages', 'production_order_id', ['production_order_id', 'material_id']],
                     'outputs' => ['production_outputs', 'production_order_id', ['production_order_id', 'product_variant_id']],
-                    'tasks'   => ['production_tasks', 'production_order_id', []],
-                    'costs'   => ['production_costs', 'production_order_id', []],
+                    'tasks' => ['production_tasks', 'production_order_id', []],
+                    'costs' => ['production_costs', 'production_order_id', []],
                 ];
 
                 foreach ($children as $key => [$table, , $columns]) {
@@ -175,7 +175,7 @@ class StressSeed extends Command
     /**
      * Insert $total parents in chunks, then their children with the parent id filled in.
      *
-     * @param  callable(int): array  $make      builds one document: [parent key => row, child key => rows[]]
+     * @param  callable(int): array  $make  builds one document: [parent key => row, child key => rows[]]
      * @param  array<string, array{0: string, 1: string}>  $children  child key => [table, foreign key column]
      */
     private function generate(string $label, int $total, string $table, string $refColumn, string $prefix, callable $make, array $children, string $parent, bool $numeric = false): void
@@ -236,7 +236,7 @@ class StressSeed extends Command
             return 1;   // production orders: StressSeed passes explicit numbers
         }
 
-        $last = DB::table($table)->where($column, 'like', $prefix . '%')->orderByDesc($column)->value($column);
+        $last = DB::table($table)->where($column, 'like', $prefix.'%')->orderByDesc($column)->value($column);
 
         return $last ? ((int) substr($last, strlen($prefix))) + 1 : 1;
     }

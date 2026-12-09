@@ -1,4 +1,6 @@
-<?php // Pages/ListOperationalExpenses.php
+<?php
+
+// Pages/ListOperationalExpenses.php
 
 namespace App\Filament\Resources\OperationalExpenses\Pages;
 

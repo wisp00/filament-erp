@@ -28,7 +28,7 @@ class ListPurchases extends ListRecords
         ];
     }
 
-     protected function getHeaderActions(): array
+    protected function getHeaderActions(): array
     {
         return [
             $this->exportAction(),
@@ -85,7 +85,7 @@ class ListPurchases extends ListRecords
                     ->label('Format file')
                     ->options([
                         'xlsx' => 'Excel (.xlsx), 4 sheet',
-                        'csv'  => 'CSV, 1 tabel',
+                        'csv' => 'CSV, 1 tabel',
                     ])
                     ->default('xlsx')
                     ->live()
@@ -95,9 +95,9 @@ class ListPurchases extends ListRecords
                     ->label('Isi CSV')
                     ->options([
                         'purchases' => 'Pembelian',
-                        'items'     => 'Detail item',
+                        'items' => 'Detail item',
                         'materials' => 'Rekap bahan',
-                        'vendors'   => 'Rekap vendor',
+                        'vendors' => 'Rekap vendor',
                     ])
                     ->default('purchases')
                     ->visible(fn (Get $get) => $get('format') === 'csv'),

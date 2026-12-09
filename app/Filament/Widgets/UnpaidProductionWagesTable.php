@@ -22,14 +22,14 @@ class UnpaidProductionWagesTable extends TableWidget
         return $table
             ->heading('Rekap Upah Produksi Belum Dibayar')
             ->query(fn (): Builder => ProductionTask::query()
-            ->fromSub(
-                ProductionTask::query()
-                    ->whereNull('payroll_id')
-                    ->selectRaw('MIN(id) as id, employee_id, COUNT(*) as tasks_count, COALESCE(SUM(quantity), 0) as total_qty, COALESCE(SUM(total_amount), 0) as total_unpaid, MIN(task_date) as oldest_task_date')
-                    ->groupBy('employee_id'),
-                'production_tasks',
-            )
-            ->with('employee'))
+                ->fromSub(
+                    ProductionTask::query()
+                        ->whereNull('payroll_id')
+                        ->selectRaw('MIN(id) as id, employee_id, COUNT(*) as tasks_count, COALESCE(SUM(quantity), 0) as total_qty, COALESCE(SUM(total_amount), 0) as total_unpaid, MIN(task_date) as oldest_task_date')
+                        ->groupBy('employee_id'),
+                    'production_tasks',
+                )
+                ->with('employee'))
             ->columns([
                 TextColumn::make('employee.name')
                     ->label('Karyawan')

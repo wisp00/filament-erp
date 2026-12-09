@@ -20,7 +20,7 @@ use UnitEnum;
 class ChartOfAccountResource extends Resource
 {
     protected static ?string $model = ChartOfAccount::class;
-    
+
     protected static ?string $navigationLabel = 'Tipe Akun';
 
     protected static string|UnitEnum|null $navigationGroup = 'Finance';
@@ -31,6 +31,7 @@ class ChartOfAccountResource extends Resource
     {
         return ChartOfAccountForm::configure($schema);
     }
+
     public static function infoList(Schema $schema): Schema
     {
         return ChartOfAccountInfoList::configure($schema);

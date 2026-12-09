@@ -85,7 +85,7 @@ class ProductInfolist
                                 ->label('Aktif')
                                 ->boolean(),
                         ])->columns(3),
-                        
+
                 ])->columnSpanFull(),
         ]);
     }

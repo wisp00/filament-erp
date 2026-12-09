@@ -29,6 +29,7 @@ class SalesReportExport
     public static function fromForm(array $data): self
     {
         $csvSheet = $data['csv_sheet'] ?? 'summary';
+
         return new self(
             from: CarbonImmutable::parse($data['from'], ChartPeriod::TZ)->startOfDay(),
             until: CarbonImmutable::parse($data['until'], ChartPeriod::TZ)->startOfDay(),
@@ -42,11 +43,11 @@ class SalesReportExport
 
     public function filename(): string
     {
-        $base = 'laporan-penjualan_' . $this->from->format('Y-m-d') . '_' . $this->until->format('Y-m-d');
+        $base = 'laporan-penjualan_'.$this->from->format('Y-m-d').'_'.$this->until->format('Y-m-d');
 
         return $this->format === 'csv'
-            ? $base . '_' . $this->csvSheet . '.csv'
-            : $base . '.xlsx';
+            ? $base.'_'.$this->csvSheet.'.csv'
+            : $base.'.xlsx';
     }
 
     public function contentType(): string
@@ -87,8 +88,8 @@ class SalesReportExport
     private function sheets(): array
     {
         return [
-            'summary'  => $this->summarySheet(),
-            'items'    => $this->itemsSheet(),
+            'summary' => $this->summarySheet(),
+            'items' => $this->itemsSheet(),
             'products' => $this->productsSheet(),
         ];
     }
@@ -138,7 +139,7 @@ class SalesReportExport
         };
 
         return [
-            'name'    => 'Penjualan',
+            'name' => 'Penjualan',
             'columns' => [
                 ['No. Invoice', 'text', 20],
                 ['Tanggal Order', 'date', 14],
@@ -156,11 +157,11 @@ class SalesReportExport
                 ['Sisa Tagihan (Rp)', 'money', 18],
                 ['Catatan', 'text', 32],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             // by reference: an arrow fn would copy $totals now, before any row was counted
             'totals' => function () use (&$totals) {
                 return [
-                    'TOTAL (' . (int) $totals['count'] . ' transaksi)', null, null, null, null, null, null,
+                    'TOTAL ('.(int) $totals['count'].' transaksi)', null, null, null, null, null, null,
                     (int) $totals['qty'], $totals['subtotal'], $totals['discount'], $totals['shipping'],
                     $totals['total'], $totals['paid'], $totals['remaining'], null,
                 ];
@@ -205,7 +206,7 @@ class SalesReportExport
         };
 
         return [
-            'name'    => 'Detail Item',
+            'name' => 'Detail Item',
             'columns' => [
                 ['No. Invoice', 'text', 20],
                 ['Tanggal Order', 'date', 14],
@@ -220,7 +221,7 @@ class SalesReportExport
                 ['Diskon (Rp)', 'money', 14],
                 ['Total Baris (Rp)', 'money', 18],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             'totals' => function () use (&$totals) {
                 return ['TOTAL', null, null, null, null, null, null, null, $totals['qty'], null, null, $totals['amount']];
             },
@@ -262,7 +263,7 @@ class SalesReportExport
         };
 
         return [
-            'name'    => 'Rekap Produk',
+            'name' => 'Rekap Produk',
             'columns' => [
                 ['Produk', 'text', 28],
                 ['SKU Varian', 'text', 18],
@@ -273,7 +274,7 @@ class SalesReportExport
                 ['Omzet Item (Rp)', 'money', 18],
                 ['Rata-rata Harga (Rp)', 'money', 20],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             'totals' => function () use (&$totals) {
                 return ['TOTAL', null, null, null, null, $totals['qty'], $totals['amount'], null];
             },

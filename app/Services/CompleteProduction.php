@@ -15,7 +15,9 @@ class CompleteProduction
 {
     // Change these if your CHECK constraints on the movement tables expect other values.
     private const MOVE_IN = 'in';
+
     private const MOVE_OUT = 'out';
+
     private const REFERENCE = 'production_order';
 
     public function handle(ProductionOrder $order): ProductionCost
@@ -60,14 +62,14 @@ class CompleteProduction
                 $material->decrement('stock_on_hand', $qty);
 
                 MaterialStockMovement::create([
-                    'material_id'    => $material->id,
-                    'movement_type'  => self::MOVE_OUT,
-                    'quantity'       => $qty,
-                    'unit_cost'      => $usage->unit_cost,
+                    'material_id' => $material->id,
+                    'movement_type' => self::MOVE_OUT,
+                    'quantity' => $qty,
+                    'unit_cost' => $usage->unit_cost,
                     'reference_type' => self::REFERENCE,
-                    'reference_id'   => $order->id,
-                    'moved_at'       => $today,
-                    'note'           => $note,
+                    'reference_id' => $order->id,
+                    'moved_at' => $today,
+                    'note' => $note,
                 ]);
 
                 $materialCost += $qty * (float) $usage->unit_cost;
@@ -81,13 +83,13 @@ class CompleteProduction
 
             $cost = ProductionCost::create([
                 'production_order_id' => $order->id,
-                'material_cost'       => $materialCost,
-                'labor_cost'          => $laborCost,
-                'other_cost'          => 0,
-                'overhead_cost'       => 0,
-                'total_cost'          => $totalCost,
-                'cost_per_unit'       => $costPerUnit,
-                'finalized_at'        => $today,
+                'material_cost' => $materialCost,
+                'labor_cost' => $laborCost,
+                'other_cost' => 0,
+                'overhead_cost' => 0,
+                'total_cost' => $totalCost,
+                'cost_per_unit' => $costPerUnit,
+                'finalized_at' => $today,
             ]);
 
             // 3. Good pieces enter stock, moving-average cost updated
@@ -108,23 +110,23 @@ class CompleteProduction
 
                 $variant->update([
                     'current_stock' => $newStock,
-                    'avg_cost'      => $newAvg,
+                    'avg_cost' => $newAvg,
                 ]);
 
                 ProductStockMovement::create([
                     'product_variant_id' => $variant->id,
-                    'movement_type'      => self::MOVE_IN,
-                    'quantity'           => $qty,
-                    'unit_cost'          => $costPerUnit,
-                    'reference_type'     => self::REFERENCE,
-                    'reference_id'       => $order->id,
-                    'moved_at'           => $output->produced_date ?? $today,
-                    'note'               => $note,
+                    'movement_type' => self::MOVE_IN,
+                    'quantity' => $qty,
+                    'unit_cost' => $costPerUnit,
+                    'reference_type' => self::REFERENCE,
+                    'reference_id' => $order->id,
+                    'moved_at' => $output->produced_date ?? $today,
+                    'note' => $note,
                 ]);
             }
 
             $order->update([
-                'status'             => 'completed',
+                'status' => 'completed',
                 'actual_finish_date' => $order->actual_finish_date ?? $today,
             ]);
 

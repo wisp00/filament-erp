@@ -31,7 +31,7 @@ class ProductionOrdersTable extends TableWidget
             ->columns([
                 TextColumn::make('order_number')
                     ->label('No. Order')
-                    ->formatStateUsing(fn ($state) => 'PO-' . str_pad((string) $state, 4, '0', STR_PAD_LEFT))
+                    ->formatStateUsing(fn ($state) => 'PO-'.str_pad((string) $state, 4, '0', STR_PAD_LEFT))
                     ->searchable(),
 
                 TextColumn::make('product.name')->label('Produk'),
@@ -43,7 +43,6 @@ class ProductionOrdersTable extends TableWidget
                     ->badge()
                     ->formatStateUsing(fn (string $state) => ProductionStages::label($state))
                     ->color(fn (string $state) => ProductionStages::color($state)),
-
 
                 TextColumn::make('planned_quantity')->label('Target')->numeric()->suffix(' pcs')->alignEnd(),
 
@@ -58,9 +57,9 @@ class ProductionOrdersTable extends TableWidget
                         $today = now(ChartPeriod::TZ);
 
                         return match (true) {
-                            $due < $today->toDateString()                      => 'danger',
+                            $due < $today->toDateString() => 'danger',
                             $due <= $today->copy()->addDays(3)->toDateString() => 'warning',
-                            default                                            => 'gray',
+                            default => 'gray',
                         };
                     }),
 
@@ -70,7 +69,7 @@ class ProductionOrdersTable extends TableWidget
                         $due = Carbon::parse($record->estimated_finish_date)->startOfDay();
                         $today = Carbon::parse(now(ChartPeriod::TZ)->toDateString());
 
-                        return $due->lt($today) ? $due->diffInDays($today) . ' hari' : '-';
+                        return $due->lt($today) ? $due->diffInDays($today).' hari' : '-';
                     })
                     ->color(fn (string $state) => $state === '-' ? 'gray' : 'danger'),
             ])

@@ -49,7 +49,7 @@ class ProductionOrderStats extends StatsOverviewWidget
 
         return [
             Stat::make('Order Aktif', number_format($activeCount, 0, ',', '.'))
-                ->description(number_format($activePcs, 0, ',', '.') . ' pcs target')
+                ->description(number_format($activePcs, 0, ',', '.').' pcs target')
                 ->descriptionIcon('heroicon-m-scissors'),
 
             Stat::make('Terlambat', number_format($late, 0, ',', '.'))
@@ -62,8 +62,8 @@ class ProductionOrderStats extends StatsOverviewWidget
                 ->descriptionIcon('heroicon-m-clock')
                 ->color($dueSoon > 0 ? 'warning' : 'gray'),
 
-            Stat::make('Hasil Bulan Ini', number_format($good, 0, ',', '.') . ' pcs')
-                ->description('Reject ' . $rejectRate . '% · ' . number_format($bad, 0, ',', '.') . ' pcs cacat')
+            Stat::make('Hasil Bulan Ini', number_format($good, 0, ',', '.').' pcs')
+                ->description('Reject '.$rejectRate.'% · '.number_format($bad, 0, ',', '.').' pcs cacat')
                 ->descriptionIcon('heroicon-m-check-badge')
                 ->color($rejectRate > 5 ? 'warning' : 'success'),
         ];

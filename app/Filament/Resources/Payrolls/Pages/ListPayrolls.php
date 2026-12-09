@@ -3,10 +3,10 @@
 namespace App\Filament\Resources\Payrolls\Pages;
 
 use App\Filament\Resources\Payrolls\PayrollResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
 use App\Filament\Widgets\PayrollStatsOverview;
 use App\Filament\Widgets\UnpaidProductionWagesTable;
+use Filament\Actions\CreateAction;
+use Filament\Resources\Pages\ListRecords;
 
 class ListPayrolls extends ListRecords
 {
@@ -21,14 +21,14 @@ class ListPayrolls extends ListRecords
 
     protected function getHeaderWidgets(): array
     {
-        return[
+        return [
             PayrollStatsOverview::class,
         ];
     }
 
     protected function getFooterWidgets(): array
     {
-        return[
+        return [
             UnpaidProductionWagesTable::class,
         ];
     }

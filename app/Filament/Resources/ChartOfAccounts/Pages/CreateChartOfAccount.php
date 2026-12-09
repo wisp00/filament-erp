@@ -9,6 +9,7 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateChartOfAccount extends CreateRecord
 {
     protected static string $resource = ChartOfAccountResource::class;
+
     protected function getHeaderActions(): array
     {
         return [
@@ -19,6 +20,7 @@ class CreateChartOfAccount extends CreateRecord
                 ->url(static::getResource()::getUrl('index')),
         ];
     }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

@@ -26,7 +26,7 @@ class CreateJournalEntry extends CreateRecord
 
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        $data['number'] = 'TMP-' . Str::uuid(); // final number is set in afterCreate
+        $data['number'] = 'TMP-'.Str::uuid(); // final number is set in afterCreate
         $data['created_by'] = auth()->id();
 
         return $data;

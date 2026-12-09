@@ -4,7 +4,6 @@ namespace App\Filament\Resources\Materials\Schemas;
 
 use App\Models\Material;
 use App\Models\PurchaseItem;
-use App\Models\MaterialStockMovement;
 use Filament\Infolists\Components\IconEntry;
 use Filament\Infolists\Components\RepeatableEntry;
 use Filament\Infolists\Components\TextEntry;
@@ -38,26 +37,26 @@ class MaterialInfolist
                     TextEntry::make('stock_on_hand')
                         ->label('Stok Saat Ini')
                         ->numeric()
-                        ->suffix(fn (Material $record) => ' ' . $record->uom)
+                        ->suffix(fn (Material $record) => ' '.$record->uom)
                         ->weight(FontWeight::Bold),
 
                     TextEntry::make('min_stock')
                         ->label('Stok Minimum')
                         ->numeric()
-                        ->suffix(fn (Material $record) => ' ' . $record->uom),
+                        ->suffix(fn (Material $record) => ' '.$record->uom),
 
                     TextEntry::make('stock_status')
                         ->label('Status Stok')
                         ->badge()
                         ->state(fn (Material $record) => match (true) {
-                            (float) $record->stock_on_hand <= 0                              => 'Habis',
-                            (float) $record->stock_on_hand <= (float) $record->min_stock     => 'Menipis',
-                            default                                                          => 'Aman',
+                            (float) $record->stock_on_hand <= 0 => 'Habis',
+                            (float) $record->stock_on_hand <= (float) $record->min_stock => 'Menipis',
+                            default => 'Aman',
                         })
                         ->color(fn (string $state) => match ($state) {
-                            'Habis'   => 'danger',
+                            'Habis' => 'danger',
                             'Menipis' => 'warning',
-                            default   => 'success',
+                            default => 'success',
                         }),
 
                     TextEntry::make('last_price')
@@ -80,8 +79,8 @@ class MaterialInfolist
                                 ->label('Jenis')
                                 ->badge()
                                 ->formatStateUsing(fn (?string $state) => match ($state) {
-                                    'in'    => 'Masuk',
-                                    'out'   => 'Keluar',
+                                    'in' => 'Masuk',
+                                    'out' => 'Keluar',
                                     default => $state,
                                 })
                                 ->color(fn (?string $state) => $state === 'in' ? 'success' : 'danger'),
@@ -91,10 +90,10 @@ class MaterialInfolist
                             TextEntry::make('reference_type')
                                 ->label('Sumber')
                                 ->formatStateUsing(fn (?string $state) => match ($state) {
-                                    'purchase'   => 'Pembelian',
+                                    'purchase' => 'Pembelian',
                                     'production' => 'Produksi',
                                     'adjustment' => 'Penyesuaian',
-                                    default      => $state,
+                                    default => $state,
                                 }),
 
                             TextEntry::make('note')->label('Catatan')->placeholder('-'),

@@ -54,7 +54,7 @@ class ListMaterials extends ListRecords
                     ->label('Format file')
                     ->options([
                         'xlsx' => 'Excel (.xlsx), 2 sheet',
-                        'csv'  => 'CSV, 1 tabel',
+                        'csv' => 'CSV, 1 tabel',
                     ])
                     ->default('xlsx')
                     ->live()
@@ -64,7 +64,7 @@ class ListMaterials extends ListRecords
                     ->label('Isi CSV')
                     ->options([
                         'stock' => 'Stok bahan',
-                        'bom'   => 'Dipakai di produk',
+                        'bom' => 'Dipakai di produk',
                     ])
                     ->default('stock')
                     ->visible(fn (Get $get) => $get('format') === 'csv'),

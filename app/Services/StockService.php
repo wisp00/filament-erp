@@ -16,6 +16,7 @@ class StockService
 {
     // Change if your CHECK constraints expect other values.
     public const IN = 'in';
+
     public const OUT = 'out';
 
     public function materialIn(int $materialId, float $qty, float $unitCost, string $refType, int $refId, string $note, ?string $date = null): void
@@ -24,14 +25,14 @@ class StockService
         $material->increment('stock_on_hand', $qty);
 
         MaterialStockMovement::create([
-            'material_id'    => $material->id,
-            'movement_type'  => self::IN,
-            'quantity'       => $qty,
-            'unit_cost'      => $unitCost,
+            'material_id' => $material->id,
+            'movement_type' => self::IN,
+            'quantity' => $qty,
+            'unit_cost' => $unitCost,
             'reference_type' => $refType,
-            'reference_id'   => $refId,
-            'moved_at'       => $date ?? now()->toDateString(),
-            'note'           => $note,
+            'reference_id' => $refId,
+            'moved_at' => $date ?? now()->toDateString(),
+            'note' => $note,
         ]);
     }
 
@@ -48,14 +49,14 @@ class StockService
         $material->decrement('stock_on_hand', $qty);
 
         MaterialStockMovement::create([
-            'material_id'    => $material->id,
-            'movement_type'  => self::OUT,
-            'quantity'       => $qty,
-            'unit_cost'      => $unitCost,
+            'material_id' => $material->id,
+            'movement_type' => self::OUT,
+            'quantity' => $qty,
+            'unit_cost' => $unitCost,
             'reference_type' => $refType,
-            'reference_id'   => $refId,
-            'moved_at'       => $date ?? now()->toDateString(),
-            'note'           => $note,
+            'reference_id' => $refId,
+            'moved_at' => $date ?? now()->toDateString(),
+            'note' => $note,
         ]);
     }
 
@@ -71,22 +72,22 @@ class StockService
 
         $variant->update([
             'current_stock' => $newStock,
-            'avg_cost'      => $newAvg,
+            'avg_cost' => $newAvg,
         ]);
 
         ProductStockMovement::create([
             'product_variant_id' => $variant->id,
-            'movement_type'      => self::IN,
-            'quantity'           => $qty,
-            'unit_cost'          => $unitCost,
-            'reference_type'     => $refType,
-            'reference_id'       => $refId,
-            'moved_at'           => $date ?? now()->toDateString(),
-            'note'               => $note,
+            'movement_type' => self::IN,
+            'quantity' => $qty,
+            'unit_cost' => $unitCost,
+            'reference_type' => $refType,
+            'reference_id' => $refId,
+            'moved_at' => $date ?? now()->toDateString(),
+            'note' => $note,
         ]);
     }
 
-    //sale stock out gondek
+    // sale stock out gondek
     public function productOut(int $variantId, int $qty, string $refType, int $refId, string $note, ?string $date = null): void
     {
         $variant = ProductVariant::lockForUpdate()->findOrFail($variantId);
@@ -101,13 +102,13 @@ class StockService
 
         ProductStockMovement::create([
             'product_variant_id' => $variant->id,
-            'movement_type'      => self::OUT,
-            'quantity'           => $qty,
-            'unit_cost'          => $variant->avg_cost, // cost of goods sold at this moment
-            'reference_type'     => $refType,
-            'reference_id'       => $refId,
-            'moved_at'           => $date ?? now()->toDateString(),
-            'note'               => $note,
+            'movement_type' => self::OUT,
+            'quantity' => $qty,
+            'unit_cost' => $variant->avg_cost, // cost of goods sold at this moment
+            'reference_type' => $refType,
+            'reference_id' => $refId,
+            'moved_at' => $date ?? now()->toDateString(),
+            'note' => $note,
         ]);
     }
 }

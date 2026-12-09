@@ -54,9 +54,9 @@ class JournalEntryResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index'  => ListJournalEntries::route('/'),
+            'index' => ListJournalEntries::route('/'),
             'create' => CreateJournalEntry::route('/create'),
-            'view'   => ViewJournalEntry::route('/{record}'),
+            'view' => ViewJournalEntry::route('/{record}'),
         ];
     }
 }

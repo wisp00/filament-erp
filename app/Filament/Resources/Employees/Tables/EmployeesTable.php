@@ -22,32 +22,32 @@ class EmployeesTable
                     ->label('No.')
                     ->rowIndex(),
                 TextColumn::make('name')->label('Nama')
-                ->searchable()
-                ->sortable(),
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('position')->label('Posisi')
-                ->sortable(),
+                    ->sortable(),
                 TextColumn::make('gender')
-                ->label('Gender')
-                ->sortable(),
+                    ->label('Gender')
+                    ->sortable(),
                 TextColumn::make('email')
-                ->label('Email Address'),
+                    ->label('Email Address'),
                 TextColumn::make('phone_number')
-                ->label('Nomor HP'),
+                    ->label('Nomor HP'),
                 TextColumn::make('join_date')
-                ->date('d/m/Y')
-                ->label('Tgl Masuk')
-                ->sortable(),
+                    ->date('d/m/Y')
+                    ->label('Tgl Masuk')
+                    ->sortable(),
                 TextColumn::make('end_date')
-                ->date('d/m/Y')
-                ->label('Tgl Keluar')
-                ->sortable(),
+                    ->date('d/m/Y')
+                    ->label('Tgl Keluar')
+                    ->sortable(),
                 TextColumn::make('salary')
                     ->label('Gaji Pokok')
                     ->money('IDR')
-                    ->numeric(decimalPlaces:2)
+                    ->numeric(decimalPlaces: 2)
                     ->sortable(),
                 TextColumn::make('address')
-                ->label('Alamat'),
+                    ->label('Alamat'),
                 ToggleColumn::make('is_active')
                     ->label('Active Status')
                     ->onColor('success')
@@ -66,8 +66,8 @@ class EmployeesTable
                 SelectFilter::make('is_active')
                     ->label('Active Status')
                     ->options([
-                        '1'=> 'Active',
-                        '0'=>'Inactive',
+                        '1' => 'Active',
+                        '0' => 'Inactive',
                     ]),
             ])
             ->recordActions([

@@ -16,12 +16,12 @@ class PurchaseOverview extends BaseWidget
                 ->descriptionIcon('heroicon-m-shopping-bag')
                 ->color('info'),
 
-            Stat::make('Total Pembelian', 'Rp ' . number_format(Purchase::sum('total'), 0, ',', '.'))
+            Stat::make('Total Pembelian', 'Rp '.number_format(Purchase::sum('total'), 0, ',', '.'))
                 ->description('Total Pembelian Bahan dan Material')
                 ->descriptionIcon('heroicon-m-arrow-trending-up')
                 ->color('success'),
 
-            Stat::make('Belum Lunas', 'Rp ' . number_format(Purchase::where('payment_status', '!=', 'paid')->sum('total') - Purchase::where('payment_status', '!=', 'paid')->sum('amount_paid'), 0, ',', '.'))
+            Stat::make('Belum Lunas', 'Rp '.number_format(Purchase::where('payment_status', '!=', 'paid')->sum('total') - Purchase::where('payment_status', '!=', 'paid')->sum('amount_paid'), 0, ',', '.'))
                 ->description('Sisa tagihan Bahan')
                 ->descriptionIcon('heroicon-m-exclamation-circle')
                 ->color('danger'),

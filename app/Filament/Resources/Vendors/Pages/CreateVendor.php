@@ -20,6 +20,7 @@ class CreateVendor extends CreateRecord
                 ->url(static::getResource()::getUrl('index')),
         ];
     }
+
     protected function getRedirectUrl(): string
     {
         return $this->getResource()::getUrl('index');

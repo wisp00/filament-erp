@@ -23,7 +23,7 @@ class CustomersTable
                     ->rowIndex(),
                 TextColumn::make('name')->label('Nama Pelanggan')
                     ->searchable(),
-                TextColumn::make('address')->label('Alamat'),    
+                TextColumn::make('address')->label('Alamat'),
                 TextColumn::make('phone_number')
                     ->label('No.Telepon')
                     ->searchable(),
@@ -35,7 +35,7 @@ class CustomersTable
                 //     ->label('Active Status')
                 //     ->onColor('success')
                 //     ->offcOLOR('danger'),
-            
+
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -49,8 +49,8 @@ class CustomersTable
                 SelectFilter::make('is_active')
                     ->label('Active Status')
                     ->options([
-                        '1'=> 'Active',
-                        '0'=>'Inactive',
+                        '1' => 'Active',
+                        '0' => 'Inactive',
                     ]),
             ])
             ->recordActions([

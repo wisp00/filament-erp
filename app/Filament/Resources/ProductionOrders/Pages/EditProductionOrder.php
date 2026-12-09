@@ -4,13 +4,13 @@ namespace App\Filament\Resources\ProductionOrders\Pages;
 
 use App\Filament\Resources\ProductionOrders\Actions\CompleteProductionAction;
 use App\Filament\Resources\ProductionOrders\ProductionOrderResource;
+use App\Filament\Widgets\ProductionOrderMaterialsTable;
+use App\Filament\Widgets\ProductionOrderProgress;
+use App\Filament\Widgets\ProductionOrderWagesTable;
 use App\Models\ProductionOrder;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
-use App\Filament\Widgets\ProductionOrderMaterialsTable;
-use App\Filament\Widgets\ProductionOrderProgress;
-use App\Filament\Widgets\ProductionOrderWagesTable;
 
 class EditProductionOrder extends EditRecord
 {
@@ -25,10 +25,11 @@ class EditProductionOrder extends EditRecord
                 ->icon('heroicon-o-arrow-left')
                 ->url(static::getResource()::getUrl('index')),
         ];
+
         return [
-        CompleteProductionAction::make(),
-        DeleteAction::make()
-            ->visible(fn (ProductionOrder $record) => $record->status !== 'completed'),
+            CompleteProductionAction::make(),
+            DeleteAction::make()
+                ->visible(fn (ProductionOrder $record) => $record->status !== 'completed'),
         ];
     }
 

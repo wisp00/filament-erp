@@ -15,9 +15,9 @@ class SalesReport
 
     public const PERIODS = [
         'today' => 'Hari Ini',
-        'week'  => 'Minggu Ini',
+        'week' => 'Minggu Ini',
         'month' => 'Bulan Ini',
-        'year'  => 'Tahun Ini',
+        'year' => 'Tahun Ini',
     ];
 
     /** Sales that count: not canceled, not draft. */
@@ -33,8 +33,8 @@ class SalesReport
 
         return match ($period) {
             'today' => [$now->copy()->startOfDay(), $now->copy()->endOfDay()],
-            'week'  => [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()],
-            'year'  => [$now->copy()->startOfYear(), $now->copy()->endOfYear()],
+            'week' => [$now->copy()->startOfWeek(), $now->copy()->endOfWeek()],
+            'year' => [$now->copy()->startOfYear(), $now->copy()->endOfYear()],
             default => [$now->copy()->startOfMonth(), $now->copy()->endOfMonth()],
         };
     }
@@ -48,6 +48,6 @@ class SalesReport
 
     public static function rupiah(float|int|string|null $amount): string
     {
-        return 'Rp ' . number_format((float) $amount, 0, ',', '.');
+        return 'Rp '.number_format((float) $amount, 0, ',', '.');
     }
 }

@@ -5,17 +5,17 @@ namespace App\Filament\Resources\Products;
 use App\Filament\Resources\Products\Pages\CreateProducts;
 use App\Filament\Resources\Products\Pages\EditProducts;
 use App\Filament\Resources\Products\Pages\ListProducts;
+use App\Filament\Resources\Products\Pages\ViewProducts;
+use App\Filament\Resources\Products\Schemas\ProductInfolist;
 use App\Filament\Resources\Products\Schemas\ProductsForm;
 use App\Filament\Resources\Products\Tables\ProductsTable;
 use App\Models\Product;
-use App\Filament\Resources\Products\Pages\ViewProducts;
-use App\Filament\Resources\Products\Schemas\ProductInfolist;
 use BackedEnum;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use UnitEnum;
 
 class ProductsResource extends Resource
 {

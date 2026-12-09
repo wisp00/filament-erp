@@ -105,8 +105,8 @@ class JournalEntryForm
 
     private static function totals(Get $get, Set $set, string $prefix = ''): void
     {
-        $lines  = collect($get("{$prefix}lines") ?? []);
-        $debit  = round($lines->sum(fn ($l) => (float) ($l['debit'] ?? 0)), 2);
+        $lines = collect($get("{$prefix}lines") ?? []);
+        $debit = round($lines->sum(fn ($l) => (float) ($l['debit'] ?? 0)), 2);
         $credit = round($lines->sum(fn ($l) => (float) ($l['credit'] ?? 0)), 2);
 
         $set("{$prefix}total_debit", $debit);

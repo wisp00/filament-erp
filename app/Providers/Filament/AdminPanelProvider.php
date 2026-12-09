@@ -2,18 +2,17 @@
 
 namespace App\Providers\Filament;
 
-use Filament\Http\Middleware\Authenticate;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
-use Filament\Navigation\NavigationGroup;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -40,12 +39,12 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->sidebarCollapsibleOnDesktop()
             ->navigationGroups([
-                navigationGroup::make()->label('Master Data'),
-                navigationGroup::make()->label('Material & Pembelian'),
-                navigationGroup::make()->label('Produksi'),
-                navigationGroup::make()->label('Katalog & Inventory'),
-                navigationGroup::make()->label('Finance'),
-                navigationGroup::make()->label('Settings'),
+                NavigationGroup::make()->label('Master Data'),
+                NavigationGroup::make()->label('Material & Pembelian'),
+                NavigationGroup::make()->label('Produksi'),
+                NavigationGroup::make()->label('Katalog & Inventory'),
+                NavigationGroup::make()->label('Finance'),
+                NavigationGroup::make()->label('Settings'),
             ])
 
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
@@ -70,7 +69,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->plugins([
                 FilamentShieldPlugin::make()
-                ->navigationGroup('Settings'),
+                    ->navigationGroup('Settings'),
             ])
             ->authMiddleware([
                 Authenticate::class,

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('purchase_id')->constrained('purchases');
             $table->foreignId('payment_account_id')->constrained('payment_accounts');
             $table->decimal('amount', 15, 2);
-            $table->string('payment_method'); //cash, bank_transfer, credit_card, etc.
+            $table->string('payment_method'); // cash, bank_transfer, credit_card, etc.
             $table->string('reference')->nullable();
             $table->date('payment_date');
             $table->string('note')->nullable();

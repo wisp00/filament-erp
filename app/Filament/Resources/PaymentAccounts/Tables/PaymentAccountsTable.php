@@ -24,8 +24,8 @@ class PaymentAccountsTable
                 TextColumn::make('account_number')->label('Nomor Rekening'),
                 TextColumn::make('account_holder')->label('Atas Nama'),
                 TextColumn::make('current_balance')
-                ->money('IDR')->label('Saldo Saat Ini'),
-                ToggleColumn::make('is_active')
+                    ->money('IDR')->label('Saldo Saat Ini'),
+                ToggleColumn::make('is_active'),
             ])
             ->filters([
                 //

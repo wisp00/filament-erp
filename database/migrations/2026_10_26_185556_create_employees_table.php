@@ -22,7 +22,7 @@ return new class extends Migration
             $table->date('join_date')->nullable();
             $table->date('end_date')->nullable();
             $table->decimal('salary', 15, 2)->nullable();
-            $table->boolean('is_active')->default(true  );
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

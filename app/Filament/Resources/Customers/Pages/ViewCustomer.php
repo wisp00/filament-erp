@@ -20,12 +20,13 @@ class ViewCustomer extends ViewRecord
                 ->icon('heroicon-o-arrow-left')
                 ->url(static::getResource()::getUrl('index')),
             EditAction::make(),
-        ];  
+        ];
     }
 
     public function getTitle(): string
     {
         $name = $this->record?->name;
+
         return $name
         ? "{$name}"
         : parent::getTitle();

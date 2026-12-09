@@ -177,7 +177,10 @@ class Payroll extends Model
     // Ledger
     // ------------------------------------------------------------------
 
-    public function ledgerReferenceType(): string { return 'payroll'; }
+    public function ledgerReferenceType(): string
+    {
+        return 'payroll';
+    }
 
     public function ledgerDescription(): string
     {
@@ -186,7 +189,7 @@ class Payroll extends Model
 
     public function ledgerLines(): array
     {
-        $j    = app(JournalService::class);
+        $j = app(JournalService::class);
         $cash = PaymentAccount::findOrFail($this->payment_account_id)->chart_of_account_id;
 
         return [

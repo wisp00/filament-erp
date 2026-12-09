@@ -27,22 +27,22 @@ class ChartOfAccountInfolist
                         ->label('Tipe')
                         ->badge()
                         ->formatStateUsing(fn (string $state) => match ($state) {
-                            'asset'     => 'Aset',
+                            'asset' => 'Aset',
                             'liability' => 'Kewajiban',
-                            'equity'    => 'Modal',
-                            'revenue'   => 'Pendapatan',
-                            'cogs'      => 'HPP',
-                            'expense'   => 'Beban',
-                            default     => $state,
+                            'equity' => 'Modal',
+                            'revenue' => 'Pendapatan',
+                            'cogs' => 'HPP',
+                            'expense' => 'Beban',
+                            default => $state,
                         })
                         ->color(fn (string $state) => match ($state) {
-                            'asset'     => 'info',
+                            'asset' => 'info',
                             'liability' => 'warning',
-                            'equity'    => 'primary',
-                            'revenue'   => 'success',
-                            'cogs'      => 'gray',
-                            'expense'   => 'danger',
-                            default     => 'gray',
+                            'equity' => 'primary',
+                            'revenue' => 'success',
+                            'cogs' => 'gray',
+                            'expense' => 'danger',
+                            default => 'gray',
                         }),
 
                     TextEntry::make('normal_balance')
@@ -130,7 +130,7 @@ class ChartOfAccountInfolist
         static $cache = [];
 
         return $cache[$record->id] ??= [
-            'debit'  => (float) JournalLine::where('account_id', $record->id)->sum('debit'),
+            'debit' => (float) JournalLine::where('account_id', $record->id)->sum('debit'),
             'credit' => (float) JournalLine::where('account_id', $record->id)->sum('credit'),
         ];
     }

@@ -47,7 +47,7 @@ class ListProducts extends ListRecords
                     ->label('Format file')
                     ->options([
                         'xlsx' => 'Excel (.xlsx), 3 sheet',
-                        'csv'  => 'CSV, 1 tabel',
+                        'csv' => 'CSV, 1 tabel',
                     ])
                     ->default('xlsx')
                     ->live()
@@ -58,7 +58,7 @@ class ListProducts extends ListRecords
                     ->options([
                         'products' => 'Produk',
                         'variants' => 'Varian & stok',
-                        'bom'      => 'Kebutuhan bahan (BOM)',
+                        'bom' => 'Kebutuhan bahan (BOM)',
                     ])
                     ->default('products')
                     ->visible(fn (Get $get) => $get('format') === 'csv'),

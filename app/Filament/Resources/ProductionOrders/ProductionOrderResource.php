@@ -6,8 +6,8 @@ use App\Filament\Resources\ProductionOrders\Pages\CreateProductionOrder;
 use App\Filament\Resources\ProductionOrders\Pages\EditProductionOrder;
 use App\Filament\Resources\ProductionOrders\Pages\ListProductionOrders;
 use App\Filament\Resources\ProductionOrders\Pages\ViewProductionOrder;
-use App\Filament\Resources\ProductionOrders\Schemas\ProductionOrderInfoList;
 use App\Filament\Resources\ProductionOrders\Schemas\ProductionOrderForm;
+use App\Filament\Resources\ProductionOrders\Schemas\ProductionOrderInfoList;
 use App\Filament\Resources\ProductionOrders\Tables\ProductionOrdersTable;
 use App\Models\ProductionOrder;
 use BackedEnum;
@@ -62,7 +62,7 @@ class ProductionOrderResource extends Resource
         return [
             'index' => ListProductionOrders::route('/'),
             'create' => CreateProductionOrder::route('/create'),
-            'view'=> ViewProductionOrder::route('/{record}'),
+            'view' => ViewProductionOrder::route('/{record}'),
             'edit' => EditProductionOrder::route('/{record}/edit'),
         ];
     }

@@ -20,10 +20,10 @@ class ProductCategoriesTable
                     ->label('No.')
                     ->rowIndex(),
                 TextColumn::make('name')->label('Kategori')
-                ->sortable()
-                ->searchable(),
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('model')->label('Model')
-                ->searchable(),
+                    ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

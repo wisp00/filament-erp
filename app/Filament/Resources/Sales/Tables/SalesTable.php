@@ -17,7 +17,7 @@ class SalesTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->defaultSort('created_at','DESC')
+            ->defaultSort('created_at', 'DESC')
             ->columns([
                 TextColumn::make('no')
                     ->label('No.')
@@ -26,28 +26,28 @@ class SalesTable
                 TextColumn::make('customer.name')->sortable()->searchable()->label('Nama Pelanggan'),
                 TextColumn::make('employee.name')->label('Karyawan'),
                 TextColumn::make('order_date')
-                ->date('d/m/Y')->label('Tanggal Pembelian'),
+                    ->date('d/m/Y')->label('Tanggal Pembelian'),
                 TextColumn::make('delivery_date')
-                ->date('d/m/Y')->label('Tanggal Tempo'),
+                    ->date('d/m/Y')->label('Tanggal Tempo'),
                 TextColumn::make('status')->sortable(),
                 TextColumn::make('payment_status')
-                ->badge()
-                ->color (fn (string $state): string => match ($state) {
-                    'paid'=>'success',
-                    'partial'=>'info',
-                    'unpaid'=>'danger',
-                })
-                ->sortable()->label('Status Pembayaran'),
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'paid' => 'success',
+                        'partial' => 'info',
+                        'unpaid' => 'danger',
+                    })
+                    ->sortable()->label('Status Pembayaran'),
                 TextColumn::make('subtotal')
-                ->money('IDR')->label('Subtotal Barang'),
+                    ->money('IDR')->label('Subtotal Barang'),
                 TextColumn::make('discount')
-                ->money('IDR')->label('Diskon'),
+                    ->money('IDR')->label('Diskon'),
                 TextColumn::make('shipping_fee')
-                ->money('IDR')->label('Biaya Pengiriman'),
+                    ->money('IDR')->label('Biaya Pengiriman'),
                 TextColumn::make('total')
-                ->money('IDR')->label('Total Transaksi'),
+                    ->money('IDR')->label('Total Transaksi'),
                 TextColumn::make('amount_paid')
-                ->money('IDR')->label('Jumlah dibayar'),
+                    ->money('IDR')->label('Jumlah dibayar'),
                 TextColumn::make('note')->label('Catatan'),
             ])
             ->filters([
@@ -59,7 +59,7 @@ class SalesTable
                     ->icon('heroicon-o-printer')
                     ->color('info')
                     ->url(fn (Sale $record) => route('sales.invoice', $record))
-                    ->openUrlInNewTab(), 
+                    ->openUrlInNewTab(),
                 ViewAction::make(),
                 EditAction::make(),
                 DeleteAction::make(),

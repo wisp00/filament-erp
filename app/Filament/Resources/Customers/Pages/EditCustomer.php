@@ -13,9 +13,9 @@ class EditCustomer extends EditRecord
 {
     protected static string $resource = CustomerResource::class;
 
-    protected function getRedirectUrl():string
+    protected function getRedirectUrl(): string
     {
-        return $this ->getResource()::getUrl('index');
+        return $this->getResource()::getUrl('index');
     }
 
     protected function getHeaderActions(): array
@@ -27,11 +27,11 @@ class EditCustomer extends EditRecord
                 ->icon('heroicon-o-arrow-left')
                 ->url(static::getResource()::getUrl('index')),
         ];
+
         return [
-        CompleteProductionAction::make(),
-        DeleteAction::make()
-            ->visible(fn (ProductionOrder $record) => $record->status !== 'completed'),
+            CompleteProductionAction::make(),
+            DeleteAction::make()
+                ->visible(fn (ProductionOrder $record) => $record->status !== 'completed'),
         ];
     }
-
 }

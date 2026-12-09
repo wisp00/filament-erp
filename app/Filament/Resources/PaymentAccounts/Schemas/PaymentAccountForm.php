@@ -23,11 +23,11 @@ class PaymentAccountForm
                 TextInput::make('name')->label('Nama')->placeholder('e.g Bank Mandiri, e-wallet Gopay')->required(),
                 Select::make('type')->label('Tipe')
                     ->options([
-                        'Cash'        => 'Cash',
-                        'Bank'        => 'Bank',
+                        'Cash' => 'Cash',
+                        'Bank' => 'Bank',
                         'Credit_card' => 'Credit Card',
-                        'e-wallet'     => 'e-Wallet',
-                        'Giro'        => 'Giro',
+                        'e-wallet' => 'e-Wallet',
+                        'Giro' => 'Giro',
                     ])
                     ->default('cash')
                     ->required(),

@@ -19,13 +19,14 @@ class ViewChartOfAccount extends ViewRecord
                 ->color('info')
                 ->icon('heroicon-o-arrow-left')
                 ->url(static::getResource()::getUrl('index')),
-            EditAction::make()
+            EditAction::make(),
         ];
     }
 
     public function getTitle(): string
     {
         $code = $this->record?->code;
+
         return $code
         ? "COA — {$code}"
         : parent::getTitle();

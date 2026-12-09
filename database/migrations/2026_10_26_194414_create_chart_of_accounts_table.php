@@ -17,9 +17,9 @@ return new class extends Migration
             $table->integer('parent_account_id')->nullable()->constrained('chart_of_accounts')->nullOnDelete();
             $table->string('code')->unique();
             $table->string('name');
-            $table->string('type'); //asset, liability, equity, revenue,cogs, expense
-            $table->string('normal_balance'); //debit, credit
-            $table->boolean('is_postable')->default(true); //false = heading account, true = postable account
+            $table->string('type'); // asset, liability, equity, revenue,cogs, expense
+            $table->string('normal_balance'); // debit, credit
+            $table->boolean('is_postable')->default(true); // false = heading account, true = postable account
             $table->boolean('is_active')->default(true);
             $table->string('description')->nullable();
             $table->timestamps();

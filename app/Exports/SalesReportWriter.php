@@ -24,21 +24,21 @@ use OpenSpout\Writer\XLSX\Writer as XlsxWriter;
  */
 final class SalesReportWriter
 {
-        private const FORMATS = [
-        'int'     => '#,##0',
+    private const FORMATS = [
+        'int' => '#,##0',
         'decimal' => '#,##0.00',
-        'money'   => '#,##0',
-        'percent' => '0.0%',        
-        'date'    => 'dd/mm/yyyy',
+        'money' => '#,##0',
+        'percent' => '0.0%',
+        'date' => 'dd/mm/yyyy',
     ];
 
     /** @param array<string, array> $sheets */
     public static function xlsx(string $path, array $sheets): void
     {
-        $writer = new XlsxWriter(new XlsxOptions());
+        $writer = new XlsxWriter(new XlsxOptions);
         $writer->openToFile($path);
 
-        $headerStyle = (new Style())
+        $headerStyle = (new Style)
             ->setFontBold()
             ->setFontColor(Color::WHITE)
             ->setBackgroundColor(Color::rgb(31, 41, 55));
@@ -48,7 +48,7 @@ final class SalesReportWriter
 
             $worksheet = $index === 0 ? $writer->getCurrentSheet() : $writer->addNewSheetAndMakeItCurrent();
             $worksheet->setName($sheet['name']);
-            $worksheet->setSheetView((new SheetView())->setFreezeRow(2));
+            $worksheet->setSheetView((new SheetView)->setFreezeRow(2));
 
             foreach ($columns as $i => $column) {
                 $worksheet->setColumnWidth((float) $column[2], $i + 1);
@@ -75,7 +75,7 @@ final class SalesReportWriter
 
     public static function csv(string $path, array $sheet, string $delimiter = ';'): void
     {
-        $options = new CsvOptions();
+        $options = new CsvOptions;
         $options->FIELD_DELIMITER = $delimiter;
         $options->SHOULD_ADD_BOM = true;   // lets Excel read UTF-8 (accents, names) correctly
 
@@ -103,7 +103,7 @@ final class SalesReportWriter
         $styles = [];
 
         foreach ($columns as $i => $column) {
-            $style = new Style();
+            $style = new Style;
 
             if (isset(self::FORMATS[$column[1]])) {
                 $style->setFormat(self::FORMATS[$column[1]]);
@@ -128,11 +128,11 @@ final class SalesReportWriter
             $value = $values[$i] ?? null;
 
             $out[] = match (true) {
-                $value === null || $value === ''                              => '',
-                $value instanceof DateTimeInterface                           => $value->format('d/m/Y'),
-                $column[1] === 'percent' && is_numeric($value)                => self::number(round((float) $value * 100, 1), $delimiter) . '%',
+                $value === null || $value === '' => '',
+                $value instanceof DateTimeInterface => $value->format('d/m/Y'),
+                $column[1] === 'percent' && is_numeric($value) => self::number(round((float) $value * 100, 1), $delimiter).'%',
                 in_array($column[1], ['int', 'decimal', 'money'], true) && is_numeric($value) => self::number((float) $value, $delimiter),
-                default                                                       => (string) $value,
+                default => (string) $value,
             };
         }
 

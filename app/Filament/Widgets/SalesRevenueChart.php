@@ -4,6 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Support\SalesReport;
 use BezhanSalleh\FilamentShield\Traits\HasWidgetShield;
+use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Filament\Support\RawJs;
 use Filament\Widgets\ChartWidget;
@@ -26,9 +27,9 @@ class SalesRevenueChart extends ChartWidget
     {
         return [
             'today' => 'Hari ini (per jam)',
-            'week'  => 'Minggu ini (per hari)',
+            'week' => 'Minggu ini (per hari)',
             'month' => 'Bulan ini (per hari)',
-            'year'  => 'Tahun ini (per bulan)',
+            'year' => 'Tahun ini (per bulan)',
         ];
     }
 
@@ -43,30 +44,30 @@ class SalesRevenueChart extends ChartWidget
 
         [$labels, $counts, $revenues] = match ($period) {
             'today' => $this->hourly(),
-            'year'  => $this->monthly(),
+            'year' => $this->monthly(),
             default => $this->daily($period),
         };
 
         return [
             'datasets' => [
                 [
-                    'type'            => 'bar',
-                    'label'           => 'Jumlah Penjualan',
-                    'data'            => $counts,
-                    'yAxisID'         => 'y',
+                    'type' => 'bar',
+                    'label' => 'Jumlah Penjualan',
+                    'data' => $counts,
+                    'yAxisID' => 'y',
                     'backgroundColor' => 'rgba(59, 130, 246, 0.45)',
-                    'borderColor'     => '#3b82f6',
-                    'order'           => 2,
+                    'borderColor' => '#3b82f6',
+                    'order' => 2,
                 ],
                 [
-                    'type'            => 'line',
-                    'label'           => 'Pendapatan',
-                    'data'            => $revenues,
-                    'yAxisID'         => 'y1',
-                    'borderColor'     => '#10b981',
+                    'type' => 'line',
+                    'label' => 'Pendapatan',
+                    'data' => $revenues,
+                    'yAxisID' => 'y1',
+                    'borderColor' => '#10b981',
                     'backgroundColor' => '#10b981',
-                    'tension'         => 0.3,
-                    'order'           => 1,
+                    'tension' => 0.3,
+                    'order' => 1,
                 ],
             ],
             'labels' => $labels,
@@ -115,7 +116,7 @@ class SalesRevenueChart extends ChartWidget
             ->selectRaw("order_date as d, COUNT(*) as c, COALESCE(SUM({$revenue}), 0) as r")
             ->groupBy('order_date')
             ->get()
-            ->keyBy(fn ($row) => \Carbon\Carbon::parse($row->d)->toDateString());
+            ->keyBy(fn ($row) => Carbon::parse($row->d)->toDateString());
 
         $dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
         $labels = $counts = $revenues = [];
@@ -123,8 +124,8 @@ class SalesRevenueChart extends ChartWidget
         foreach (CarbonPeriod::create($start, $end) as $day) {
             $row = $rows->get($day->toDateString());
 
-            $labels[]   = $period === 'week' ? $dayNames[$day->dayOfWeek] . ' ' . $day->format('d') : $day->format('d/m');
-            $counts[]   = (int) ($row->c ?? 0);
+            $labels[] = $period === 'week' ? $dayNames[$day->dayOfWeek].' '.$day->format('d') : $day->format('d/m');
+            $counts[] = (int) ($row->c ?? 0);
             $revenues[] = (float) ($row->r ?? 0);
         }
 
@@ -148,8 +149,8 @@ class SalesRevenueChart extends ChartWidget
         foreach ($names as $i => $name) {
             $row = $rows->get($i + 1);
 
-            $labels[]   = $name;
-            $counts[]   = (int) ($row->c ?? 0);
+            $labels[] = $name;
+            $counts[] = (int) ($row->c ?? 0);
             $revenues[] = (float) ($row->r ?? 0);
         }
 
@@ -170,8 +171,8 @@ class SalesRevenueChart extends ChartWidget
         for ($hour = 0; $hour < 24; $hour++) {
             $sales = $byHour->get($hour, collect());
 
-            $labels[]   = sprintf('%02d:00', $hour);
-            $counts[]   = $sales->count();
+            $labels[] = sprintf('%02d:00', $hour);
+            $counts[] = $sales->count();
             $revenues[] = (float) $sales->sum($revenue);
         }
 

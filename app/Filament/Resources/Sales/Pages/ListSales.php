@@ -13,8 +13,9 @@ use Filament\Actions\CreateAction;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Resources\Pages\ListRecords;
-use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Grid;
+use Filament\Schemas\Components\Utilities\Get;
+
 // use App\Filament\Widgets\SaleStatsOverview;
 
 class ListSales extends ListRecords
@@ -38,7 +39,6 @@ class ListSales extends ListRecords
         ];
     }
 
-    
     protected function exportActions(): Action
     {
         return Action::make('exportReport')
@@ -83,7 +83,7 @@ class ListSales extends ListRecords
                     ->label('Format file')
                     ->options([
                         'xlsx' => 'Excel (.xlsx), 3 sheet',
-                        'csv'  => 'CSV, 1 tabel',
+                        'csv' => 'CSV, 1 tabel',
                     ])
                     ->default('xlsx')
                     ->live()
@@ -92,8 +92,8 @@ class ListSales extends ListRecords
                 Select::make('csv_sheet')
                     ->label('Isi CSV')
                     ->options([
-                        'summary'  => 'Penjualan (per invoice)',
-                        'items'    => 'Detail item',
+                        'summary' => 'Penjualan (per invoice)',
+                        'items' => 'Detail item',
                         'products' => 'Rekap produk',
                     ])
                     ->default('summary')

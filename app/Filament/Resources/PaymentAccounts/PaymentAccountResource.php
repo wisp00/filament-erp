@@ -7,12 +7,12 @@ use App\Filament\Resources\PaymentAccounts\Pages\EditPaymentAccount;
 use App\Filament\Resources\PaymentAccounts\Pages\ListPaymentAccounts;
 use App\Filament\Resources\PaymentAccounts\Schemas\PaymentAccountForm;
 use App\Filament\Resources\PaymentAccounts\Tables\PaymentAccountsTable;
+use App\Models\PaymentAccount;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Models\PaymentAccount;
 use UnitEnum;
 
 class PaymentAccountResource extends Resource

@@ -14,7 +14,7 @@ class ChartPeriod
 
     /**
      * @return array{0: CarbonImmutable, 1: CarbonImmutable, 2: \Closure, 3: array<string, string>}
-     *         start, end, (date => bucket key), (bucket key => label)
+     *                                                                                              start, end, (date => bucket key), (bucket key => label)
      */
     public static function resolve(string $filter): array
     {
@@ -29,7 +29,7 @@ class ChartPeriod
                 $from = $week->max($start);
                 $to = $week->endOfWeek()->min($end);
 
-                $buckets[$week->toDateString()] = $from->format('d') . '–' . $to->format('d') . ' ' . self::MONTHS[$to->month - 1];
+                $buckets[$week->toDateString()] = $from->format('d').'–'.$to->format('d').' '.self::MONTHS[$to->month - 1];
             }
 
             return [
@@ -52,7 +52,7 @@ class ChartPeriod
 
         for ($month = $start; $month->lte($end); $month = $month->addMonthNoOverflow()) {
             $buckets[$month->format('Y-m')] = self::MONTHS[$month->month - 1]
-                . ($filter === 'last_6_months' ? ' ' . $month->format('y') : '');
+                .($filter === 'last_6_months' ? ' '.$month->format('y') : '');
         }
 
         return [
@@ -94,6 +94,6 @@ class ChartPeriod
 
     public static function rupiah(float|int|string|null $amount): string
     {
-        return 'Rp ' . number_format((float) $amount, 0, ',', '.');
+        return 'Rp '.number_format((float) $amount, 0, ',', '.');
     }
 }

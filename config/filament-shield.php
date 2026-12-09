@@ -8,7 +8,6 @@ use Filament\Widgets\FilamentInfoWidget;
 
 return [
 
-
     'auth_provider_model' => 'App\\Models\\User',
     /*
     |--------------------------------------------------------------------------

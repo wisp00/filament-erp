@@ -5,17 +5,17 @@ namespace App\Filament\Resources\Sales;
 use App\Filament\Resources\Sales\Pages\CreateSale;
 use App\Filament\Resources\Sales\Pages\EditSale;
 use App\Filament\Resources\Sales\Pages\ListSales;
+use App\Filament\Resources\Sales\Pages\ViewSale;
 use App\Filament\Resources\Sales\Schemas\SaleForm;
+use App\Filament\Resources\Sales\Schemas\SaleInfolist;
 use App\Filament\Resources\Sales\Tables\SalesTable;
+use App\Models\Sale;
 use BackedEnum;
-use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
-use App\Models\Sale;
-use App\Filament\Resources\Sales\Pages\ViewSale;
-use App\Filament\Resources\Sales\Schemas\SaleInfolist;
+use UnitEnum;
 
 class SaleResource extends Resource
 {
@@ -37,6 +37,7 @@ class SaleResource extends Resource
     {
         return SaleForm::configure($schema);
     }
+
     public static function infolist(Schema $schema): Schema
     {
         return SaleInfolist::configure($schema);

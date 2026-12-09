@@ -52,11 +52,11 @@ class MaterialExport
 
     public function filename(): string
     {
-        $base = 'laporan-bahan_' . CarbonImmutable::now(ChartPeriod::TZ)->format('Y-m-d');
+        $base = 'laporan-bahan_'.CarbonImmutable::now(ChartPeriod::TZ)->format('Y-m-d');
 
         return $this->format === 'csv'
-            ? $base . '_' . $this->csvSheet . '.csv'
-            : $base . '.xlsx';
+            ? $base.'_'.$this->csvSheet.'.csv'
+            : $base.'.xlsx';
     }
 
     public function contentType(): string
@@ -105,8 +105,8 @@ class MaterialExport
         }
 
         return match ($this->stockFilter) {
-            'out'   => $query->where('stock_on_hand', '<=', 0),
-            'low'   => $query->where(fn (Builder $q) => $q
+            'out' => $query->where('stock_on_hand', '<=', 0),
+            'low' => $query->where(fn (Builder $q) => $q
                 ->where('stock_on_hand', '<=', 0)
                 ->orWhere(fn (Builder $q) => $q->where('min_stock', '>', 0)->whereColumn('stock_on_hand', '<=', 'min_stock'))),
             default => $query,
@@ -153,7 +153,7 @@ class MaterialExport
 
         return array_map(fn (array $s) => [
             'last' => $s['last'],
-            'avg'  => $s['qty'] > 0 ? $s['amount'] / $s['qty'] : null,
+            'avg' => $s['qty'] > 0 ? $s['amount'] / $s['qty'] : null,
         ], $stats);
     }
 
@@ -169,7 +169,7 @@ class MaterialExport
     {
         return [
             'stock' => $this->stockSheet($materials, $prices),
-            'bom'   => $this->bomSheet($materials, $prices),
+            'bom' => $this->bomSheet($materials, $prices),
         ];
     }
 
@@ -211,7 +211,7 @@ class MaterialExport
         };
 
         return [
-            'name'    => 'Stok Bahan',
+            'name' => 'Stok Bahan',
             'columns' => [
                 ['Kode', 'text', 16],
                 ['Nama Bahan', 'text', 30],
@@ -229,10 +229,10 @@ class MaterialExport
                 ['Nilai Stok (Rp)', 'money', 16],
                 ['Status', 'text', 11],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             // by reference: an arrow fn would copy $t before any row was counted
             'totals' => function () use (&$t) {
-                return ['TOTAL (' . (int) $t['count'] . ' bahan)', null, null, null, null, null, null, null, null, null, null, null, null, $t['value'], null];
+                return ['TOTAL ('.(int) $t['count'].' bahan)', null, null, null, null, null, null, null, null, null, null, null, null, $t['value'], null];
             },
         ];
     }
@@ -261,7 +261,7 @@ class MaterialExport
         };
 
         return [
-            'name'    => 'Dipakai di Produk',
+            'name' => 'Dipakai di Produk',
             'columns' => [
                 ['Kode', 'text', 16],
                 ['Nama Bahan', 'text', 30],
@@ -279,9 +279,9 @@ class MaterialExport
     private static function stockStatus(float $stock, float $min): string
     {
         return match (true) {
-            $stock <= 0                  => 'Habis',
-            $min > 0 && $stock <= $min   => 'Menipis',
-            default                      => 'Aman',
+            $stock <= 0 => 'Habis',
+            $min > 0 && $stock <= $min => 'Menipis',
+            default => 'Aman',
         };
     }
 }

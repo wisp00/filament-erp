@@ -23,60 +23,60 @@ class PurchasesTable
                 TextColumn::make('vendor.name')->label('Vendor')->searchable()->sortable(),
                 TextColumn::make('vendor_invoice_number')->label('No Resi Vendor'),
                 TextColumn::make('purchase_date')
-                ->date('d/m/Y')->label('Tanggal Transaksi')->sortable(),
+                    ->date('d/m/Y')->label('Tanggal Transaksi')->sortable(),
                 TextColumn::make('due_date')
-                ->date('d/m/Y')->label('Tanggal Tempo')->sortable(),
+                    ->date('d/m/Y')->label('Tanggal Tempo')->sortable(),
                 TextColumn::make('subtotal')
-                ->money('IDR')->label('Subtotal'),
+                    ->money('IDR')->label('Subtotal'),
                 TextColumn::make('discount')
-                ->money('IDR')->label('Diskon'),
+                    ->money('IDR')->label('Diskon'),
                 TextColumn::make('status')->badge()->sortable()
-                ->color(fn (string $state) => match ($state) {
-                        'Draft'    => 'gray',
-                        'Dipesan'  => 'amber',
+                    ->color(fn (string $state) => match ($state) {
+                        'Draft' => 'gray',
+                        'Dipesan' => 'amber',
                         'Dikirim' => 'info',
                         'Diterima' => 'success',
                         'Dibatalkan' => 'danger',
-                        default     => 'gray',
+                        default => 'gray',
                     }),
                 TextColumn::make('payment_status')->label('Status Pembayaran')->badge()->sortable()
-                 ->color(fn (string $state) => match ($state) {
-                        'Belum Bayar'    => 'danger',
-                        'Sebagian'  => 'info',
+                    ->color(fn (string $state) => match ($state) {
+                        'Belum Bayar' => 'danger',
+                        'Sebagian' => 'info',
                         'Lunas' => 'success',
-                        default     => 'info',
+                        default => 'info',
                     }),
                 TextColumn::make('shipping_cost')
-                ->money('IDR')
-                ->numeric()->label('Biaya Pengiriman'),
+                    ->money('IDR')
+                    ->numeric()->label('Biaya Pengiriman'),
                 TextColumn::make('tax')
-                ->money('IDR')
-                ->numeric()->label('Pajak'),
+                    ->money('IDR')
+                    ->numeric()->label('Pajak'),
                 TextColumn::make('total')
-                ->money('IDR')
-                ->numeric()->label('Total Transaksi'),
+                    ->money('IDR')
+                    ->numeric()->label('Total Transaksi'),
                 TextColumn::make('amount_paid')
-                ->money('IDR')
-                ->numeric()->label('Total Dibayar'),
+                    ->money('IDR')
+                    ->numeric()->label('Total Dibayar'),
                 TextColumn::make('note')->label('Catatan'),
                 TextColumn::make('creator.name')
-                ->label('Dibuat Oleh') // "Created By"
-                ->searchable()
-                ->sortable(),
-            ])  
+                    ->label('Dibuat Oleh') // "Created By"
+                    ->searchable()
+                    ->sortable(),
+            ])
             ->filters([
                 SelectFilter::make('vendor.name')
                     ->label('Filter Supplier')
                     ->relationship('vendor', 'name')
                     ->searchable()
                     ->preload(),
-                
+
                 SelectFilter::make('status')
                     ->label('Filter Status')
                     ->options([
-                        'pending' => 'Pending',
-                        'processing' => 'Diproses',
-                        'completed' => 'Selesai',
+                     'pending' => 'Pending',
+                     'processing' => 'Diproses',
+                     'completed' => 'Selesai',
                     ]),
             ])
             ->recordActions([

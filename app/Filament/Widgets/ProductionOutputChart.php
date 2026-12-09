@@ -23,9 +23,9 @@ class ProductionOutputChart extends ChartWidget
     protected function getFilters(): ?array
     {
         return [
-            'this_month'    => 'Bulan ini (per minggu)',
+            'this_month' => 'Bulan ini (per minggu)',
             'last_6_months' => '6 bulan terakhir',
-            'this_year'     => 'Tahun ini (per bulan)',
+            'this_year' => 'Tahun ini (per bulan)',
         ];
     }
 

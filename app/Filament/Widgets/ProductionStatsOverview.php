@@ -54,7 +54,7 @@ class ProductionStatsOverview extends StatsOverviewWidget
 
         return [
             Stat::make('Order Aktif', number_format($activeCount, 0, ',', '.'))
-                ->description(number_format($activePcs, 0, ',', '.') . ' pcs direncanakan')
+                ->description(number_format($activePcs, 0, ',', '.').' pcs direncanakan')
                 ->descriptionIcon('heroicon-m-scissors'),
 
             Stat::make('Order Terlambat', number_format($late, 0, ',', '.'))
@@ -62,13 +62,13 @@ class ProductionStatsOverview extends StatsOverviewWidget
                 ->descriptionIcon($late > 0 ? 'heroicon-m-exclamation-triangle' : 'heroicon-m-check-circle')
                 ->color($late > 0 ? 'danger' : 'success'),
 
-            Stat::make('Selesai Bulan Ini', number_format($doneCount, 0, ',', '.') . ' order')
-                ->description(number_format($good, 0, ',', '.') . ' pcs bagus · reject ' . $rejectRate . '%')
+            Stat::make('Selesai Bulan Ini', number_format($doneCount, 0, ',', '.').' order')
+                ->description(number_format($good, 0, ',', '.').' pcs bagus · reject '.$rejectRate.'%')
                 ->descriptionIcon('heroicon-m-check-badge')
                 ->color($rejectRate > 5 ? 'warning' : 'success'),
 
             Stat::make('Upah Belum Dibayar', ChartPeriod::rupiah($unpaid->amount))
-                ->description(number_format((int) $unpaid->tasks, 0, ',', '.') . ' tugas belum masuk gaji')
+                ->description(number_format((int) $unpaid->tasks, 0, ',', '.').' tugas belum masuk gaji')
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color((float) $unpaid->amount > 0 ? 'warning' : 'success'),
         ];

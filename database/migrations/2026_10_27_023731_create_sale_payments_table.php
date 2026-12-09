@@ -18,8 +18,8 @@ return new class extends Migration
             $table->foreignId('payment_account_id')->constrained('payment_accounts');
             $table->decimal('amount', 15, 2);
             $table->date('payment_date');
-            $table->string('payment_type')->default('full_paid'); //payment, dp, refund
-            $table->string('payment_method'); //cash, bank_transfer, credit_card, etc.
+            $table->string('payment_type')->default('full_paid'); // payment, dp, refund
+            $table->string('payment_method'); // cash, bank_transfer, credit_card, etc.
             $table->string('reference')->nullable();
             $table->string('note')->nullable();
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();

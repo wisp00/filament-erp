@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('number')->unique();
             $table->date('entry_date')->index();
             $table->string('description')->nullable();
-            $table->string('reference_type')->nullable(); //purchase, sales, production, payroll, etc.
+            $table->string('reference_type')->nullable(); // purchase, sales, production, payroll, etc.
             $table->integer('reference_id')->nullable();
             $table->string('reference_path')->nullable();
             $table->foreignId('reverses_entry_id')->nullable()->constrained('journal_entries', 'id');

@@ -3,8 +3,8 @@
 namespace App\Filament\Resources\Payrolls\Schemas;
 
 use App\Models\Employee;
-use App\Models\Payroll;
 use App\Models\PaymentAccount;
+use App\Models\Payroll;
 use App\Models\ProductionTask;
 use App\Support\ChartPeriod;
 use Carbon\CarbonImmutable;
@@ -38,8 +38,8 @@ class PayrollForm
                         ->live()
                         ->disabledOn('edit')
                         ->afterStateUpdated(function ($state, Set $set, Get $get, ?Model $record) {
-                        $set('base_salary', self::remainingBase((int) $state, $get('period')));
-                        self::refreshTasks($get, $set, $record?->getKey());
+                            $set('base_salary', self::remainingBase((int) $state, $get('period')));
+                            self::refreshTasks($get, $set, $record?->getKey());
                         })
                         ->required(),
 
@@ -71,7 +71,7 @@ class PayrollForm
                             $paid = self::basePaid((int) $get('employee_id'), $get('period'), $record?->getKey());
 
                             return $paid > 0
-                                ? 'Gaji pokok periode ini sudah dibayar di slip lain: Rp ' . number_format($paid, 0, ',', '.')
+                                ? 'Gaji pokok periode ini sudah dibayar di slip lain: Rp '.number_format($paid, 0, ',', '.')
                                 : null;
                         })
                         ->required(),
@@ -89,7 +89,7 @@ class PayrollForm
                                 return 'Tidak ada tugas produksi dipilih. Isi manual bila perlu.';
                             }
 
-                            return "Dari {$count} tugas produksi" . ($operation === 'create' ? ' yang belum dibayar' : '');
+                            return "Dari {$count} tugas produksi".($operation === 'create' ? ' yang belum dibayar' : '');
                         })
                         ->required(),
 
@@ -115,9 +115,9 @@ class PayrollForm
                     Select::make('payment_method')
                         ->label('Metode')
                         ->options([
-                            'cash'          => 'Tunai',
+                            'cash' => 'Tunai',
                             'bank_transfer' => 'Transfer Bank',
-                            'ewallet'       => 'E-Wallet',
+                            'ewallet' => 'E-Wallet',
                         ])
                         ->required(),
 
@@ -132,7 +132,7 @@ class PayrollForm
                             $paymentAccount = PaymentAccount::find($get('payment_account_id'));
 
                             return $paymentAccount
-                                ? 'Saldo: Rp. ' . number_format((float) $paymentAccount->current_balance, 0, ',', '.')
+                                ? 'Saldo: Rp. '.number_format((float) $paymentAccount->current_balance, 0, ',', '.')
                                 : null;
                         }),
 
@@ -177,7 +177,7 @@ class PayrollForm
             return [];
         }
 
-        $before = CarbonImmutable::parse($period . '-01', ChartPeriod::TZ)->endOfMonth()->addDay()->toDateString();
+        $before = CarbonImmutable::parse($period.'-01', ChartPeriod::TZ)->endOfMonth()->addDay()->toDateString();
 
         return ProductionTask::query()
             ->with('productionOrder')
@@ -228,7 +228,7 @@ class PayrollForm
         ));
     }
 
-        /** Base salary already paid on other slips of this employee in this period. */
+    /** Base salary already paid on other slips of this employee in this period. */
     public static function basePaid(?int $employeeId, ?string $period, ?int $ignorePayrollId = null): float
     {
         if (! $employeeId || ! $period || ! preg_match(self::PERIOD_REGEX, $period)) {
@@ -268,12 +268,12 @@ class PayrollForm
         $base = self::remainingBase($employeeId, $period);
 
         return [
-            'employee_id'      => $employeeId,
-            'period'           => $period,
-            'base_salary'      => $base,
+            'employee_id' => $employeeId,
+            'period' => $period,
+            'base_salary' => $base,
             'production_wages' => $wages,
-            'task_ids'         => $ids,
-            'total_paid'       => round($base + $wages, 2),
+            'task_ids' => $ids,
+            'total_paid' => round($base + $wages, 2),
         ];
     }
 }

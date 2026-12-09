@@ -20,7 +20,7 @@ use UnitEnum;
 class VendorResource extends Resource
 {
     protected static ?string $model = Vendor::class;
-    
+
     protected static string|UnitEnum|null $navigationGroup = 'Master Data';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingOffice;
@@ -60,7 +60,7 @@ class VendorResource extends Resource
         return [
             'index' => ListVendors::route('/'),
             'create' => CreateVendor::route('/create'),
-            'view'=> ViewVendor::route('/{record}'),
+            'view' => ViewVendor::route('/{record}'),
             'edit' => EditVendor::route('/{record}/edit'),
         ];
     }

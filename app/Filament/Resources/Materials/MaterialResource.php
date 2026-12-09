@@ -35,6 +35,7 @@ class MaterialResource extends Resource
     {
         return MaterialForm::configure($schema);
     }
+
     public static function infoList(Schema $schema): Schema
     {
         return MaterialInfoList::configure($schema);
@@ -57,7 +58,7 @@ class MaterialResource extends Resource
         return [
             'index' => ListMaterials::route('/'),
             'create' => CreateMaterial::route('/create'),
-            'view'=> ViewMaterial::route('/{record}'),
+            'view' => ViewMaterial::route('/{record}'),
             'edit' => EditMaterial::route('/{record}/edit'),
         ];
     }

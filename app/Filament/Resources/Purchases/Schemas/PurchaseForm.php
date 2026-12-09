@@ -19,11 +19,12 @@ use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
+
 // use Filament\Support\RawJs;
 
 class PurchaseForm
 {
-     public static function configure(Schema $schema): Schema
+    public static function configure(Schema $schema): Schema
     {
         return $schema
             ->components([
@@ -35,7 +36,7 @@ class PurchaseForm
 
                         TextInput::make('purchase_number')
                             ->label('No. Pembelian')
-                            ->default(fn () => 'PB-' . now()->format('Ymd') . '-' . str_pad(
+                            ->default(fn () => 'PB-'.now()->format('Ymd').'-'.str_pad(
                                 Purchase::whereDate('created_at', today())->count() + 1, 3, '0', STR_PAD_LEFT
                             ))
                             ->unique(ignoreRecord: true)
@@ -54,7 +55,7 @@ class PurchaseForm
                             ->label('Tanggal Pembelian')
                             ->default(now())
                             ->required(),
-                            
+
                         DatePicker::make('due_date')
                             ->label('Jatuh Tempo')
                             ->afterOrEqual('purchase_date')
@@ -62,8 +63,8 @@ class PurchaseForm
 
                         Select::make('status')
                             ->options([
-                                'Draft'    => 'Draft',
-                                'Dipesan'  => 'Dipesan',
+                                'Draft' => 'Draft',
+                                'Dipesan' => 'Dipesan',
                                 'Dikirim' => 'Dikirim',
                                 'Diterima' => 'Diterima',
                                 'Dibatalkan' => 'Dibatalkan',
@@ -110,9 +111,9 @@ class PurchaseForm
                         Select::make('payment_status')
                             ->label('Status Bayar')
                             ->options([
-                                'Belum Bayar'  => 'Belum Dibayar',
+                                'Belum Bayar' => 'Belum Dibayar',
                                 'Sebagian' => 'Sebagian',
-                                'Lunas'    => 'Lunas',
+                                'Lunas' => 'Lunas',
                             ])
                             ->default('Belum Bayar')
                             ->disabled()->dehydrated(),
@@ -121,7 +122,7 @@ class PurchaseForm
                             ->label('Catatan')
                             ->maxLength(255)
                             ->columnSpanFull(),
-                        
+
                         Toggle::make('receive_now')
                             ->label('Barang sudah diterima (stok bahan langsung bertambah)')
                             ->default(true)
@@ -153,7 +154,7 @@ class PurchaseForm
                                             $material = Material::find($get('material_id'));
 
                                             return $material
-                                                ? 'Stok saat ini: ' . (float) $material->stock_on_hand . ' ' . $material->uom
+                                                ? 'Stok saat ini: '.(float) $material->stock_on_hand.' '.$material->uom
                                                 : null;
                                         })
                                         ->afterStateUpdated(function ($state, Get $get, Set $set) {
@@ -220,20 +221,21 @@ class PurchaseForm
                                         ->preload()
                                         ->required()
                                         ->live()
-                                        ->helperText(function(Get $get): ?string{
+                                        ->helperText(function (Get $get): ?string {
                                             $paymentAccount = PaymentAccount::find($get('payment_account_id'));
-                                            return $paymentAccount 
-                                                ? 'Saldo: Rp. ' . number_format((float) $paymentAccount->current_balance, 0, ',', '.'): null; 
+
+                                            return $paymentAccount
+                                                ? 'Saldo: Rp. '.number_format((float) $paymentAccount->current_balance, 0, ',', '.') : null;
                                         }),
 
                                     Select::make('payment_method')
                                         ->label('Metode')
                                         ->options([
-                                            'cash'          => 'Tunai',
+                                            'cash' => 'Tunai',
                                             'bank_transfer' => 'Transfer Bank',
-                                            'credit_card'   => 'Kartu Kredit',
-                                            'ewallet'       => 'E-Wallet',
-                                            'giro'          => 'Giro',
+                                            'credit_card' => 'Kartu Kredit',
+                                            'ewallet' => 'E-Wallet',
+                                            'giro' => 'Giro',
                                         ])
                                         ->required(),
 
@@ -310,9 +312,9 @@ class PurchaseForm
         $set("{$prefix}total", $total);
         $set("{$prefix}amount_paid", $paid);
         $set("{$prefix}payment_status", match (true) {
-            $paid <= 0     => 'Belum Bayar',
+            $paid <= 0 => 'Belum Bayar',
             $paid < $total => 'Sebagian',
-            default        => 'Lunas',
+            default => 'Lunas',
         });
     }
 

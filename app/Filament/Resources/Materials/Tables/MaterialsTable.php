@@ -21,26 +21,26 @@ class MaterialsTable
                     ->label('No.')
                     ->rowIndex(),
                 TextColumn::make('name')
-                ->label('Nama Bahan')
-                ->searchable()
-                ->sortable(),
-                 TextColumn::make('code')
-                ->label('Kode Bahan')
-                ->searchable()
-                ->sortable(),
+                    ->label('Nama Bahan')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('code')
+                    ->label('Kode Bahan')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('uom')
-                ->label('Tipe Pengukur'),
+                    ->label('Tipe Pengukur'),
                 TextColumn::make('stock_on_hand')->label('Qty')
-                ->sortable(),
+                    ->sortable(),
                 TextColumn::make('category')
-                ->label('Kategori Bahan')
-                ->sortable(),
+                    ->label('Kategori Bahan')
+                    ->sortable(),
                 TextColumn::make('material_type')
-                ->label('Tipe Material'),
+                    ->label('Tipe Material'),
                 TextColumn::make('variety')
-                ->label('Variasi'),
+                    ->label('Variasi'),
                 TextColumn::make('color')
-                ->label('Warna'),
+                    ->label('Warna'),
                 // TextColumn::make('gsm')
                 // ->label('GSM / Gramasi'),
                 // TextColumn::make('min_stock')
@@ -51,27 +51,27 @@ class MaterialsTable
                 // ->onColor('success')
                 // ->offColor('danger'),
                 TextColumn::make('created_at')
-                ->dateTime()
-                ->sortable()
-                ->toggleable(isToggledHiddenByDefault: true),
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                ->dateTime()
-                ->sortable()
-                ->toggleable(isToggledHiddenByDefault: true),
+                    ->dateTime()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('code'),
                 SelectFilter::make('category')
-                ->options([
-                    'bahan'=>'Bahan',
-                    'kancing'=>'Kancing',
-                    'benang'=>'Benang',
-                ]),
+                    ->options([
+                        'bahan' => 'Bahan',
+                        'kancing' => 'Kancing',
+                        'benang' => 'Benang',
+                    ]),
                 SelectFilter::make('is_active')
                     ->label('Active Status')
                     ->options([
-                        '1'=> 'Active',
-                        '0'=>'Inactive',
+                        '1' => 'Active',
+                        '0' => 'Inactive',
                     ]),
             ])
             ->recordActions([

@@ -18,7 +18,7 @@ class JournalEntriesTable
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('no')->label('No.')->rowIndex(),
-                
+
                 TextColumn::make('number')->label('No. Jurnal')->searchable(),
 
                 TextColumn::make('entry_date')->label('Tanggal')->date('d M Y')->sortable(),
@@ -29,12 +29,12 @@ class JournalEntriesTable
                     ->label('Sumber')
                     ->badge()
                     ->formatStateUsing(fn (?string $state) => match ($state) {
-                        'purchase'         => 'Penerimaan Pembelian',
+                        'purchase' => 'Penerimaan Pembelian',
                         'purchase_payment' => 'Bayar Pembelian',
-                        'sale'             => 'Penjualan',
-                        'sale_payment'     => 'Pembayaran Penjualan',
-                        null               => 'Manual',
-                        default            => $state,
+                        'sale' => 'Penjualan',
+                        'sale_payment' => 'Pembayaran Penjualan',
+                        null => 'Manual',
+                        default => $state,
                     })
                     ->color(fn (?string $state) => $state === null ? 'info' : 'gray'),
 
@@ -47,19 +47,19 @@ class JournalEntriesTable
                     ->badge()
                     ->state(fn (JournalEntry $r) => $r->reverses_entry_id ? 'Pembalik' : ($r->reversal ? 'Dibalik' : 'Aktif'))
                     ->color(fn (string $state) => match ($state) {
-                        'Aktif'   => 'success',
+                        'Aktif' => 'success',
                         'Dibalik' => 'danger',
-                        default   => 'warning',
+                        default => 'warning',
                     }),
             ])
             ->filters([
                 SelectFilter::make('reference_type')
                     ->label('Sumber')
                     ->options([
-                        'purchase'         => 'Penerimaan Pembelian',
+                        'purchase' => 'Penerimaan Pembelian',
                         'purchase_payment' => 'Bayar Pembelian',
-                        'sale'             => 'Penjualan',
-                        'sale_payment'     => 'Pembayaran Penjualan',
+                        'sale' => 'Penjualan',
+                        'sale_payment' => 'Pembayaran Penjualan',
                     ]),
                 Filter::make('manual')
                     ->label('Jurnal Manual Saja')

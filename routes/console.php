@@ -15,8 +15,8 @@ Artisan::command('accounting:diagnose', function () {
     $this->info('1) Source models: trait and journals');
     foreach ([PurchasePayment::class, SalePayment::class, OperationalExpense::class, Payroll::class] as $class) {
         $usesTrait = in_array(PostsToLedger::class, class_uses_recursive($class));
-        $total     = $class::count();
-        $unposted  = $usesTrait
+        $total = $class::count();
+        $unposted = $usesTrait
             ? $class::all()->filter(fn ($m) => ! $m->activeJournalEntry())->count()
             : $total;
 

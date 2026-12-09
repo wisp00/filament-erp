@@ -21,7 +21,7 @@ class PayrollsTable
                 TextColumn::make('payment_date')->label('Tanggal Bayar')->date()->sortable(),
                 TextColumn::make('total_paid')->label('Total Dibayar')->money('IDR')->sortable(),
                 TextColumn::make('payment_method')->label('Metode Bayar')->sortable(),
-                
+
             ])
             ->filters([
                 //

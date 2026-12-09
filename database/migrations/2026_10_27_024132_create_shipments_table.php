@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
@@ -20,7 +19,7 @@ return new class extends Migration
             $table->date('shipped_date');
             $table->date('arrival_date');
             $table->decimal('shipping_cost', 15, 2)->default(0);
-            $table->string('status')->default('pending'); //pending, shipped, delivered, canceled
+            $table->string('status')->default('pending'); // pending, shipped, delivered, canceled
             $table->string('note')->nullable();
             $table->timestamps();
         });

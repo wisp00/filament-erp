@@ -45,9 +45,9 @@ class ProductionStageChart extends ChartWidget
 
         return [
             'datasets' => [[
-                'label'           => 'Order',
-                'data'            => array_values($orders),
-                'pcs'             => array_values($pcs),
+                'label' => 'Order',
+                'data' => array_values($orders),
+                'pcs' => array_values($pcs),
                 'backgroundColor' => array_map(fn ($s) => ProductionStages::HEX[$s], ProductionStages::ACTIVE),
             ]],
             'labels' => array_map(fn ($s) => ProductionStages::LABELS[$s], ProductionStages::ACTIVE),

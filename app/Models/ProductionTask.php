@@ -2,13 +2,10 @@
 
 namespace App\Models;
 
-use App\Models\Employee;
-use App\Models\Payroll;
-use App\Models\ProductionOrder;
+use App\Support\ChartPeriod;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
-use App\Support\ChartPeriod;
 
 class ProductionTask extends Model
 {
@@ -47,6 +44,7 @@ class ProductionTask extends Model
     {
         return $this->belongsTo(Payroll::class);
     }
+
     public function summaryLabel(): string
     {
         $order = str_pad((string) ($this->productionOrder?->order_number ?? $this->production_order_id), 4, '0', STR_PAD_LEFT);

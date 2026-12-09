@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\Material;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -21,12 +20,13 @@ class MaterialStockMovement extends Model
         'note',
     ];
 
-    protected function casts() : array{
+    protected function casts(): array
+    {
         return [
-        'quantity'=>'decimal:2',
-        'unit_cost'=>'decimal:2',
-        'reference_id'=> 'integer',
-        'move_at'=> 'datetime',
+            'quantity' => 'decimal:2',
+            'unit_cost' => 'decimal:2',
+            'reference_id' => 'integer',
+            'move_at' => 'datetime',
         ];
     }
 

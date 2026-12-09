@@ -37,14 +37,14 @@ class ReceivePurchase
 
             $purchase->update(['status' => 'received']);
 
-            $journal = app(\App\Services\JournalService::class);
+            $journal = app(JournalService::class);
             $journal->post(
                 now()->toDateString(),
                 "Penerimaan pembelian {$purchase->purchase_number}",
                 [
-                    ['account_id' => $journal->account('inventory_material'),  'debit'  => $purchase->subtotal],
-                    ['account_id' => $journal->account('freight_in'),          'debit'  => $purchase->shipping_cost],
-                    ['account_id' => $journal->account('vat_input'),           'debit'  => $purchase->tax ?? 0],
+                    ['account_id' => $journal->account('inventory_material'),  'debit' => $purchase->subtotal],
+                    ['account_id' => $journal->account('freight_in'),          'debit' => $purchase->shipping_cost],
+                    ['account_id' => $journal->account('vat_input'),           'debit' => $purchase->tax ?? 0],
                     ['account_id' => $journal->account('purchase_discount'),   'credit' => $purchase->discount],
                     ['account_id' => $journal->account('accounts_payable'),    'credit' => $purchase->total],
                 ],

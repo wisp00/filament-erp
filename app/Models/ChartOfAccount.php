@@ -51,6 +51,7 @@ class ChartOfAccount extends Model
     {
         return $this->hasMany(OperationalExpense::class, 'account_id');
     }
+
     public function recentLines(): HasMany
     {
         return $this->hasMany(JournalLine::class, 'account_id')->with('entry')->latest('id')->limit(15);

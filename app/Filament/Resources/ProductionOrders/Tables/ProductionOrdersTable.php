@@ -25,7 +25,7 @@ class ProductionOrdersTable
                 TextColumn::make('no')
                     ->label('No.')
                     ->rowIndex(),
-                    
+
                 TextColumn::make('order_number')
                     ->label('No.')
                     ->formatStateUsing(fn ($state) => "PO-{$state}")
@@ -55,7 +55,7 @@ class ProductionOrdersTable
                     ->color(fn (string $state): string => match ($state) {
                         'cutting', 'sewing', 'finishing', 'Jahit', 'Potong', 'Finishing' => 'warning',
                         'completed','Selesai' => 'success',
-                        'canceled', 'Dibatalkan'=> 'danger',
+                        'canceled', 'Dibatalkan' => 'danger',
                         default => 'gray',
                     }),
 
@@ -66,16 +66,16 @@ class ProductionOrdersTable
             ])
             ->filters([
                 SelectFilter::make('status')->options([
-                    'Draft'   => 'Draft',
-                    'Potong'   => 'Potong',
-                    'Jahit'    => 'Jahit',
+                    'Draft' => 'Draft',
+                    'Potong' => 'Potong',
+                    'Jahit' => 'Jahit',
                     'Finishing' => 'Finishing',
                     'Selesai' => 'Selesai',
-                    'Canceled'  => 'Canceled',
+                    'Canceled' => 'Canceled',
                 ])
                     ->multiple()
                     ->preload(),
-                    
+
                 SelectFilter::make('product_id')
                     ->label('Produk')
                     ->relationship('product', 'name')
@@ -111,11 +111,12 @@ class ProductionOrdersTable
                     ->indicateUsing(function (array $data): array {
                         $indicators = [];
                         if ($data['from'] ?? null) {
-                            $indicators[] = 'Estimasi mulai: ' . $data['from'];
+                            $indicators[] = 'Estimasi mulai: '.$data['from'];
                         }
                         if ($data['until'] ?? null) {
-                            $indicators[] = 'Estimasi sampai: ' . $data['until'];
+                            $indicators[] = 'Estimasi sampai: '.$data['until'];
                         }
+
                         return $indicators;
                     }),
 
@@ -123,7 +124,7 @@ class ProductionOrdersTable
             ->recordActions([
                 ViewAction::make(),
                 EditAction::make()
-                ->color('info'),
+                    ->color('info'),
                 CompleteProductionAction::make(),
             ])
             ->toolbarActions([

@@ -7,7 +7,7 @@ use illuminate\Database\Eloquent\Relations\HasMany;
 
 class ProductCategory extends Model
 {
-    protected $fillable =[
+    protected $fillable = [
         'name',
         'model',
         'description',
@@ -15,6 +15,6 @@ class ProductCategory extends Model
 
     public function products(): HasMany
     {
-        return $this->hasMany(Product::class, 'product_category_id'); 
+        return $this->hasMany(Product::class, 'product_category_id');
     }
 }

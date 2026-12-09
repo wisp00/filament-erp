@@ -22,15 +22,16 @@ class EditEmployee extends EditRecord
                 ->icon('heroicon-o-arrow-left')
                 ->url(static::getResource()::getUrl('index')),
         ];
+
         return [
-        CompleteProductionAction::make(),
-        DeleteAction::make()
-            ->visible(fn (ProductionOrder $record) => $record->status !== 'completed'),
+            CompleteProductionAction::make(),
+            DeleteAction::make()
+                ->visible(fn (ProductionOrder $record) => $record->status !== 'completed'),
         ];
     }
 
-    protected function getRedirectUrl():string
+    protected function getRedirectUrl(): string
     {
-        return $this ->getResource()::getUrl('index');
+        return $this->getResource()::getUrl('index');
     }
 }

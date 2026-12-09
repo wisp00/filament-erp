@@ -30,22 +30,22 @@ class PurchaseInfoList
                         ->label('Status')
                         ->badge()
                         ->formatStateUsing(fn (string $state) => match ($state) {
-                            'Draft'    => 'Draft',
-                            'Dipesan'  => 'Dipesan',
+                            'Draft' => 'Draft',
+                            'Dipesan' => 'Dipesan',
                             'Dikirim' => 'Dikirim',
                             'Diterima' => 'Diterima',
                             'Dibatalkan' => 'Dibatalkan',
-                            default     => $state,
+                            default => $state,
                         })
                         ->color(fn (string $state) => match ($state) {
-                            'Draft'    => 'gray',
-                            'Dipesan'  => 'amber',
+                            'Draft' => 'gray',
+                            'Dipesan' => 'amber',
                             'Dikirim' => 'info',
                             'Diterima' => 'success',
                             'Dibatalkan' => 'danger',
-                            default     => 'gray',
+                            default => 'gray',
                         }),
-                    
+
                     TextEntry::make('note')
                         ->label('Catatan')
                         ->placeholder('-')
@@ -65,18 +65,18 @@ class PurchaseInfoList
                 TextEntry::make('amount_paid')->label('Total Dibayar')->money('IDR'),
                 TextEntry::make('payment_status')->label('Status Bayar')->badge()
                     ->formatStateUsing(fn (string $state) => match ($state) {
-                        'Belum Bayar'  => 'Belum Lunas',
+                        'Belum Bayar' => 'Belum Lunas',
                         'Sebagian' => 'Sebagian',
-                        'Lunas'    => 'Lunas',
-                        'Giro'    => 'Giro',
-                        default   => $state,
+                        'Lunas' => 'Lunas',
+                        'Giro' => 'Giro',
+                        default => $state,
                     })
                     ->color(fn (string $state) => match ($state) {
-                        'Belum Bayar'  => 'danger',
+                        'Belum Bayar' => 'danger',
                         'Sebagian' => 'warning',
-                        'Lunas'    => 'success',
+                        'Lunas' => 'success',
                         'Giro' => 'info',
-                        default   => 'info',
+                        default => 'info',
                     }),
             ])->columns(3)->columnSpanFull(),
 
@@ -101,12 +101,12 @@ class PurchaseInfoList
                         TextEntry::make('paymentAccount.name')->label('Akun Pembayaran'),
                         TextEntry::make('payment_method')->label('Metode')
                             ->formatStateUsing(fn (?string $state) => match ($state) {
-                                'cash'          => 'Tunai',
+                                'cash' => 'Tunai',
                                 'bank_transfer' => 'Transfer Bank',
-                                'credit_card'   => 'Kartu Kredit',
-                                'ewallet'       => 'E-Wallet',
-                                'giro'          => 'Giro',
-                                default         => $state,
+                                'credit_card' => 'Kartu Kredit',
+                                'ewallet' => 'E-Wallet',
+                                'giro' => 'Giro',
+                                default => $state,
                             }),
                         TextEntry::make('amount')->label('Jumlah')->money('IDR'),
                         TextEntry::make('reference')->label('No. Referensi')->placeholder('-'),

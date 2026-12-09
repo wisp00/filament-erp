@@ -37,17 +37,17 @@ class PayrollStatsOverview extends StatsOverviewWidget
 
         return [
             Stat::make('Total Gaji Bulan Ini', ChartPeriod::rupiah($paid->total))
-                ->description('Pokok ' . ChartPeriod::rupiah($paid->base) . ' · Borongan ' . ChartPeriod::rupiah($paid->wages))
+                ->description('Pokok '.ChartPeriod::rupiah($paid->base).' · Borongan '.ChartPeriod::rupiah($paid->wages))
                 ->descriptionIcon('heroicon-m-banknotes')
                 ->color('primary'),
 
             Stat::make('Upah Borongan Belum Dibayar', ChartPeriod::rupiah($unpaid->amount))
-                ->description((int) $unpaid->employees . ' karyawan · ' . (int) $unpaid->tasks . ' tugas menunggu')
+                ->description((int) $unpaid->employees.' karyawan · '.(int) $unpaid->tasks.' tugas menunggu')
                 ->descriptionIcon('heroicon-m-clock')
                 ->color((float) $unpaid->amount > 0 ? 'warning' : 'success'),
 
-            Stat::make('Karyawan Sudah Digaji (Bulan Ini)', $paidEmployees . ' / ' . $active)
-                ->description($remaining > 0 ? $remaining . ' karyawan belum digaji' : 'Semua karyawan aktif sudah digaji')
+            Stat::make('Karyawan Sudah Digaji (Bulan Ini)', $paidEmployees.' / '.$active)
+                ->description($remaining > 0 ? $remaining.' karyawan belum digaji' : 'Semua karyawan aktif sudah digaji')
                 ->descriptionIcon($remaining > 0 ? 'heroicon-m-exclamation-triangle' : 'heroicon-m-check-circle')
                 ->color($remaining > 0 ? 'warning' : 'success'),
         ];

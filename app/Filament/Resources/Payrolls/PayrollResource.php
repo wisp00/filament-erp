@@ -16,12 +16,12 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-
 class PayrollResource extends Resource
 {
     protected static ?string $model = Payroll::class;
 
     protected static ?string $navigationLabel = 'Gaji';
+
     protected static ?string $pluralModelLabel = 'Gaji';
 
     protected static string|UnitEnum|null $navigationGroup = 'Finance';

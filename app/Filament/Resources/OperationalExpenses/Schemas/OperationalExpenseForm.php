@@ -54,7 +54,7 @@ class OperationalExpenseForm
                             $account = PaymentAccount::find($get('payment_account_id'));
 
                             return $account
-                                ? 'Saldo saat ini: Rp ' . number_format((float) $account->current_balance, 0, ',', '.')
+                                ? 'Saldo saat ini: Rp '.number_format((float) $account->current_balance, 0, ',', '.')
                                 : null;
                         })
                         ->required(),

@@ -14,6 +14,7 @@ class CreateProductCategory extends CreateRecord
     {
         return $this->getResource()::getUrl('index');
     }
+
     protected function getHeaderActions(): array
     {
         return [

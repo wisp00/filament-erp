@@ -39,9 +39,9 @@ class JournalService
     ): JournalEntry {
         $lines = collect($lines)
             ->map(fn ($l) => [
-                'account_id'  => (int) $l['account_id'],
-                'debit'       => round((float) ($l['debit'] ?? 0), 2),
-                'credit'      => round((float) ($l['credit'] ?? 0), 2),
+                'account_id' => (int) $l['account_id'],
+                'debit' => round((float) ($l['debit'] ?? 0), 2),
+                'credit' => round((float) ($l['credit'] ?? 0), 2),
                 'description' => $l['description'] ?? null,
             ])
             ->filter(fn ($l) => $l['debit'] > 0 || $l['credit'] > 0)
@@ -52,13 +52,13 @@ class JournalService
 
         return DB::transaction(function () use ($date, $description, $lines, $refType, $refId, $reversesId) {
             $entry = JournalEntry::create([
-                'number'            => 'TMP-' . Str::uuid(),
-                'entry_date'        => $date,
-                'description'       => $description,
-                'reference_type'    => $refType,
-                'reference_id'      => $refId,
+                'number' => 'TMP-'.Str::uuid(),
+                'entry_date' => $date,
+                'description' => $description,
+                'reference_type' => $refType,
+                'reference_id' => $refId,
                 'reverses_entry_id' => $reversesId,
-                'created_by'        => auth()->id(),
+                'created_by' => auth()->id(),
             ]);
 
             $entry->lines()->createMany($lines);
@@ -109,9 +109,9 @@ class JournalService
                 now()->toDateString(),
                 "Pembalik {$entry->number}: {$reason}",
                 $entry->lines->map(fn ($l) => [
-                    'account_id'  => $l->account_id,
-                    'debit'       => $l->credit,
-                    'credit'      => $l->debit,
+                    'account_id' => $l->account_id,
+                    'debit' => $l->credit,
+                    'credit' => $l->debit,
                     'description' => $l->description,
                 ])->all(),
                 $entry->reference_type,
@@ -136,7 +136,7 @@ class JournalService
             $c = (int) round((float) ($line['credit'] ?? 0) * 100);
 
             if (($d > 0) === ($c > 0)) {
-                throw new RuntimeException('Baris ' . ($i + 1) . ': isi salah satu saja, debit atau kredit (harus lebih dari 0).');
+                throw new RuntimeException('Baris '.($i + 1).': isi salah satu saja, debit atau kredit (harus lebih dari 0).');
             }
 
             $debit += $d;

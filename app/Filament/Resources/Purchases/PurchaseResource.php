@@ -2,11 +2,12 @@
 
 namespace App\Filament\Resources\Purchases;
 
-use App\Filament\Resources\Purchases\Pages\ViewPurchases;
 use App\Filament\Resources\Purchases\Pages\CreatePurchase;
 use App\Filament\Resources\Purchases\Pages\EditPurchase;
 use App\Filament\Resources\Purchases\Pages\ListPurchases;
+use App\Filament\Resources\Purchases\Pages\ViewPurchases;
 use App\Filament\Resources\Purchases\Schemas\PurchaseForm;
+use App\Filament\Resources\Purchases\Schemas\PurchaseInfoList;
 use App\Filament\Resources\Purchases\Tables\PurchasesTable;
 use App\Models\Purchase;
 use BackedEnum;
@@ -15,8 +16,6 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
-use App\Filament\Resources\Purchases\Schemas\PurchaseInfoList;
-
 
 class PurchaseResource extends Resource
 {
@@ -33,7 +32,7 @@ class PurchaseResource extends Resource
     protected static ?string $pluralModelLabel = 'Pembelian';
 
     protected static ?int $navigationSort = 5;
-    
+
     public static function form(Schema $schema): Schema
     {
         return PurchaseForm::configure($schema);

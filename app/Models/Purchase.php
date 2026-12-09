@@ -2,11 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\Purchase;
-use App\Models\PurchaseItem;
-use App\Models\PurchasePayment;
-use App\Models\User;
-use App\Models\Vendor;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -47,11 +42,11 @@ class Purchase extends Model
 
     protected static function booted(): void
     {
-    static::creating(function (Purchase $purchase) {
-        if (auth()->check()) {
-            $purchase->created_by = auth()->id();
-        }
-    });
+        static::creating(function (Purchase $purchase) {
+            if (auth()->check()) {
+                $purchase->created_by = auth()->id();
+            }
+        });
     }
 
     public function vendor(): BelongsTo

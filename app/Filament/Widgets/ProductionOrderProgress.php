@@ -62,36 +62,36 @@ class ProductionOrderProgress extends StatsOverviewWidget
             $daysLate = (int) $due->diffInDays($finished, false);
 
             [$schedule, $scheduleColor] = $daysLate > 0
-                ? ['Selesai terlambat ' . $daysLate . ' hari', 'warning']
+                ? ['Selesai terlambat '.$daysLate.' hari', 'warning']
                 : ['Selesai tepat waktu', 'success'];
         } else {
             $daysLeft = (int) $today->diffInDays($due, false);
 
             [$schedule, $scheduleColor] = match (true) {
-                $daysLeft < 0   => ['Terlambat ' . abs($daysLeft) . ' hari', 'danger'],
+                $daysLeft < 0 => ['Terlambat '.abs($daysLeft).' hari', 'danger'],
                 $daysLeft === 0 => ['Jatuh tempo hari ini', 'warning'],
-                $daysLeft <= 3  => ['Sisa ' . $daysLeft . ' hari', 'warning'],
-                default         => ['Sisa ' . $daysLeft . ' hari', 'success'],
+                $daysLeft <= 3 => ['Sisa '.$daysLeft.' hari', 'warning'],
+                default => ['Sisa '.$daysLeft.' hari', 'success'],
             };
         }
 
         return [
-            Stat::make('Progres Hasil', number_format($good, 0, ',', '.') . ' / ' . number_format($target, 0, ',', '.') . ' pcs')
-                ->description($percent . '% tercapai · cacat ' . number_format($bad, 0, ',', '.') . ' pcs (' . $rejectRate . '%)')
+            Stat::make('Progres Hasil', number_format($good, 0, ',', '.').' / '.number_format($target, 0, ',', '.').' pcs')
+                ->description($percent.'% tercapai · cacat '.number_format($bad, 0, ',', '.').' pcs ('.$rejectRate.'%)')
                 ->descriptionIcon('heroicon-m-chart-bar')
                 ->color($percent >= 100 ? 'success' : ($good > 0 ? 'primary' : 'gray')),
 
             Stat::make('Jadwal', $schedule)
-                ->description('Estimasi ' . $due->format('d M Y'))
+                ->description('Estimasi '.$due->format('d M Y'))
                 ->descriptionIcon('heroicon-m-calendar-days')
                 ->color($scheduleColor),
 
             Stat::make('Biaya Berjalan', ChartPeriod::rupiah($totalCost))
-                ->description('Bahan ' . ChartPeriod::rupiah($materialActual) . ' (rencana ' . ChartPeriod::rupiah($materialPlan) . ') · Upah ' . ChartPeriod::rupiah($labor))
+                ->description('Bahan '.ChartPeriod::rupiah($materialActual).' (rencana '.ChartPeriod::rupiah($materialPlan).') · Upah '.ChartPeriod::rupiah($labor))
                 ->descriptionIcon('heroicon-m-banknotes'),
 
             Stat::make('Biaya / Pcs', $good > 0 ? ChartPeriod::rupiah($totalCost / $good) : '-')
-                ->description($good > 0 ? 'Dari ' . number_format($good, 0, ',', '.') . ' pcs bagus' : 'Belum ada hasil produksi')
+                ->description($good > 0 ? 'Dari '.number_format($good, 0, ',', '.').' pcs bagus' : 'Belum ada hasil produksi')
                 ->descriptionIcon('heroicon-m-calculator'),
         ];
     }

@@ -22,12 +22,13 @@ class ViewPurchases extends ViewRecord
                 ->icon('heroicon-o-arrow-left')
                 ->url(static::getResource()::getUrl('index')),
             EditAction::make(),
-        ];  
+        ];
     }
 
     public function getTitle(): string
     {
         $purchase_number = $this->record?->purchase_number;
+
         return $purchase_number
         ? "{$purchase_number}"
         : parent::getTitle();

@@ -32,16 +32,16 @@ class ProductionTaskRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('productionOrder.order_number')
                     ->label('No. Order')
-                    ->formatStateUsing(fn ($state) => 'PO-' . str_pad((string) $state, 4, '0', STR_PAD_LEFT)),
+                    ->formatStateUsing(fn ($state) => 'PO-'.str_pad((string) $state, 4, '0', STR_PAD_LEFT)),
 
                 TextColumn::make('task_type')
                     ->label('Jenis Tugas')
                     ->badge()
                     ->color(fn (string $state) => match ($state) {
-                        'Potong'    => 'info',
-                        'Jahit'     => 'warning',
+                        'Potong' => 'info',
+                        'Jahit' => 'warning',
                         'Finishing' => 'primary',
-                        default     => 'gray',
+                        default => 'gray',
                     }),
 
                 TextColumn::make('task_date')->label('Tanggal')->date('d M Y'),

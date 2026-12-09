@@ -14,28 +14,36 @@ use DateTimeImmutable;
 final class StressData
 {
     // ---- vocabulary: edit these to the spellings your forms really store ----------------
-    public const SALE_STATUSES     = ['completed' => 40, 'delivered' => 15, 'shipped' => 10, 'confirmed' => 10, 'pending' => 10, 'draft' => 5, 'canceled' => 10];
+    public const SALE_STATUSES = ['completed' => 40, 'delivered' => 15, 'shipped' => 10, 'confirmed' => 10, 'pending' => 10, 'draft' => 5, 'canceled' => 10];
+
     public const PURCHASE_STATUSES = ['received' => 60, 'ordered' => 20, 'draft' => 10, 'canceled' => 10];
-    public const ORDER_STATUSES    = ['Draft' => 10, 'Potong' => 15, 'Jahit' => 20, 'Finishing' => 15, 'Selesai' => 35, 'canceled' => 5];
-    public const TASK_TYPES        = ['Potong' => 1000, 'Jahit' => 2500, 'Finishing' => 800];   // type => wage per pcs, in flow order
-    public const PAY_METHODS       = ['cash', 'bank_transfer'];
+
+    public const ORDER_STATUSES = ['Draft' => 10, 'Potong' => 15, 'Jahit' => 20, 'Finishing' => 15, 'Selesai' => 35, 'canceled' => 5];
+
+    public const TASK_TYPES = ['Potong' => 1000, 'Jahit' => 2500, 'Finishing' => 800];   // type => wage per pcs, in flow order
+
+    public const PAY_METHODS = ['cash', 'bank_transfer'];
 
     private const FIRST = ['Budi', 'Siti', 'Agus', 'Dewi', 'Rizki', 'Putri', 'Andi', 'Wulan', 'Hendra', 'Rina', 'Joko', 'Sari', 'Eko', 'Maya', 'Dimas', 'Lestari', 'Fajar', 'Ayu', 'Bayu', 'Nur'];
-    private const LAST  = ['Santoso', 'Wijaya', 'Pratama', 'Hidayat', 'Saputra', 'Kusuma', 'Nugroho', 'Setiawan', 'Rahayu', 'Hakim', 'Firmansyah', 'Utami', 'Permana', 'Susanto', 'Maulana'];
-    private const SHOP  = ['Toko', 'CV', 'UD', 'PT', 'Butik', 'Grosir'];
-    private const WORD  = ['Maju', 'Jaya', 'Abadi', 'Sentosa', 'Makmur', 'Berkah', 'Mulia', 'Sejahtera', 'Lancar', 'Prima', 'Karya', 'Mandiri', 'Sukses', 'Utama'];
-    private const CITY  = ['Jakarta', 'Bandung', 'Surabaya', 'Semarang', 'Medan', 'Makassar', 'Yogyakarta', 'Bekasi', 'Tangerang', 'Depok'];
+
+    private const LAST = ['Santoso', 'Wijaya', 'Pratama', 'Hidayat', 'Saputra', 'Kusuma', 'Nugroho', 'Setiawan', 'Rahayu', 'Hakim', 'Firmansyah', 'Utami', 'Permana', 'Susanto', 'Maulana'];
+
+    private const SHOP = ['Toko', 'CV', 'UD', 'PT', 'Butik', 'Grosir'];
+
+    private const WORD = ['Maju', 'Jaya', 'Abadi', 'Sentosa', 'Makmur', 'Berkah', 'Mulia', 'Sejahtera', 'Lancar', 'Prima', 'Karya', 'Mandiri', 'Sukses', 'Utama'];
+
+    private const CITY = ['Jakarta', 'Bandung', 'Surabaya', 'Semarang', 'Medan', 'Makassar', 'Yogyakarta', 'Bekasi', 'Tangerang', 'Depok'];
 
     private DateTimeImmutable $today;
 
     /**
-     * @param  array<int, array{id: int, price: int}>  $variants   sellable variants (price already falls back to the product's base price)
+     * @param  array<int, array{id: int, price: int}>  $variants  sellable variants (price already falls back to the product's base price)
      * @param  array<int, array{id: int, price: int}>  $materials  materials with a typical purchase price
      * @param  array<int, array{variants: int[], bom: array<int, array{0: int, 1: float}>}>  $products  product_id => variants + BOM [material_id, qty per pcs]
      * @param  int[]  $customers
      * @param  int[]  $vendors
      * @param  int[]  $employees
-     * @param  int[]  $accounts   payment_accounts ids
+     * @param  int[]  $accounts  payment_accounts ids
      */
     public function __construct(
         int $seed,
@@ -62,7 +70,7 @@ final class StressData
         $rows = [];
 
         for ($i = 0; $i < $count; $i++) {
-            $rows[] = $this->contact($this->pick(self::SHOP) . ' ' . $this->pick(self::WORD) . ' ' . $this->pick(self::WORD));
+            $rows[] = $this->contact($this->pick(self::SHOP).' '.$this->pick(self::WORD).' '.$this->pick(self::WORD));
         }
 
         return $rows;
@@ -74,7 +82,7 @@ final class StressData
         $rows = [];
 
         for ($i = 0; $i < $count; $i++) {
-            $rows[] = $this->contact('CV ' . $this->pick(self::WORD) . ' ' . $this->pick(['Tekstil', 'Kain', 'Aksesoris', 'Benang', 'Garment']));
+            $rows[] = $this->contact('CV '.$this->pick(self::WORD).' '.$this->pick(['Tekstil', 'Kain', 'Aksesoris', 'Benang', 'Garment']));
         }
 
         return $rows;
@@ -82,18 +90,18 @@ final class StressData
 
     private function contact(string $name): array
     {
-        $person = $this->pick(self::FIRST) . ' ' . $this->pick(self::LAST);
+        $person = $this->pick(self::FIRST).' '.$this->pick(self::LAST);
         $stamp = $this->today->format('Y-m-d H:i:s');
 
         return [
-            'name'           => $name,
-            'address'        => 'Jl. ' . $this->pick(self::WORD) . ' No. ' . $this->int(1, 200) . ', ' . $this->pick(self::CITY),
-            'phone_number'   => '08' . $this->int(11, 99) . $this->int(1000000, 9999999),
-            'email'          => null,
+            'name' => $name,
+            'address' => 'Jl. '.$this->pick(self::WORD).' No. '.$this->int(1, 200).', '.$this->pick(self::CITY),
+            'phone_number' => '08'.$this->int(11, 99).$this->int(1000000, 9999999),
+            'email' => null,
             'contact_person' => $person,
-            'is_active'      => 1,
-            'created_at'     => $stamp,
-            'updated_at'     => $stamp,
+            'is_active' => 1,
+            'created_at' => $stamp,
+            'updated_at' => $stamp,
         ];
     }
 
@@ -108,9 +116,9 @@ final class StressData
     {
         $sku = sprintf('STR-%07d', $n);
         $orderDate = $this->daysAgo($this->int(0, $this->months * 30));
-        $delivery = $orderDate->modify('+' . $this->int(7, 21) . ' days');
+        $delivery = $orderDate->modify('+'.$this->int(7, 21).' days');
         $status = $this->weighted(self::SALE_STATUSES);
-        $stamp = $orderDate->format('Y-m-d') . ' 09:00:00';
+        $stamp = $orderDate->format('Y-m-d').' 09:00:00';
 
         $items = [];
         $subtotal = 0;
@@ -122,14 +130,14 @@ final class StressData
             $lineTotal = $qty * $price - $lineDiscount;
 
             $items[] = [
-                '_ref'               => $sku,
+                '_ref' => $sku,
                 'product_variant_id' => $variant['id'],
-                'quantity'           => $qty,
-                'unit_price'         => $price,
-                'discount'           => $lineDiscount,
-                'line_total'         => $lineTotal,
-                'created_at'         => $stamp,
-                'updated_at'         => $stamp,
+                'quantity' => $qty,
+                'unit_price' => $price,
+                'discount' => $lineDiscount,
+                'line_total' => $lineTotal,
+                'created_at' => $stamp,
+                'updated_at' => $stamp,
             ];
             $subtotal += $lineTotal;
         }
@@ -141,51 +149,51 @@ final class StressData
         [$paymentStatus, $paid, $splits] = $this->payment(
             $total,
             match ($status) {
-                'draft', 'canceled'      => ['unpaid' => 100],
+                'draft', 'canceled' => ['unpaid' => 100],
                 'completed', 'delivered' => ['paid' => 85, 'partial' => 10, 'unpaid' => 5],
-                default                  => ['unpaid' => 40, 'partial' => 40, 'paid' => 20],
+                default => ['unpaid' => 40, 'partial' => 40, 'paid' => 20],
             },
         );
 
         $payments = [];
 
         foreach ($splits as $i => [$amount, $type]) {
-            $date = $this->capped($orderDate->modify('+' . ($this->int(0, 10) + $i) . ' days'));
+            $date = $this->capped($orderDate->modify('+'.($this->int(0, 10) + $i).' days'));
 
             $payments[] = [
-                '_ref'               => $sku,
+                '_ref' => $sku,
                 'payment_account_id' => $this->accounts ? $this->pick($this->accounts) : null,
-                'amount'             => $amount,
-                'payment_date'       => $date->format('Y-m-d'),
-                'payment_type'       => $type,
-                'payment_method'     => $this->pick(self::PAY_METHODS),
-                'reference'          => null,
-                'note'               => null,
-                'created_at'         => $stamp,
-                'updated_at'         => $stamp,
+                'amount' => $amount,
+                'payment_date' => $date->format('Y-m-d'),
+                'payment_type' => $type,
+                'payment_method' => $this->pick(self::PAY_METHODS),
+                'reference' => null,
+                'note' => null,
+                'created_at' => $stamp,
+                'updated_at' => $stamp,
             ];
         }
 
         return [
             'sale' => [
-                '_ref'           => $sku,
-                'sku'            => $sku,
-                'customer_id'    => $this->pick($this->customers),
-                'employee_id'    => $this->pick($this->employees),
-                'order_date'     => $orderDate->format('Y-m-d'),
-                'delivery_date'  => $delivery->format('Y-m-d'),
-                'status'         => $status,
+                '_ref' => $sku,
+                'sku' => $sku,
+                'customer_id' => $this->pick($this->customers),
+                'employee_id' => $this->pick($this->employees),
+                'order_date' => $orderDate->format('Y-m-d'),
+                'delivery_date' => $delivery->format('Y-m-d'),
+                'status' => $status,
                 'payment_status' => $paymentStatus,
-                'subtotal'       => $subtotal,
-                'discount'       => $discount,
-                'shipping_fee'   => $shipping,
-                'total'          => $total,
-                'amount_paid'    => $paid,
-                'note'           => null,
-                'created_at'     => $stamp,
-                'updated_at'     => $stamp,
+                'subtotal' => $subtotal,
+                'discount' => $discount,
+                'shipping_fee' => $shipping,
+                'total' => $total,
+                'amount_paid' => $paid,
+                'note' => null,
+                'created_at' => $stamp,
+                'updated_at' => $stamp,
             ],
-            'items'    => $items,
+            'items' => $items,
             'payments' => $this->accounts ? $payments : [],
         ];
     }
@@ -199,7 +207,7 @@ final class StressData
         $date = $this->daysAgo($this->int(0, $this->months * 30));
         $due = $date->modify($this->chance(50) ? '+14 days' : '+30 days');
         $status = $this->weighted(self::PURCHASE_STATUSES);
-        $stamp = $date->format('Y-m-d') . ' 10:00:00';
+        $stamp = $date->format('Y-m-d').' 10:00:00';
 
         $items = [];
         $subtotal = 0;
@@ -210,13 +218,13 @@ final class StressData
             $lineTotal = $qty * $price;
 
             $items[] = [
-                '_ref'        => $number,
+                '_ref' => $number,
                 'material_id' => $material['id'],
-                'quantity'    => $qty,
-                'unit_price'  => $price,
-                'line_total'  => $lineTotal,
-                'created_at'  => $stamp,
-                'updated_at'  => $stamp,
+                'quantity' => $qty,
+                'unit_price' => $price,
+                'line_total' => $lineTotal,
+                'created_at' => $stamp,
+                'updated_at' => $stamp,
             ];
             $subtotal += $lineTotal;
         }
@@ -229,8 +237,8 @@ final class StressData
             $total,
             match ($status) {
                 'draft', 'canceled' => ['unpaid' => 100],
-                'received'          => ['paid' => 70, 'partial' => 15, 'unpaid' => 15],
-                default             => ['unpaid' => 80, 'partial' => 10, 'paid' => 10],
+                'received' => ['paid' => 70, 'partial' => 15, 'unpaid' => 15],
+                default => ['unpaid' => 80, 'partial' => 10, 'paid' => 10],
             },
             fullType: 'payment',
         );
@@ -239,39 +247,39 @@ final class StressData
 
         foreach ($splits as $i => [$amount]) {
             $payments[] = [
-                '_ref'               => $number,
+                '_ref' => $number,
                 'payment_account_id' => $this->pick($this->accounts ?: [1]),
-                'amount'             => $amount,
-                'payment_method'     => $this->pick(self::PAY_METHODS),
-                'reference'          => null,
-                'payment_date'       => $this->capped($date->modify('+' . ($this->int(0, 20) + $i) . ' days'))->format('Y-m-d'),
-                'note'               => null,
-                'created_at'         => $stamp,
-                'updated_at'         => $stamp,
+                'amount' => $amount,
+                'payment_method' => $this->pick(self::PAY_METHODS),
+                'reference' => null,
+                'payment_date' => $this->capped($date->modify('+'.($this->int(0, 20) + $i).' days'))->format('Y-m-d'),
+                'note' => null,
+                'created_at' => $stamp,
+                'updated_at' => $stamp,
             ];
         }
 
         return [
             'purchase' => [
-                '_ref'                  => $number,
-                'purchase_number'       => $number,
-                'vendor_id'             => $this->pick($this->vendors),
-                'vendor_invoice_number' => $this->chance(70) ? 'INV-' . $this->int(10000, 99999) : null,
-                'purchase_date'         => $date->format('Y-m-d'),
-                'due_date'              => $due->format('Y-m-d'),
-                'subtotal'              => $subtotal,
-                'discount'              => $discount,
-                'status'                => $status,
-                'payment_status'        => $paymentStatus,
-                'shipping_cost'         => $shipping,
-                'tax'                   => 0,
-                'total'                 => $total,
-                'amount_paid'           => $paid,
-                'note'                  => null,
-                'created_at'            => $stamp,
-                'updated_at'            => $stamp,
+                '_ref' => $number,
+                'purchase_number' => $number,
+                'vendor_id' => $this->pick($this->vendors),
+                'vendor_invoice_number' => $this->chance(70) ? 'INV-'.$this->int(10000, 99999) : null,
+                'purchase_date' => $date->format('Y-m-d'),
+                'due_date' => $due->format('Y-m-d'),
+                'subtotal' => $subtotal,
+                'discount' => $discount,
+                'status' => $status,
+                'payment_status' => $paymentStatus,
+                'shipping_cost' => $shipping,
+                'tax' => 0,
+                'total' => $total,
+                'amount_paid' => $paid,
+                'note' => null,
+                'created_at' => $stamp,
+                'updated_at' => $stamp,
             ],
-            'items'    => $items,
+            'items' => $items,
             'payments' => $this->accounts ? $payments : [],
         ];
     }
@@ -295,16 +303,16 @@ final class StressData
         $finished = $status === 'Selesai';
         $running = $step >= 1 && $step <= 4;
 
-        $start = $this->capped((new DateTimeImmutable($saleDate))->modify('+' . $this->int(1, 5) . ' days'));
-        $estimated = $start->modify('+' . $this->int(10, 25) . ' days');
+        $start = $this->capped((new DateTimeImmutable($saleDate))->modify('+'.$this->int(1, 5).' days'));
+        $estimated = $start->modify('+'.$this->int(10, 25).' days');
         $actual = null;
 
         if ($finished) {
-            $actual = $estimated->modify($this->int(-2, 6) . ' days');
+            $actual = $estimated->modify($this->int(-2, 6).' days');
             $actual = max($start, min($actual, $this->today));
         }
 
-        $stamp = $start->format('Y-m-d') . ' 08:00:00';
+        $stamp = $start->format('Y-m-d').' 08:00:00';
         $base = ['_ref' => $number, 'created_at' => $stamp, 'updated_at' => $stamp];
 
         // materials: the product's BOM when it has one, otherwise a few random ones
@@ -343,13 +351,13 @@ final class StressData
             $rate = self::TASK_TYPES[$type];
 
             $tasks[] = $base + [
-                'employee_id'  => $this->pick($this->employees),
-                'task_type'    => $type,
-                'quantity'     => $done,
-                'rate'         => $rate,
+                'employee_id' => $this->pick($this->employees),
+                'task_type' => $type,
+                'quantity' => $done,
+                'rate' => $rate,
                 'total_amount' => $done * $rate,
-                'task_date'    => $this->capped($start->modify('+' . ($i * 4 + $this->int(1, 4)) . ' days'))->format('Y-m-d'),
-                'payroll_id'   => null,
+                'task_date' => $this->capped($start->modify('+'.($i * 4 + $this->int(1, 4)).' days'))->format('Y-m-d'),
+                'payroll_id' => null,
             ];
             $labor += $done * $rate;
         }
@@ -381,26 +389,26 @@ final class StressData
 
             $costs[] = $base + [
                 'material_cost' => $material, 'labor_cost' => $labor, 'other_cost' => $other, 'overhead_cost' => $overhead,
-                'total_cost'    => $total, 'cost_per_unit' => (int) round($total / $goodTotal), 'finalized_at' => $actual->format('Y-m-d'),
+                'total_cost' => $total, 'cost_per_unit' => (int) round($total / $goodTotal), 'finalized_at' => $actual->format('Y-m-d'),
             ];
         }
 
         return [
             'order' => $base + [
-                'order_number'          => $number,
-                'product_id'            => $productId,
-                'sale_id'               => $saleId,
-                'planned_quantity'      => $planned,
-                'start_date'            => $start->format('Y-m-d'),
+                'order_number' => $number,
+                'product_id' => $productId,
+                'sale_id' => $saleId,
+                'planned_quantity' => $planned,
+                'start_date' => $start->format('Y-m-d'),
                 'estimated_finish_date' => $estimated->format('Y-m-d'),
-                'actual_finish_date'    => ($actual ?? ($this->actualFinishRequired ? $estimated : null))?->format('Y-m-d'),
-                'status'                => $status,
-                'note'                  => null,
+                'actual_finish_date' => ($actual ?? ($this->actualFinishRequired ? $estimated : null))?->format('Y-m-d'),
+                'status' => $status,
+                'note' => null,
             ],
-            'usages'  => $usages,
+            'usages' => $usages,
             'outputs' => $outputs,
-            'tasks'   => $tasks,
-            'costs'   => $costs,
+            'tasks' => $tasks,
+            'costs' => $costs,
         ];
     }
 
@@ -421,13 +429,13 @@ final class StressData
         }
 
         return match ($state) {
-            'unpaid'  => ['unpaid', 0, []],
+            'unpaid' => ['unpaid', 0, []],
             'partial' => (function () use ($total) {
                 $part = max(1000, min($total - 1000, $this->roundK($total * $this->int(30, 70) / 100)));
 
                 return ['partial', $part, [[$part, 'dp']]];
             })(),
-            default   => (function () use ($total, $fullType) {
+            default => (function () use ($total, $fullType) {
                 if ($total >= 4000 && $this->chance(30)) {   // down payment first, the rest later
                     $dp = max(1000, $this->roundK($total * $this->int(30, 50) / 100));
 

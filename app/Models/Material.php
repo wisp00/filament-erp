@@ -2,10 +2,6 @@
 
 namespace App\Models;
 
-use App\Models\Material;
-use App\Models\ProductionMaterialUsage;
-use App\Models\ProductMaterial;
-use App\Models\PurchaseItem;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
@@ -36,7 +32,6 @@ class Material extends Model
         ];
     }
 
-    
     protected static function booted(): void
     {
         // Last line of defence: fill or regenerate the code if it is blank or already taken
@@ -51,14 +46,13 @@ class Material extends Model
     {
         $base = Str::limit(Str::slug($name) ?: 'material', 40, '');
 
-        $max = static::where('code', 'like', $base . '-%')
+        $max = static::where('code', 'like', $base.'-%')
             ->pluck('code')
-            ->map(fn (string $code) => preg_match('/^' . preg_quote($base, '/') . '-(\d+)$/', $code, $m) ? (int) $m[1] : 0)
+            ->map(fn (string $code) => preg_match('/^'.preg_quote($base, '/').'-(\d+)$/', $code, $m) ? (int) $m[1] : 0)
             ->max() ?? 0;
 
-        return $base . '-' . ($max + 1);
+        return $base.'-'.($max + 1);
     }
-
 
     public function productMaterials(): HasMany
     {

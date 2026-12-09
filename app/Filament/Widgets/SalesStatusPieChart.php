@@ -23,14 +23,14 @@ class SalesStatusPieChart extends ChartWidget
 
     private const SLICES = [
         'payment_status' => [
-            'unpaid'  => ['Belum Dibayar', '#ef4444'],
+            'unpaid' => ['Belum Dibayar', '#ef4444'],
             'partial' => ['Sebagian', '#f59e0b'],
-            'paid'    => ['Lunas', '#10b981'],
-            'giro'    => ['Giro', '#3b82f6'],
+            'paid' => ['Lunas', '#10b981'],
+            'giro' => ['Giro', '#3b82f6'],
         ],
         'status' => [
             'confirmed' => ['Dikonfirmasi', '#3b82f6'],
-            'shipped'   => ['Dikirim', '#f59e0b'],
+            'shipped' => ['Dikirim', '#f59e0b'],
             'completed' => ['Selesai', '#10b981'],
         ],
     ];
@@ -57,8 +57,8 @@ class SalesStatusPieChart extends ChartWidget
 
         return [
             'datasets' => [[
-                'label'           => 'Jumlah Penjualan',
-                'data'            => collect($slices)->keys()->map(fn ($key) => (int) ($counts[$key] ?? 0))->all(),
+                'label' => 'Jumlah Penjualan',
+                'data' => collect($slices)->keys()->map(fn ($key) => (int) ($counts[$key] ?? 0))->all(),
                 'backgroundColor' => collect($slices)->pluck(1)->all(),
             ]],
             'labels' => collect($slices)->pluck(0)->all(),

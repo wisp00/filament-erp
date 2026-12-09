@@ -39,7 +39,7 @@ class ProductionCostTable extends TableWidget
             ->columns([
                 TextColumn::make('order_number')
                     ->label('No. Order')
-                    ->formatStateUsing(fn ($state) => 'PO-' . str_pad((string) $state, 4, '0', STR_PAD_LEFT))
+                    ->formatStateUsing(fn ($state) => 'PO-'.str_pad((string) $state, 4, '0', STR_PAD_LEFT))
                     ->searchable(),
 
                 TextColumn::make('product.name')->label('Produk'),

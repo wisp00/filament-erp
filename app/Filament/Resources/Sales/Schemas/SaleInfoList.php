@@ -37,20 +37,20 @@ class SaleInfolist
                         ->label('Status')
                         ->badge()
                         ->formatStateUsing(fn (string $state) => match ($state) {
-                            'draft'     => 'Draft',
+                            'draft' => 'Draft',
                             'confirmed' => 'Dikonfirmasi',
-                            'shipped'   => 'Dikirim',
+                            'shipped' => 'Dikirim',
                             'completed' => 'Selesai',
-                            'canceled'  => 'Dibatalkan',
-                            default     => $state,
+                            'canceled' => 'Dibatalkan',
+                            default => $state,
                         })
                         ->color(fn (string $state) => match ($state) {
-                            'draft'     => 'gray',
+                            'draft' => 'gray',
                             'confirmed' => 'info',
-                            'shipped'   => 'warning',
+                            'shipped' => 'warning',
                             'completed' => 'success',
-                            'canceled'  => 'danger',
-                            default     => 'gray',
+                            'canceled' => 'danger',
+                            default => 'gray',
                         }),
 
                     TextEntry::make('note')
@@ -87,17 +87,17 @@ class SaleInfolist
                         ->label('Status Bayar')
                         ->badge()
                         ->formatStateUsing(fn (string $state) => match ($state) {
-                            'unpaid'  => 'Belum Lunas',
+                            'unpaid' => 'Belum Lunas',
                             'partial' => 'Sebagian',
-                            'paid'    => 'Lunas',
-                            'giro'    => 'Giro',
-                            default   => $state,
+                            'paid' => 'Lunas',
+                            'giro' => 'Giro',
+                            default => $state,
                         })
                         ->color(fn (string $state) => match ($state) {
-                            'unpaid'  => 'danger',
+                            'unpaid' => 'danger',
                             'partial' => 'warning',
-                            'paid'    => 'success',
-                            default   => 'info',
+                            'paid' => 'success',
+                            default => 'info',
                         }),
                 ])
                 ->columns(3)
@@ -122,7 +122,7 @@ class SaleInfolist
                                 TextEntry::make('discount')->label('Diskon')->money('IDR'),
 
                                 TextEntry::make('line_total')->label('Subtotal')->money('IDR'),
-                            ])  
+                            ])
                             ->columns(6),
                     ]),
 
@@ -137,15 +137,15 @@ class SaleInfolist
                                     ->label('Jenis')
                                     ->badge()
                                     ->formatStateUsing(fn (?string $state) => match ($state) {
-                                        'dp'      => 'DP',
+                                        'dp' => 'DP',
                                         'payment' => 'Pembayaran',
-                                        'refund'  => 'Refund',
-                                        default   => $state,
+                                        'refund' => 'Refund',
+                                        default => $state,
                                     })
                                     ->color(fn (?string $state) => match ($state) {
-                                        'dp'     => 'info',
+                                        'dp' => 'info',
                                         'refund' => 'danger',
-                                        default  => 'success',
+                                        default => 'success',
                                     }),
 
                                 TextEntry::make('paymentAccount.name')->label('Akun'),
@@ -153,12 +153,12 @@ class SaleInfolist
                                 TextEntry::make('payment_method')
                                     ->label('Metode')
                                     ->formatStateUsing(fn (?string $state) => match ($state) {
-                                        'cash'          => 'Tunai',
+                                        'cash' => 'Tunai',
                                         'bank_transfer' => 'Transfer Bank',
-                                        'credit_card'   => 'Kartu Kredit',
-                                        'ewallet'       => 'E-Wallet',
-                                        'giro'          => 'Giro',
-                                        default         => $state,
+                                        'credit_card' => 'Kartu Kredit',
+                                        'ewallet' => 'E-Wallet',
+                                        'giro' => 'Giro',
+                                        default => $state,
                                     }),
 
                                 TextEntry::make('amount')->label('Jumlah')->money('IDR'),
@@ -179,7 +179,7 @@ class SaleInfolist
         $variant = ProductVariant::with('product')->find($variantId);
 
         return $variant
-            ? "{$variant->product->name} · " . strtoupper($variant->size) . " / {$variant->color} ({$variant->sku})"
+            ? "{$variant->product->name} · ".strtoupper($variant->size)." / {$variant->color} ({$variant->sku})"
             : '-';
     }
 }

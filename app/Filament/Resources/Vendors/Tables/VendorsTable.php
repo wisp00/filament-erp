@@ -23,7 +23,7 @@ class VendorsTable
                 TextColumn::make('name')->label('Name Vendor')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('address')->label('Alamat'),    
+                TextColumn::make('address')->label('Alamat'),
                 TextColumn::make('phone_number')->label('No.Telepon')
                     ->searchable(),
                 TextColumn::make('email')

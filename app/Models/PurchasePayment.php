@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Models\Concerns\PostsToLedger;
-use App\Models\PaymentAccount;
 use App\Services\JournalService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -26,7 +25,7 @@ class PurchasePayment extends Model
     protected function casts(): array
     {
         return [
-            'amount'       => 'decimal:2',
+            'amount' => 'decimal:2',
             'payment_date' => 'date',
         ];
     }
@@ -53,7 +52,7 @@ class PurchasePayment extends Model
 
     public function ledgerDescription(): string
     {
-        return 'Pembayaran pembelian ' . $this->purchase?->purchase_number;
+        return 'Pembayaran pembelian '.$this->purchase?->purchase_number;
     }
 
     public function ledgerLines(): array

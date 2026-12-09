@@ -38,11 +38,11 @@ class ProductExport
 
     public function filename(): string
     {
-        $base = 'laporan-produk_' . CarbonImmutable::now(ChartPeriod::TZ)->format('Y-m-d');
+        $base = 'laporan-produk_'.CarbonImmutable::now(ChartPeriod::TZ)->format('Y-m-d');
 
         return $this->format === 'csv'
-            ? $base . '_' . $this->csvSheet . '.csv'
-            : $base . '.xlsx';
+            ? $base.'_'.$this->csvSheet.'.csv'
+            : $base.'.xlsx';
     }
 
     public function contentType(): string
@@ -92,7 +92,7 @@ class ProductExport
         return [
             'products' => $this->productsSheet($products, $prices),
             'variants' => $this->variantsSheet($products),
-            'bom'      => $this->bomSheet($products, $prices),
+            'bom' => $this->bomSheet($products, $prices),
         ];
     }
 
@@ -141,7 +141,7 @@ class ProductExport
         };
 
         return [
-            'name'    => 'Produk',
+            'name' => 'Produk',
             'columns' => [
                 ['Produk', 'text', 30],
                 ['Kategori', 'text', 18],
@@ -155,10 +155,10 @@ class ProductExport
                 ['Status', 'text', 11],
                 ['Deskripsi', 'text', 40],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             // by reference: an arrow fn would copy $t before any row was counted
             'totals' => function () use (&$t) {
-                return ['TOTAL (' . (int) $t['count'] . ' produk)', null, null, null, (int) $t['variants'], (int) $t['stock'], $t['value'], null, null, null, null];
+                return ['TOTAL ('.(int) $t['count'].' produk)', null, null, null, (int) $t['variants'], (int) $t['stock'], $t['value'], null, null, null, null];
             },
         ];
     }
@@ -196,7 +196,7 @@ class ProductExport
         };
 
         return [
-            'name'    => 'Varian & Stok',
+            'name' => 'Varian & Stok',
             'columns' => [
                 ['Produk', 'text', 30],
                 ['SKU', 'text', 18],
@@ -210,7 +210,7 @@ class ProductExport
                 ['Margin (%)', 'percent', 11],
                 ['Status', 'text', 11],
             ],
-            'rows'   => $rows(),
+            'rows' => $rows(),
             'totals' => function () use (&$t) {
                 return ['TOTAL', null, null, null, null, null, $t['stock'], null, $t['value'], null, null];
             },
@@ -240,7 +240,7 @@ class ProductExport
         };
 
         return [
-            'name'    => 'Kebutuhan Bahan (BOM)',
+            'name' => 'Kebutuhan Bahan (BOM)',
             'columns' => [
                 ['Produk', 'text', 30],
                 ['Kode Bahan', 'text', 16],

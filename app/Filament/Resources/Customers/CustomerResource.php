@@ -26,7 +26,7 @@ class CustomerResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::UserGroup;
 
     protected static ?string $recordTitleAttribute = 'Customer';
-    
+
     protected static ?string $navigationLabel = 'Daftar Kustomer';
 
     protected static ?string $pluralModelLabel = 'Daftar Pelanggan';
@@ -44,7 +44,7 @@ class CustomerResource extends Resource
     {
         return CustomerInfoList::configure($schema);
     }
-    
+
     public static function table(Table $table): Table
     {
         return CustomersTable::configure($table);
@@ -62,7 +62,7 @@ class CustomerResource extends Resource
         return [
             'index' => ListCustomers::route('/'),
             'create' => CreateCustomer::route('/create'),
-            'view'=> ViewCustomer::route('/{record}'),
+            'view' => ViewCustomer::route('/{record}'),
             'edit' => EditCustomer::route('/{record}/edit'),
         ];
     }

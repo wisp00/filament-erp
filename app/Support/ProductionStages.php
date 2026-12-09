@@ -11,40 +11,40 @@ class ProductionStages
     public const ACTIVE = ['planned', 'cutting', 'sewing', 'finishing'];
 
     public const LABELS = [
-        'planned'   => 'Draft',
-        'cutting'   => 'Potong',
-        'sewing'    => 'Jahit',
+        'planned' => 'Draft',
+        'cutting' => 'Potong',
+        'sewing' => 'Jahit',
         'finishing' => 'Finishing',
         'completed' => 'Selesai',
-        'canceled'  => 'Dibatalkan',
+        'canceled' => 'Dibatalkan',
     ];
 
     public const COLORS = [
-        'planned'   => 'gray',
-        'cutting'   => 'info',
-        'sewing'    => 'warning',
+        'planned' => 'gray',
+        'cutting' => 'info',
+        'sewing' => 'warning',
         'finishing' => 'primary',
         'completed' => 'success',
-        'canceled'  => 'danger',
+        'canceled' => 'danger',
     ];
 
     public const HEX = [
-        'planned'   => '#9ca3af',
-        'cutting'   => '#3b82f6',
-        'sewing'    => '#f59e0b',
+        'planned' => '#9ca3af',
+        'cutting' => '#3b82f6',
+        'sewing' => '#f59e0b',
         'finishing' => '#8b5cf6',
         'completed' => '#10b981',
-        'canceled'  => '#ef4444',
+        'canceled' => '#ef4444',
     ];
 
     /** Every spelling a stage may be stored as (works on case-sensitive SQLite too). */
     private const ALIASES = [
-        'planned'   => ['planned', 'Planned', 'draft', 'Draft'],
-        'cutting'   => ['cutting', 'Cutting', 'potong', 'Potong'],
-        'sewing'    => ['sewing', 'Sewing', 'jahit', 'Jahit'],
+        'planned' => ['planned', 'Planned', 'draft', 'Draft'],
+        'cutting' => ['cutting', 'Cutting', 'potong', 'Potong'],
+        'sewing' => ['sewing', 'Sewing', 'jahit', 'Jahit'],
         'finishing' => ['finishing', 'Finishing'],
         'completed' => ['completed', 'Completed', 'selesai', 'Selesai'],
-        'canceled'  => ['canceled', 'Canceled', 'cancelled', 'Cancelled', 'batal', 'Batal'],
+        'canceled' => ['canceled', 'Canceled', 'cancelled', 'Cancelled', 'batal', 'Batal'],
     ];
 
     /** Raw database values for one or more canonical stages. */
